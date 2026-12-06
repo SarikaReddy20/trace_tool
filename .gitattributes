@@ -1,0 +1,10 @@
+# store text files with LF line endings in the repository; Git converts them for each OS on checkout
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.html text eol=lf
+*.js text eol=lf
+*.ipynb text eol=lf
+*.zip binary

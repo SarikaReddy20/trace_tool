@@ -198,6 +198,8 @@ def serve(port=8765):
     return srv
 
 if __name__ == "__main__":
+    from .config import load_env
+    load_env()
     ap = argparse.ArgumentParser(prog="trace_tool.web"); ap.add_argument("--port", type=int, default=8765); a = ap.parse_args()
     srv = serve(a.port)
     try: srv.serve_forever()

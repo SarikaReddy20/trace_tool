@@ -1,8 +1,10 @@
 import argparse, sys
 from .pipeline import run_source, write_outputs, summary_line
 from .gitsrc import GitError
+from .config import load_env
 
 def main(argv=None):
+    load_env()
     ap = argparse.ArgumentParser(prog="trace_tool", description="Architecture-aware threat assessment (STRIDE + LINDDUN) for a code repository")
     ap.add_argument("repo", help="local folder or https Git URL (e.g. https://github.com/OWASP/NodeGoat or .../tree/<branch>)")
     ap.add_argument("--ref", help="branch or tag to analyse (Git URLs only; default: the remote's default branch)")

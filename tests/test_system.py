@@ -90,6 +90,28 @@ class Baselines(unittest.TestCase):
         finally: os.environ.pop("OLLAMA_HOST")
         self.assertEqual(F, []); self.assertIsNotNone(st["error"])
 
+class EnvConfig(unittest.TestCase):
+    def test_env_file_loading(self):
+        from trace_tool.config import load_env, parse
+        self.assertEqual(parse('A=1\n# c\nexport B="two words"\nC=x # note\nlower=no\nD=\'q\'\ngarbage\n'), {"A": "1", "B": "two words", "C": "x", "D": "q"})
+        tmp = tempfile.mkdtemp(); p = os.path.join(tmp, ".env")
+        keys = ("TRACE_T_NEW", "TRACE_T_SET", "TRACE_T_EMPTY")
+        try:
+            with open(p, "w", encoding="utf8") as f: f.write("TRACE_T_NEW=from-file\nTRACE_T_SET=from-file\nTRACE_T_EMPTY=\n")
+            os.environ["TRACE_T_SET"] = "real"
+            self.assertEqual(load_env([p]), ["TRACE_T_NEW"])
+            self.assertEqual((os.environ["TRACE_T_NEW"], os.environ["TRACE_T_SET"]), ("from-file", "real")); self.assertNotIn("TRACE_T_EMPTY", os.environ)
+        finally:
+            for k in keys: os.environ.pop(k, None)
+            shutil.rmtree(tmp)
+    def test_example_and_ignore_files(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(root, ".gitignore"), encoding="utf8") as f: ign = f.read().split()
+        self.assertIn(".env", ign); self.assertIn("!.env.example", ign)
+        with open(os.path.join(root, ".env.example"), encoding="utf8") as f: ex = f.read()
+        for k in ("ANTHROPIC_API_KEY", "OLLAMA_HOST", "TRACE_LLM_TIMEOUT"): self.assertIn(k + "=", ex)
+        self.assertRegex(ex, r"(?m)^ANTHROPIC_API_KEY=$")   # the template never contains a real key
+
 class GitSource(unittest.TestCase):
     def test_url_parsing(self):
         from trace_tool.gitsrc import parse

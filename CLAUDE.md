@@ -22,7 +22,7 @@ Relevant SDGs for slides: SDG 4 Quality Education | SDG 8 Decent Work and Econom
   Latest (2026-11-14, gold recall / F1): pattern 14/46 0.41, raw-code LLM 2/46 0.07, TRACE rules 31/46 0.66, TRACE+qwen 32/46 0.64,
   TRACE+trace-qwen 35/46 0.69 (LLM rows vary by 1-3 items between runs; the 2026-11-01 trace-qwen run gave 32/46).
 - QLoRA fine-tuning: pipeline built in `finetune/` (dataset, teacher labels, gold labels for the 3 test repos, train/merge/export, Kaggle notebook, evaluation). Verified end-to-end on CPU with Qwen2.5-Coder-0.5B; the 7B training run itself must be done on a GPU (Kaggle). See `finetune/README.md`.
-- 58 tests pass: `python -m unittest trace_tool.tests.test_trace trace_tool.tests.test_system` (system tests cover pipeline, SARIF, metrics,
+- 60 tests pass: `python -m unittest trace_tool.tests.test_trace trace_tool.tests.test_system` (system tests cover pipeline, SARIF, metrics,
   baselines and web security). Security scan: `bandit -r . -x ./tests/fixtures,./finetune/data` -> 0 issues; `pyflakes` clean.
 - Fine-tuned model `trace-qwen` is installed in Ollama (trained on Kaggle, merged locally with `finetune/export_local.py`).
 - Results on 3 vulnerable repos (rules only + offline OSV): NodeGoat 20 findings, DVNA 17, Vulnerable-Flask-App 17; all validated; token reduction 91.0% / 73.8% / 77.5%; under 1 s each. Gold recall 31/46.
@@ -30,6 +30,7 @@ Relevant SDGs for slides: SDG 4 Quality Education | SDG 8 Decent Work and Econom
 ## Setup and usage
 
 ```bash
+copy trace_tool\.env.example trace_tool\.env  # optional settings; .env is git-ignored. Dev tools: requirements-dev.txt (bandit, pyflakes)
 pip install -r trace_tool/requirements.txt     # pinned: tree-sitter 0.25.2, -javascript 0.23.1, -python 0.23.6 (newer wheels are blocked by Windows Smart App Control here)
 python -m trace_tool <repo> --out out_dir                         # offline, rules only (<repo> = folder or https Git URL)
 python -m trace_tool https://github.com/OWASP/NodeGoat [--ref master]   # remote repo: safe shallow clone into ~/.trace_tool/repos/
@@ -59,6 +60,7 @@ Local LLM: Ollama is installed on the user's machine (`ollama pull qwen2.5-coder
 | `osv.py`       | Optional dependency CVE lookup against a local SQLite OSV snapshot; `python -m trace_tool.osv --update` / `--from-zip` builds it (fails soft)                                                                                                                                                                                                                                                                         |
 | `pipeline.py`  | The pipeline as one function (`run`, `run_source` for folder-or-URL, `write_outputs`), shared by CLI, web UI and evaluation |
 | `gitsrc.py`    | Remote Git input: URL validation (https only, no ext::/file/ssh, no option-like args), shallow clone with core.symlinks=false, no prompts, timeout, size limit, credentials stripped; commit recorded in outputs/SARIF |
+| `config.py`    | Loads optional `.env` (stdlib; real env vars win, empty values ignored); called by CLI, web, evaluation entry points |
 | `sarif.py`     | SARIF 2.1.0 export (rejected findings left out) |
 | `evaluation/`  | Objective 3: `metrics.py` (gold matching, P/R/F1/FDR/FPR, consistency), `baselines.py` (pattern, Semgrep, raw LLM), `__main__.py` (runner + report), `gold/` |
 | `report.py`    | Markdown report + Mermaid diagram                                                                                                                                                                                                                                                                                   |
@@ -104,7 +106,7 @@ The compact text lists ids at line start; the LLM may only cite ids that appear 
 
 ## Working conventions for Claude Code
 
-- Run the 58 tests after every change to `extractor.py`, `graph.py`, `threats.py`, `validate.py`, `web.py`.
+- Run the 60 tests after every change to `extractor.py`, `graph.py`, `threats.py`, `validate.py`, `web.py`.
 - Keep the folder scan-clean: bandit 0 issues (a `# nosec Bxxx` needs a written reason before it), pyflakes clean, no unclosed files (`-W error::ResourceWarning`).
 - In shell heredocs on this machine backslashes get mangled: edit files with the Edit/Write tools, not `python - <<EOF` with regexes.
 - When changing a rule, add a fixture case (a vulnerable and a safe variant) in `tests/fixtures`.

@@ -85,6 +85,8 @@ def report(res):
     return "\n".join(L) + "\n"
 
 def main(argv=None):
+    from ..config import load_env
+    load_env()
     ap = argparse.ArgumentParser(prog="trace_tool.finetune.evaluate")
     ap.add_argument("--models", nargs="*", default=[], help="Ollama model names; none = rules-only gold coverage")
     ap.add_argument("--bench", default=os.path.join(os.path.dirname(os.path.dirname(HERE)), "trace_bench"))

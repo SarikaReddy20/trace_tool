@@ -1,0 +1,4 @@
+# Development checks (not needed to run TRACE)
+-r requirements.txt
+bandit==1.9.4     # security scan: bandit -r . -x ./tests/fixtures,./finetune/data
+pyflakes==4.0.3   # lint: python -m pyflakes <files>

@@ -1,8 +1,27 @@
+# secrets: settings live in .env (template: .env.example)
+.env
+.env.*
+!.env.example
+kaggle.json
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
 # analysis outputs and local model files
 trace_out/
 *.gguf
 *.safetensors
-# Kaggle API token, if ever placed here
-kaggle.json
+*.log
+
+# editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

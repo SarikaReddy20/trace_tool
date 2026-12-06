@@ -17,6 +17,7 @@ Run every command from the folder that **contains** `trace_tool/` (here: the Des
 
 ```bash
 pip install -r trace_tool/requirements.txt                       # tree-sitter (pinned); everything else is the standard library
+copy trace_tool\.env.example trace_tool\.env                     # optional settings (API key, Ollama host, timeouts); .env is git-ignored
 python -m trace_tool.osv --update                                # one-time: local OSV vulnerability database (~/.trace_tool/osv.sqlite)
 
 python -m trace_tool.web                                         # web UI: http://127.0.0.1:8765  (Analyze / History / Evaluation)
@@ -34,7 +35,7 @@ python -m trace_tool <repo> --fail-on High                       # CI gate: exit
 python -m trace_tool.evaluation                                  # Objective 3, fast: pattern baseline vs TRACE rules (~1 min)
 python -m trace_tool.evaluation --raw-llm qwen2.5-coder:7b --llm-models qwen2.5-coder:7b trace-qwen   # + LLM approaches (~1 h on CPU)
 
-python -m unittest trace_tool.tests.test_trace trace_tool.tests.test_system           # 58 tests
+python -m unittest trace_tool.tests.test_trace trace_tool.tests.test_system           # 60 tests
 ```
 
 Outputs per run: `architecture.json` (full graph), `architecture.compact.txt` (LLM context), `threats.json`,
@@ -121,6 +122,8 @@ Full tables: [evaluation/results/latest.md](evaluation/results/latest.md) (also 
 
 - `bandit -r . -x ./tests/fixtures,./finetune/data`: **0 issues**. Every suppression (`# nosec`) carries a written reason (e.g.
   SQL text inside the synthetic-app generator's templates, detection regexes that contain the word "password").
+- Secrets: settings such as `ANTHROPIC_API_KEY` go in `.env` (template `.env.example`), which `.gitignore` excludes; real
+  environment variables override it. `requirements-dev.txt` pins the scanners.
 - `pyflakes`: clean. Tests run with `-W error::ResourceWarning` (no leaked files or sockets).
 - Dependencies are pinned and checked against the local OSV database: no known advisories.
 - Web UI: binds to 127.0.0.1; rejects foreign `Host` headers (DNS rebinding) and cross-origin requests; every API call needs a

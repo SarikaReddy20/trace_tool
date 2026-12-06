@@ -123,6 +123,8 @@ def report(res):
     return "\n".join(L)
 
 def main(argv=None):
+    from ..config import load_env
+    load_env()
     ap = argparse.ArgumentParser(prog="trace_tool.evaluation")
     ap.add_argument("--bench", default=os.path.join(os.path.dirname(os.path.dirname(HERE)), "trace_bench"))
     ap.add_argument("--llm-models", nargs="*", default=[], help="Ollama models for TRACE + LLM (e.g. qwen2.5-coder:7b trace-qwen)")
