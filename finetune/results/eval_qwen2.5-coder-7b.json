@@ -1,0 +1,109 @@
+{
+ "models": [
+  "qwen2.5-coder:7b"
+ ],
+ "repos": {
+  "NodeGoat": {
+   "gold_items": 17,
+   "rules": {
+    "found": 14,
+    "findings": 20,
+    "missed": [
+     "G3",
+     "G5",
+     "G8"
+    ]
+   },
+   "qwen2.5-coder:7b": {
+    "found": 14,
+    "added_gold": [],
+    "llm_proposed": 0,
+    "llm_accepted": 0,
+    "llm_invalid": 0,
+    "llm_gold_hits": 0,
+    "llm_precision_vs_gold": null,
+    "notes": 0,
+    "error": "TimeoutError: timed out",
+    "seconds": 302.1,
+    "accepted_titles": []
+   }
+  },
+  "dvna": {
+   "gold_items": 15,
+   "rules": {
+    "found": 8,
+    "findings": 17,
+    "missed": [
+     "G3",
+     "G4",
+     "G7",
+     "G9",
+     "G10",
+     "G13",
+     "G15"
+    ]
+   },
+   "qwen2.5-coder:7b": {
+    "found": 8,
+    "added_gold": [],
+    "llm_proposed": 0,
+    "llm_accepted": 0,
+    "llm_invalid": 0,
+    "llm_gold_hits": 0,
+    "llm_precision_vs_gold": null,
+    "notes": 0,
+    "error": "TimeoutError: timed out",
+    "seconds": 302.1,
+    "accepted_titles": []
+   }
+  },
+  "Vulnerable-Flask-App": {
+   "gold_items": 14,
+   "rules": {
+    "found": 9,
+    "findings": 17,
+    "missed": [
+     "G2",
+     "G4",
+     "G6",
+     "G10",
+     "G11"
+    ]
+   },
+   "qwen2.5-coder:7b": {
+    "found": 9,
+    "added_gold": [],
+    "llm_proposed": 5,
+    "llm_accepted": 5,
+    "llm_invalid": 0,
+    "llm_gold_hits": 3,
+    "llm_precision_vs_gold": 0.6,
+    "notes": 1,
+    "error": null,
+    "seconds": 247.6,
+    "accepted_titles": [
+     "Cross-Site Scripting (XSS)",
+     "Broken Access Control",
+     "Sensitive Data Exposure",
+     "Insecure Deserialization",
+     "Insecure Cryptographic Storage"
+    ]
+   }
+  }
+ },
+ "synthetic": {
+  "qwen2.5-coder:7b": {
+   "examples": 20,
+   "json_valid": 20,
+   "proposed": 100,
+   "valid": 59,
+   "tp": 13,
+   "gold": 63,
+   "seconds": 4341.8,
+   "precision": 0.22,
+   "recall": 0.206,
+   "f1": 0.213,
+   "invalid_rate": 0.41
+  }
+ }
+}

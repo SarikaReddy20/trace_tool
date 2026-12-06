@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+# analysis outputs and local model files
+trace_out/
+*.gguf
+*.safetensors
+# Kaggle API token, if ever placed here
+kaggle.json

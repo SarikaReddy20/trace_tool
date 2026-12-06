@@ -1,0 +1,551 @@
+{
+ "created": "2026-11-14 14:57:29",
+ "bench": "C:\\Users\\sarik\\Desktop\\trace_bench",
+ "approaches": [
+  "pattern",
+  "trace"
+ ],
+ "osv": true,
+ "gold": {
+  "NodeGoat": {
+   "loc": 1521,
+   "raw_tokens": 14463,
+   "pattern": {
+    "findings": 7,
+    "matched_findings": 3,
+    "gold": 17,
+    "gold_found": 3,
+    "precision": 0.429,
+    "recall": 0.176,
+    "f1": 0.25,
+    "fdr": 0.571,
+    "cells": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 6,
+     "tn": 4
+    },
+    "fpr": 0.0,
+    "missed": [
+     "G3",
+     "G4",
+     "G5",
+     "G6",
+     "G7",
+     "G8",
+     "G9",
+     "G10",
+     "G11",
+     "G12",
+     "G13",
+     "G14",
+     "G16",
+     "G17"
+    ],
+    "unmatched": [
+     "OS command injection",
+     "Weak randomness (3 locations)",
+     "Weak randomness (2 locations)",
+     "Weak randomness (2 locations)"
+    ],
+    "by_severity": {
+     "Critical": 0,
+     "High": 3,
+     "Medium": 1,
+     "Low": 3
+    },
+    "seconds": 0.1,
+    "llm_input_tokens": null,
+    "consistency": 1.0
+   },
+   "trace": {
+    "findings": 20,
+    "matched_findings": 14,
+    "gold": 17,
+    "gold_found": 14,
+    "precision": 0.7,
+    "recall": 0.824,
+    "f1": 0.757,
+    "fdr": 0.3,
+    "cells": {
+     "tp": 9,
+     "fp": 2,
+     "fn": 0,
+     "tn": 2
+    },
+    "fpr": 0.5,
+    "missed": [
+     "G3",
+     "G5",
+     "G8"
+    ],
+    "unmatched": [
+     "No audit logging for authentication and state changes",
+     "No rate limiting on public endpoints",
+     "Hard-coded secret or credential in source (3 locations)",
+     "Person identifiers carried in URLs",
+     "Personal data collected without any privacy notice or consent mechanism",
+     "No data-erasure / account-deletion capability found"
+    ],
+    "by_severity": {
+     "Critical": 2,
+     "High": 7,
+     "Medium": 8,
+     "Low": 3
+    },
+    "seconds": 0.84,
+    "llm_input_tokens": 1188,
+    "raw_tokens": 13273,
+    "reduction_pct": 91.0,
+    "validation": {
+     "validated": 20,
+     "unverified": 0,
+     "rejected": 0
+    },
+    "consistency": 1.0
+   }
+  },
+  "Vulnerable-Flask-App": {
+   "loc": 288,
+   "raw_tokens": 3017,
+   "pattern": {
+    "findings": 9,
+    "matched_findings": 5,
+    "gold": 14,
+    "gold_found": 5,
+    "precision": 0.556,
+    "recall": 0.357,
+    "f1": 0.435,
+    "fdr": 0.444,
+    "cells": {
+     "tp": 5,
+     "fp": 0,
+     "fn": 2,
+     "tn": 6
+    },
+    "fpr": 0.0,
+    "missed": [
+     "G2",
+     "G4",
+     "G5",
+     "G6",
+     "G8",
+     "G9",
+     "G11",
+     "G13",
+     "G14"
+    ],
+    "unmatched": [
+     "Weak randomness (2 locations)",
+     "Hard-coded secret",
+     "TLS certificate verification disabled",
+     "Cross-site scripting (unescaped output) (2 locations)"
+    ],
+    "by_severity": {
+     "Critical": 0,
+     "High": 2,
+     "Medium": 5,
+     "Low": 2
+    },
+    "seconds": 0.02,
+    "llm_input_tokens": null,
+    "consistency": 1.0
+   },
+   "trace": {
+    "findings": 17,
+    "matched_findings": 11,
+    "gold": 14,
+    "gold_found": 9,
+    "precision": 0.647,
+    "recall": 0.643,
+    "f1": 0.645,
+    "fdr": 0.353,
+    "cells": {
+     "tp": 7,
+     "fp": 3,
+     "fn": 0,
+     "tn": 3
+    },
+    "fpr": 0.5,
+    "missed": [
+     "G2",
+     "G4",
+     "G6",
+     "G10",
+     "G11"
+    ],
+    "unmatched": [
+     "Path traversal on file read",
+     "State-changing endpoints without authentication",
+     "Person identifiers carried in URLs",
+     "No security headers middleware",
+     "Personal data collected without any privacy notice or consent mechanism",
+     "No data-erasure / account-deletion capability found"
+    ],
+    "by_severity": {
+     "Critical": 3,
+     "High": 6,
+     "Medium": 5,
+     "Low": 3
+    },
+    "seconds": 0.28,
+    "llm_input_tokens": 699,
+    "raw_tokens": 3102,
+    "reduction_pct": 77.5,
+    "validation": {
+     "validated": 17,
+     "unverified": 0,
+     "rejected": 0
+    },
+    "consistency": 1.0
+   }
+  },
+  "dvna": {
+   "loc": 681,
+   "raw_tokens": 5015,
+   "pattern": {
+    "findings": 7,
+    "matched_findings": 6,
+    "gold": 15,
+    "gold_found": 6,
+    "precision": 0.857,
+    "recall": 0.4,
+    "f1": 0.545,
+    "fdr": 0.143,
+    "cells": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 2,
+     "tn": 7
+    },
+    "fpr": 0.0,
+    "missed": [
+     "G3",
+     "G4",
+     "G5",
+     "G6",
+     "G7",
+     "G9",
+     "G10",
+     "G13",
+     "G15"
+    ],
+    "unmatched": [
+     "Weak hashing (MD5/SHA-1) (3 locations)"
+    ],
+    "by_severity": {
+     "Critical": 0,
+     "High": 4,
+     "Medium": 3,
+     "Low": 0
+    },
+    "seconds": 0.09,
+    "llm_input_tokens": null,
+    "consistency": 1.0
+   },
+   "trace": {
+    "findings": 17,
+    "matched_findings": 10,
+    "gold": 15,
+    "gold_found": 8,
+    "precision": 0.588,
+    "recall": 0.533,
+    "f1": 0.559,
+    "fdr": 0.412,
+    "cells": {
+     "tp": 5,
+     "fp": 3,
+     "fn": 1,
+     "tn": 4
+    },
+    "fpr": 0.429,
+    "missed": [
+     "G3",
+     "G4",
+     "G7",
+     "G9",
+     "G10",
+     "G13",
+     "G15"
+    ],
+    "unmatched": [
+     "Application serves sensitive data over plain HTTP",
+     "Personal data and credentials exposed in transit (no TLS in code)",
+     "Login endpoint without brute-force protection",
+     "No rate limiting on public endpoints",
+     "No security headers middleware",
+     "Personal data collected without any privacy notice or consent mechanism",
+     "No data-erasure / account-deletion capability found"
+    ],
+    "by_severity": {
+     "Critical": 4,
+     "High": 6,
+     "Medium": 4,
+     "Low": 3
+    },
+    "seconds": 0.46,
+    "llm_input_tokens": 1364,
+    "raw_tokens": 5199,
+    "reduction_pct": 73.8,
+    "validation": {
+     "validated": 17,
+     "unverified": 0,
+     "rejected": 0
+    },
+    "consistency": 1.0
+   }
+  }
+ },
+ "clean": {
+  "flask-realworld-example-app": {
+   "loc": 862,
+   "pattern": {
+    "findings": 0,
+    "high_or_critical": 0,
+    "per_kloc": 0.0,
+    "seconds": 0.06,
+    "llm_input_tokens": null
+   },
+   "trace": {
+    "findings": 10,
+    "high_or_critical": 3,
+    "per_kloc": 11.6,
+    "seconds": 0.59,
+    "llm_input_tokens": 790,
+    "raw_tokens": 8607,
+    "reduction_pct": 90.8,
+    "validation": {
+     "validated": 10,
+     "unverified": 0,
+     "rejected": 0
+    }
+   }
+  },
+  "microblog": {
+   "loc": 1171,
+   "pattern": {
+    "findings": 2,
+    "high_or_critical": 1,
+    "per_kloc": 1.71,
+    "seconds": 0.1,
+    "llm_input_tokens": null
+   },
+   "trace": {
+    "findings": 11,
+    "high_or_critical": 3,
+    "per_kloc": 9.39,
+    "seconds": 0.86,
+    "llm_input_tokens": 1309,
+    "raw_tokens": 12997,
+    "reduction_pct": 89.9,
+    "validation": {
+     "validated": 11,
+     "unverified": 0,
+     "rejected": 0
+    }
+   }
+  },
+  "node-express-boilerplate": {
+   "loc": 1823,
+   "pattern": {
+    "findings": 2,
+    "high_or_critical": 1,
+    "per_kloc": 1.1,
+    "seconds": 0.12,
+    "llm_input_tokens": null
+   },
+   "trace": {
+    "findings": 10,
+    "high_or_critical": 2,
+    "per_kloc": 5.49,
+    "seconds": 0.75,
+    "llm_input_tokens": 758,
+    "raw_tokens": 13906,
+    "reduction_pct": 94.5,
+    "validation": {
+     "validated": 10,
+     "unverified": 0,
+     "rejected": 0
+    }
+   }
+  },
+  "node-express-mongoose-demo": {
+   "loc": 1252,
+   "pattern": {
+    "findings": 1,
+    "high_or_critical": 0,
+    "per_kloc": 0.8,
+    "seconds": 0.07,
+    "llm_input_tokens": null
+   },
+   "trace": {
+    "findings": 6,
+    "high_or_critical": 0,
+    "per_kloc": 4.79,
+    "seconds": 0.47,
+    "llm_input_tokens": 952,
+    "raw_tokens": 8378,
+    "reduction_pct": 88.6,
+    "validation": {
+     "validated": 6,
+     "unverified": 0,
+     "rejected": 0
+    }
+   }
+  },
+  "hackathon-starter": {
+   "loc": 6205,
+   "pattern": {
+    "findings": 10,
+    "high_or_critical": 0,
+    "per_kloc": 1.61,
+    "seconds": 0.29,
+    "llm_input_tokens": null
+   },
+   "trace": {
+    "findings": 13,
+    "high_or_critical": 5,
+    "per_kloc": 2.1,
+    "seconds": 3.27,
+    "llm_input_tokens": 3565,
+    "raw_tokens": 60445,
+    "reduction_pct": 94.1,
+    "validation": {
+     "validated": 13,
+     "unverified": 0,
+     "rejected": 0
+    }
+   }
+  }
+ },
+ "other": {
+  "vulpy": {
+   "loc": 1663,
+   "pattern": {
+    "findings": 15,
+    "high_or_critical": 4,
+    "per_kloc": 9.02,
+    "seconds": 0.11,
+    "llm_input_tokens": null
+   },
+   "trace": {
+    "findings": 17,
+    "high_or_critical": 6,
+    "per_kloc": 10.22,
+    "seconds": 0.73,
+    "llm_input_tokens": 1325,
+    "raw_tokens": 15336,
+    "reduction_pct": 91.4,
+    "validation": {
+     "validated": 17,
+     "unverified": 0,
+     "rejected": 0
+    }
+   }
+  },
+  "vulnerable-node": {
+   "loc": 1482,
+   "pattern": {
+    "findings": 15,
+    "high_or_critical": 7,
+    "per_kloc": 10.12,
+    "seconds": 0.11,
+    "llm_input_tokens": null
+   },
+   "trace": {
+    "findings": 39,
+    "high_or_critical": 20,
+    "per_kloc": 26.32,
+    "seconds": 0.9,
+    "llm_input_tokens": 2466,
+    "raw_tokens": 16725,
+    "reduction_pct": 85.3,
+    "validation": {
+     "validated": 39,
+     "unverified": 0,
+     "rejected": 0
+    }
+   }
+  },
+  "vuln-nodejs-app": {
+   "loc": 1284,
+   "pattern": {
+    "findings": 13,
+    "high_or_critical": 4,
+    "per_kloc": 10.12,
+    "seconds": 0.08,
+    "llm_input_tokens": null
+   },
+   "trace": {
+    "findings": 21,
+    "high_or_critical": 9,
+    "per_kloc": 16.36,
+    "seconds": 0.95,
+    "llm_input_tokens": 1768,
+    "raw_tokens": 12475,
+    "reduction_pct": 85.8,
+    "validation": {
+     "validated": 21,
+     "unverified": 0,
+     "rejected": 0
+    }
+   }
+  },
+  "dvws-node": {
+   "loc": 2790,
+   "pattern": {
+    "findings": 12,
+    "high_or_critical": 9,
+    "per_kloc": 4.3,
+    "seconds": 0.19,
+    "llm_input_tokens": null
+   },
+   "trace": {
+    "findings": 22,
+    "high_or_critical": 5,
+    "per_kloc": 7.89,
+    "seconds": 1.6,
+    "llm_input_tokens": 1960,
+    "raw_tokens": 29995,
+    "reduction_pct": 93.5,
+    "validation": {
+     "validated": 22,
+     "unverified": 0,
+     "rejected": 0
+    }
+   }
+  }
+ },
+ "summary": {
+  "pattern": {
+   "findings": 23,
+   "matched_findings": 14,
+   "gold": 46,
+   "gold_found": 14,
+   "precision": 0.609,
+   "recall": 0.304,
+   "f1": 0.406,
+   "fdr": 0.391,
+   "fpr": 0.0,
+   "seconds": 0.21,
+   "llm_input_tokens": null,
+   "reduction_pct": null,
+   "consistency": 1.0
+  },
+  "trace": {
+   "findings": 54,
+   "matched_findings": 35,
+   "gold": 46,
+   "gold_found": 31,
+   "precision": 0.648,
+   "recall": 0.674,
+   "f1": 0.661,
+   "fdr": 0.352,
+   "fpr": 0.471,
+   "seconds": 1.58,
+   "llm_input_tokens": 3251,
+   "reduction_pct": 80.8,
+   "consistency": 1.0
+  }
+ }
+}

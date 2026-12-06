@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="trace-token" content="__TRACE_TOKEN__">
+<title>TRACE Threat Assessment</title>
+<style>
+  :root { --bg:#f6f7f9; --panel:#fff; --ink:#1d2330; --muted:#667085; --line:#d9dde3; --soft:#f3f4f6;
+          --crit:#b42318; --high:#dc6803; --med:#a68a00; --low:#4b6bfb; --ok:#12805c; --hl:#7a2ff7; --sel:#ece6ff; --hov:#f2f0ff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#111418; --panel:#1a1e24; --ink:#e6e8eb; --muted:#9aa3af; --line:#2e343d; --soft:#232830;
+          --crit:#f97066; --high:#fdb022; --med:#e8d44d; --low:#8098f9; --ok:#47cd89; --hl:#b692f6; --sel:#2d2547; --hov:#241f36; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.45 system-ui, Segoe UI, sans-serif; }
+  header { padding:10px 20px; background:var(--panel); border-bottom:1px solid var(--line); display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0; }
+  nav { display:flex; gap:4px; }
+  nav button { background:transparent; color:var(--ink); border:1px solid transparent; }
+  nav button.on { border-color:var(--line); background:var(--soft); font-weight:600; }
+  form { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  input[type=text] { padding:6px 8px; border:1px solid var(--line); border-radius:6px; font:inherit; background:var(--panel); color:var(--ink); }
+  #repo { flex:1; min-width:280px; }
+  select, button { padding:6px 10px; border:1px solid var(--line); border-radius:6px; font:inherit; background:var(--panel); color:var(--ink); }
+  button.primary { background:var(--ink); color:var(--panel); border-color:var(--ink); cursor:pointer; }
+  button { cursor:pointer; } button:disabled { opacity:.5; cursor:wait; }
+  main { padding:16px 20px; display:grid; gap:16px; }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px 14px; overflow:auto; }
+  h2 { font-size:14px; margin:0 0 8px; } h3 { font-size:13px; margin:12px 0 6px; }
+  .muted { color:var(--muted); }
+  .cards { display:flex; gap:10px; flex-wrap:wrap; }
+  .card { border:1px solid var(--line); border-radius:6px; padding:6px 10px; min-width:110px; }
+  .card b { display:block; font-size:18px; }
+  table { border-collapse:collapse; width:100%; }
+  th, td { text-align:left; padding:5px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-weight:600; color:var(--muted); font-size:12px; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  tr.click { cursor:pointer; } tr.click:hover { background:var(--hov); } tr.sel { background:var(--sel); }
+  .sev { font-weight:600; } .Critical { color:var(--crit); } .High { color:var(--high); } .Medium { color:var(--med); } .Low { color:var(--low); }
+  .st-validated { color:var(--ok); } .st-unverified { color:var(--high); } .st-rejected { color:var(--muted); text-decoration:line-through; }
+  .rv-confirmed { color:var(--ok); font-weight:600; } .rv-false_positive { color:var(--crit); font-weight:600; }
+  code, pre { font:12px/1.4 ui-monospace, Consolas, monospace; }
+  pre { background:var(--soft); padding:8px; border-radius:6px; white-space:pre-wrap; margin:0; }
+  .detail td { background:var(--soft); }
+  .detail ul { margin:4px 0; padding-left:18px; }
+  .review { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-top:8px; }
+  .review input { flex:1; min-width:200px; }
+  #err { color:var(--crit); white-space:pre-wrap; }
+  svg text { font:11px system-ui, sans-serif; fill:#1d2330; }
+  .legend span { display:inline-flex; align-items:center; gap:4px; margin-right:12px; font-size:12px; }
+  .legend i { width:12px; height:12px; border-radius:3px; display:inline-block; }
+  .hidden { display:none !important; }
+  .toolbar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .best { font-weight:700; }
+  @media (max-width: 640px) { header, main { padding-left:16px; padding-right:16px; } #repo { min-width:0; width:100%; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>TRACE</h1>
+  <nav id="nav"><button data-view="analyze" class="on">Analyze</button><button data-view="history">History</button><button data-view="evaluation">Evaluation</button></nav>
+  <form id="f">
+    <input id="repo" type="text" list="repos" placeholder="Local folder or https Git URL, e.g. C:\Users\you\Desktop\trace_bench\NodeGoat or https://github.com/OWASP/NodeGoat" required aria-label="Repository folder or Git URL">
+    <datalist id="repos"></datalist>
+    <input id="ref" type="text" placeholder="branch / tag (optional)" size="16" aria-label="Git branch or tag" class="hidden">
+    <select id="llm" aria-label="LLM"><option value="none">LLM: none (rules only)</option><option value="trace-qwen">LLM: trace-qwen (fine-tuned, Ollama)</option><option value="ollama">LLM: Ollama (pick model)</option><option value="claude">LLM: Claude API</option></select>
+    <input id="model" type="text" list="models" placeholder="model (optional)" size="18" aria-label="Model">
+    <datalist id="models"></datalist>
+    <label><input id="osv" type="checkbox" checked> OSV (offline)</label>
+    <button id="go" class="primary">Analyze</button>
+    <span id="status" class="muted"></span>
+  </form>
+</header>
+<main>
+  <div id="err"></div>
+
+  <div id="view-analyze">
+    <div id="empty" class="muted">Pick a repository folder and press Analyze. Runs are saved and listed under History.</div>
+    <div id="results" class="hidden" style="display:grid; gap:16px">
+      <section><h2>Summary</h2><div id="summary" class="cards"></div>
+        <div class="toolbar" style="margin-top:8px"><span id="outdir" class="muted"></span>
+          <button data-file="report.md">Download report.md</button><button data-file="threats.sarif">Download SARIF</button><button data-file="threats.json">Download threats.json</button></div></section>
+      <section>
+        <h2>Architecture graph <span class="muted">(hover for details; click an attack path or finding to highlight it)</span></h2>
+        <div class="legend">
+          <span><i style="background:#fde2e1"></i>Internet</span><span><i style="background:#e0ecff"></i>Entrypoint (E)</span>
+          <span><i style="background:#e6f4ea"></i>Component (C)</span><span><i style="background:#fff4d6"></i>Signal (S)</span>
+          <span><i style="background:#efe7ff"></i>Datastore (D) / External (X)</span>
+          <span>— public &nbsp; - - login required &nbsp; ··· attack-path only</span>
+        </div>
+        <div id="graph"></div>
+      </section>
+      <section><h2>Attack paths</h2><table id="paths"></table></section>
+      <section>
+        <h2>Findings
+          <select id="fsev" aria-label="Severity filter"><option value="">all severities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select>
+          <select id="fst" aria-label="Status filter"><option value="">all statuses</option><option>validated</option><option>unverified</option><option>rejected</option></select>
+          <span id="reviewsum" class="muted"></span>
+        </h2>
+        <table id="findings"></table>
+      </section>
+      <section><h2>Dependencies</h2><table id="deps"></table></section>
+      <section><h2>Compact LLM context <span class="muted">(architecture.compact.txt)</span></h2><pre id="compact"></pre></section>
+      <section><h2>Run log</h2><pre id="log"></pre></section>
+    </div>
+  </div>
+
+  <div id="view-history" class="hidden">
+    <section><h2>Saved runs <button id="refresh">Refresh</button></h2><table id="runs"></table></section>
+  </div>
+
+  <div id="view-evaluation" class="hidden">
+    <section>
+      <h2>Objective 3: evaluation on benchmark apps</h2>
+      <div class="toolbar">
+        <select id="evwhich" aria-label="Result set"><option value="latest">Full results (CLI: python -m trace_tool.evaluation)</option><option value="quick">Quick results (from this page)</option></select>
+        <button id="evquick">Run quick evaluation (pattern baseline + TRACE rules, ~30 s)</button><span id="evstatus" class="muted"></span>
+      </div>
+      <p class="muted" id="evmeta"></p>
+    </section>
+    <section><h2>Overall comparison <span class="muted">(micro-averaged over gold-labelled apps; best value in bold)</span></h2><table id="evsum"></table></section>
+    <section><h2>Per app</h2><div id="evapps"></div></section>
+    <section><h2>Apps not known to be vulnerable <span class="muted">(every finding is a candidate false alarm)</span></h2><table id="evclean"></table></section>
+    <section><h2>Vulnerable apps without gold labels</h2><table id="evother"></table></section>
+    <section><h2>Definitions</h2><ul class="muted">
+      <li><b>Precision</b> = findings matching a documented (gold) vulnerability / all findings. Gold lists are incomplete, so this is a lower bound.</li>
+      <li><b>Recall</b> = gold vulnerabilities found / all gold vulnerabilities. <b>F1</b> = harmonic mean. <b>FDR</b> = 1 − precision.</li>
+      <li><b>FPR</b> (category level): per app, 13 STRIDE + LINDDUN categories; false-positive categories / negative categories.</li>
+      <li><b>LLM input tokens</b>: what the approach sends to an LLM. TRACE sends the compact architecture; raw-llm sends truncated source code.</li>
+      <li><b>Consistency</b>: Jaccard similarity of findings between two runs (1 = identical).</li></ul></section>
+  </div>
+</main>
+<script nonce="__NONCE__">
+const $ = id => document.getElementById(id);
+const SEV = ["Critical", "High", "Medium", "Low"];
+const TOKEN = document.querySelector('meta[name="trace-token"]').content;
+let R = null, highlighted = new Set();
+
+// --- tiny safe DOM helpers (repo content is untrusted: only textContent, never innerHTML)
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) if (k === "class") e.className = v; else if (k.startsWith("on")) e[k] = v; else e.setAttribute(k, v);
+  for (const k of kids) if (k != null) e.append(k instanceof Node ? k : String(k));
+  return e;
+}
+function svg(tag, attrs = {}) { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; }
+function row(cells, attrs) { return el("tr", attrs, ...cells.map(c => c instanceof Node ? el("td", {}, c) : el("td", {}, c ?? ""))); }
+function head(cols) { return el("tr", {}, ...cols.map(c => el("th", {}, c))); }
+async function api(path, body) {
+  const opt = { headers: { "X-Trace-Token": TOKEN } };
+  if (body !== undefined) { opt.method = "POST"; opt.headers["Content-Type"] = "application/json"; opt.body = JSON.stringify(body); }
+  const res = await fetch(path, opt);
+  const j = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
+  if (!res.ok) throw new Error(j.error || `HTTP ${res.status}`);
+  return j;
+}
+function showError(e) { $("err").textContent = e ? String(e.message || e) : ""; }
+
+// --- navigation
+function show(view) {
+  for (const b of $("nav").children) b.classList.toggle("on", b.dataset.view === view);
+  for (const v of ["analyze", "history", "evaluation"]) $("view-" + v).classList.toggle("hidden", v !== view);
+  $("f").classList.toggle("hidden", view !== "analyze");
+  showError(null);
+  if (view === "history") loadRuns();
+  if (view === "evaluation") loadEval();
+}
+for (const b of $("nav").children) b.onclick = () => show(b.dataset.view);
+
+api("/api/repos").then(list => { for (const p of list) $("repos").append(el("option", { value: p })); if (list.length && !$("repo").value) $("repo").value = list[0]; }).catch(showError);
+api("/api/models").then(list => {
+  for (const m of list) $("models").append(el("option", { value: m }));
+  if (!list.some(m => m.startsWith("trace-qwen"))) { const o = $("llm").querySelector('option[value="trace-qwen"]'); o.disabled = true; o.textContent += " - not installed"; }
+}).catch(() => {});
+// "trace-qwen" is a shortcut for provider ollama + the fine-tuned model
+const llmChoice = () => $("llm").value === "trace-qwen" ? { llm: "ollama", model: "trace-qwen" } : { llm: $("llm").value, model: $("model").value };
+$("llm").onchange = () => { $("model").disabled = $("llm").value === "trace-qwen" || $("llm").value === "none"; };
+$("llm").onchange();
+
+const isGitUrl = s => /^[a-z][a-z0-9+.-]*:\/\//i.test(s.trim());
+$("repo").oninput = () => $("ref").classList.toggle("hidden", !isGitUrl($("repo").value));
+$("f").onsubmit = async ev => {
+  ev.preventDefault();
+  $("go").disabled = true; showError(null); const t0 = Date.now(); const git = isGitUrl($("repo").value);
+  const tick = setInterval(() => $("status").textContent = `${git ? "cloning + analysing" : "running"}… ${Math.round((Date.now() - t0) / 1000)}s` + ($("llm").value !== "none" ? " (LLM runs can take minutes)" : ""), 500);
+  try {
+    R = await api("/api/run", { repo: $("repo").value, ref: git ? $("ref").value : "", ...llmChoice(), osv: $("osv").checked });
+    highlighted = new Set(); render();
+    $("status").textContent = `done in ${Math.round((Date.now() - t0) / 1000)}s`;
+  } catch (e) { showError(e); $("status").textContent = "failed"; }
+  finally { clearInterval(tick); $("go").disabled = false; }
+};
+$("fsev").onchange = $("fst").onchange = () => R && renderFindings();
+for (const b of document.querySelectorAll("button[data-file]")) b.onclick = () => download(b.dataset.file);
+
+async function download(file) {
+  try {
+    const res = await fetch(`/api/file?name=${encodeURIComponent(R.name)}&file=${encodeURIComponent(file)}`, { headers: { "X-Trace-Token": TOKEN } });
+    if (!res.ok) throw new Error((await res.json()).error);
+    const url = URL.createObjectURL(await res.blob());
+    const a = el("a", { href: url, download: `${R.name}_${file}` }); document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch (e) { showError(e); }
+}
+
+function render() {
+  $("empty").classList.add("hidden"); $("results").classList.remove("hidden");
+  const A = R.arch, T = R.threats, m = T.metrics, v = T.validation;
+  const live = T.findings.filter(t => t.status !== "rejected");
+  const s = $("summary"); s.replaceChildren();
+  const card = (label, val, cls = "") => s.append(el("div", { class: "card" }, el("b", { class: cls }, val), label));
+  card("repo", A.repo); for (const k of SEV) card(k, live.filter(t => t.severity === k).length, k);
+  card("validated / unverified / rejected", `${v.validated} / ${v.unverified} / ${v.rejected}`);
+  card("entrypoints / signals", `${A.stats.entrypoints} / ${A.stats.signals}`);
+  card("tokens raw → compact", `${m.raw_tokens} → ${m.compact_tokens} (−${m.reduction_pct}%)`);
+  if (T.llm.provider !== "none") card(`LLM ${T.llm.model}: accepted / proposed`, `${T.llm.accepted} / ${T.llm.proposed}` + (T.llm.error ? " (error)" : ""));
+  const src = T.source || {};
+  if (src.url) card(`Git: ${src.url} (${src.ref || "default branch"})`, `commit ${(src.commit || "").slice(0, 10)}`);
+  $("outdir").textContent = "Saved to " + R.out;
+  $("compact").textContent = R.compact; $("log").textContent = R.log || "(loaded from history)";
+  renderGraph(); renderPaths(); renderFindings(); renderDeps();
+}
+
+// --- graph: columns Internet | E | C | S | D/X
+function renderGraph() {
+  const A = R.arch, T = R.threats;
+  const sevOf = {};
+  for (const t of T.findings) if (t.status !== "rejected") for (const id of [...t.affected, ...t.attack_path, ...t.evidence.map(e => e.id)])
+    if (!sevOf[id] || SEV.indexOf(t.severity) < SEV.indexOf(sevOf[id])) sevOf[id] = t.severity;
+  const sigs = A.signals.filter(x => x.type !== "db-access" && x.type !== "http-out");
+  const cols = [
+    [{ id: "NET", label: "Internet", tip: "Internet / untrusted callers", fill: "#fde2e1" }],
+    A.entrypoints.map(e => ({ id: e.id, label: `${e.id} ${e.method} ${e.path}`, fill: "#e0ecff", tip: `${e.method} ${e.path}\n${e.file}:${e.line}\nauth: ${e.auth.join(", ")}\ninputs: ${e.inputs.join(", ") || "-"}\ndata: ${e.data.join(", ") || "-"}` })),
+    A.components.map(c => ({ id: c.id, label: `${c.id} ${c.file}`, fill: "#e6f4ea", tip: `${c.file}\nkind: ${c.kind}, ${c.loc} lines` })),
+    sigs.map(x => ({ id: x.id, label: `${x.id} ${x.type}${x.tainted ? " (tainted)" : ""}`, fill: "#fff4d6", tip: `${x.type} ${x.file}:${x.line}\n${x.snippet}\nreached from: ${x.entries.join(", ") || "-"}` })),
+    [...A.datastores.map(d => ({ id: d.id, label: `${d.id} ${d.type}`, fill: "#efe7ff", tip: `${d.type}\ntables: ${d.tables.join(", ") || "-"}\ndata: ${d.data.join(", ") || "-"}\naccess: ${d.rw.join(", ")}` })),
+     ...A.externals.map(x => ({ id: x.id, label: `${x.id} ${x.host}`, fill: "#efe7ff", tip: `external ${x.host} via ${x.lib}${x.plaintext ? " (plain HTTP)" : ""}` }))],
+  ];
+  const W = [110, 250, 230, 230, 170], GAP = 70, RH = 30, BH = 22, PAD = 10;
+  const pos = {}; let x = PAD, H = 0;
+  cols.forEach((col, ci) => { col.forEach((n, ri) => pos[n.id] = { x, y: PAD + ri * RH, w: W[ci], n, ci }); H = Math.max(H, PAD * 2 + col.length * RH); x += W[ci] + GAP; });
+  const width = x - GAP + PAD;
+  const edges = new Map();
+  const add = (a, b, style) => { if (pos[a] && pos[b] && a !== b) { const k = a + ">" + b; if (!edges.has(k) || style !== "path") edges.set(k, { a, b, style }); } };
+  for (const e of A.entrypoints) add("NET", e.id, e.public ? "solid" : "dashed");
+  for (const f of A.flows) add(f.from, f.to, "solid");
+  for (const x of sigs) if (x.comp) add(x.comp, x.id, "solid");
+  for (const p of T.attack_paths) for (let i = 0; i + 1 < p.path.length; i++) add(p.path[i], p.path[i + 1], "path");
+  const g = svg("svg", { width, height: H, viewBox: `0 0 ${width} ${H}`, role: "img", "aria-label": "Architecture graph" });
+  const defs = svg("defs");
+  for (const [id, c] of [["arr", "#98a2b3"], ["arrh", "#7a2ff7"]]) { const mk = svg("marker", { id, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto" }); mk.append(svg("path", { d: "M0,0L10,5L0,10z", fill: c })); defs.append(mk); }
+  g.append(defs);
+  for (const { a, b, style } of edges.values()) {
+    const p = pos[a], q = pos[b], hl = highlighted.has(a) && highlighted.has(b);
+    let d;
+    if (p.ci === q.ci) { const xr = p.x + p.w; d = `M${xr},${p.y + BH / 2} C${xr + 40},${p.y + BH / 2} ${xr + 40},${q.y + BH / 2} ${xr},${q.y + BH / 2}`; }
+    else { const x1 = p.x + p.w, y1 = p.y + BH / 2, x2 = q.x, y2 = q.y + BH / 2; d = `M${x1},${y1} C${x1 + GAP / 2},${y1} ${x2 - GAP / 2},${y2} ${x2},${y2}`; }
+    g.append(svg("path", { d, fill: "none", stroke: hl ? "#7a2ff7" : "#98a2b3", "stroke-width": hl ? 2.5 : 1, opacity: highlighted.size && !hl ? 0.25 : 1,
+      "stroke-dasharray": style === "dashed" ? "5 3" : style === "path" ? "1 3" : "", "marker-end": `url(#${hl ? "arrh" : "arr"})` }));
+  }
+  const color = { Critical: "#b42318", High: "#dc6803", Medium: "#c4a000", Low: "#4b6bfb" };
+  for (const { x, y, w, n } of Object.values(pos)) {
+    const grp = svg("g", { opacity: highlighted.size && !highlighted.has(n.id) ? 0.35 : 1 });
+    const t = svg("title"); t.textContent = n.tip + (sevOf[n.id] ? `\nworst finding: ${sevOf[n.id]}` : ""); grp.append(t);
+    grp.append(svg("rect", { x, y, width: w, height: BH, rx: 5, fill: n.fill, stroke: highlighted.has(n.id) ? "#7a2ff7" : (color[sevOf[n.id]] || "#c0c6cf"), "stroke-width": highlighted.has(n.id) || sevOf[n.id] ? 2 : 1 }));
+    const tx = svg("text", { x: x + 6, y: y + 15 }); tx.textContent = n.label.length > w / 6.2 ? n.label.slice(0, Math.floor(w / 6.2) - 1) + "…" : n.label;
+    grp.append(tx); g.append(grp);
+  }
+  $("graph").replaceChildren(g);
+}
+function highlight(ids, rowEl) {
+  const same = rowEl && rowEl.classList.contains("sel");
+  document.querySelectorAll("tr.sel").forEach(r => r.classList.remove("sel"));
+  highlighted = same ? new Set() : new Set(ids);
+  if (!same && rowEl) rowEl.classList.add("sel");
+  renderGraph();
+}
+
+function renderPaths() {
+  const t = $("paths"); t.replaceChildren(head(["Path", "Severity", "Requires", "Goal", "Findings"]));
+  for (const p of R.threats.attack_paths)
+    t.append(row([`${p.id}: ${p.path.join(" → ")}`, el("span", { class: "sev " + p.severity }, p.severity), p.requires, p.goal, p.findings.join(", ")],
+      { class: "click", onclick: function () { highlight(["NET", ...p.path], this); } }));
+  if (!R.threats.attack_paths.length) t.append(row(["none"]));
+}
+
+function reviewBox(f) {
+  const comment = el("input", { type: "text", placeholder: "reviewer comment (optional)", value: f.reviewer ? f.reviewer.comment : "" });
+  const send = async verdict => {
+    try { const j = await api("/api/feedback", { name: R.name, id: f.id, verdict, comment: comment.value }); R.threats = j.threats; renderFindings(); }
+    catch (e) { showError(e); }
+  };
+  return el("div", { class: "review" }, el("b", {}, "Review: "),
+    el("button", { onclick: () => send("confirmed") }, "Confirm"), el("button", { onclick: () => send("false_positive") }, "False positive"),
+    f.reviewer ? el("button", { onclick: () => send("clear") }, "Clear") : null, comment);
+}
+
+function renderFindings() {
+  const fs = $("fsev").value, st = $("fst").value, t = $("findings");
+  t.replaceChildren(head(["ID", "Severity", "Framework / category", "Title", "Status", "Review", "Source"]));
+  for (const f of R.threats.findings.filter(f => (!fs || f.severity === fs) && (!st || f.status === st))) {
+    const det = el("tr", { class: "detail hidden" });
+    const ul = el("ul");
+    for (const e of f.evidence) ul.append(el("li", {}, e.kind === "code" ? el("code", {}, `${e.file}:${e.line} ${e.id}: ${e.snippet}`) : `${e.desc || e.name || e.id} (${e.kind})`));
+    const box = el("div", {},
+      el("div", {}, el("b", {}, "Why: "), f.rationale), f.llm_why ? el("div", {}, el("b", {}, "LLM view: "), f.llm_why) : null,
+      el("div", {}, el("b", {}, "Fix: "), f.mitigation), f.llm_fix ? el("div", {}, el("b", {}, "LLM fix: "), f.llm_fix) : null,
+      el("div", {}, el("b", {}, "Risk: "), `${f.risk}` + (f.factors.impact ? ` = impact ${f.factors.impact} × likelihood ${f.factors.likelihood}` : "") + (f.factors.notes ? ` (${f.factors.notes})` : "") + (f.owasp ? ` | OWASP ${f.owasp}` : "")),
+      f.attack_path.length ? el("div", {}, el("b", {}, "Attack path: "), f.attack_path.join(" → ") + (f.goal ? ` (${f.goal})` : "")) : null,
+      el("div", {}, el("b", {}, "Evidence:")), ul,
+      (f.validation_notes || []).length ? el("div", {}, el("b", {}, "Validation: "), f.validation_notes.join("; ")) : null,
+      R.name ? reviewBox(f) : null);
+    det.append(el("td", { colspan: 7 }, box));
+    const rv = f.reviewer ? el("span", { class: "rv-" + f.reviewer.verdict }, f.reviewer.verdict === "confirmed" ? "confirmed" : "false positive") : "";
+    const r = row([f.id, el("span", { class: "sev " + f.severity }, f.severity), `${f.framework} / ${f.category}`, f.title, el("span", { class: "st-" + f.status }, f.status), rv, f.source + (f.rule ? ` (${f.rule})` : "")],
+      { class: "click", onclick: function () { det.classList.toggle("hidden"); highlight(["NET", ...f.attack_path, ...f.affected, ...f.evidence.map(e => e.id)], this); } });
+    t.append(r, det);
+  }
+  const fb = R.threats.feedback;
+  $("reviewsum").textContent = fb && fb.reviewed ? `reviewed ${fb.reviewed}: ${fb.confirmed} confirmed, ${fb.false_positive} false positive (reviewer precision ${fb.reviewer_precision})` : "";
+}
+
+function renderDeps() {
+  const t = $("deps"); t.replaceChildren(head(["Package", "Version", "Ecosystem", "File", "Known vulnerabilities (local OSV)"]));
+  for (const p of R.arch.packages) t.append(row([p.name, p.version, p.eco, p.file, p.vulns.length ? `${p.vulns.length}: ${p.vulns.join(", ")}` : "-"]));
+  if (!R.arch.packages.length) t.append(row(["no package.json / requirements.txt found"]));
+}
+
+// --- history
+async function loadRuns() {
+  const t = $("runs"); t.replaceChildren(head(["When", "Repository", "LLM", "Findings", "Critical", "High", "Medium", "Low", "Reviewed"]));
+  try {
+    const runs = await api("/api/runs");
+    for (const r of runs) t.append(row([r.created, r.repo, r.llm || "-", r.findings, ...SEV.map(s => el("span", { class: "sev " + s }, r.by_severity[s])), r.reviewed || "-"],
+      { class: "click", onclick: () => openRun(r.name) }));
+    if (!runs.length) t.append(row(["no saved runs yet"]));
+  } catch (e) { showError(e); }
+}
+$("refresh").onclick = loadRuns;
+async function openRun(name) {
+  try { R = await api(`/api/run?name=${encodeURIComponent(name)}`); highlighted = new Set(); show("analyze"); render(); $("status").textContent = "loaded " + name; }
+  catch (e) { showError(e); }
+}
+
+// --- evaluation
+const fmt = v => v === null || v === undefined ? "-" : v;
+async function loadEval() {
+  try { renderEval(await api(`/api/eval?which=${$("evwhich").value}`)); }
+  catch (e) { $("evmeta").textContent = e.message; for (const id of ["evsum", "evclean", "evother"]) $(id).replaceChildren(); $("evapps").replaceChildren(); }
+}
+$("evwhich").onchange = loadEval;
+$("evquick").onclick = async () => {
+  $("evquick").disabled = true; $("evstatus").textContent = "running…";
+  try { await api("/api/eval/quick", {}); $("evwhich").value = "quick"; await loadEval(); $("evstatus").textContent = "done"; }
+  catch (e) { showError(e); $("evstatus").textContent = "failed"; }
+  finally { $("evquick").disabled = false; }
+};
+function renderEval(E) {
+  $("evmeta").textContent = `Created ${E.created} | benchmarks: ${Object.keys(E.gold).join(", ") || "-"} | OSV ${E.osv ? "on" : "off"} | approaches: ${E.approaches.join(", ")}`;
+  const S = E.summary, aps = Object.keys(S);
+  const best = (k, hi = true) => { const v = aps.map(a => S[a][k]).filter(x => x !== null && x !== undefined); return v.length ? (hi ? Math.max(...v) : Math.min(...v)) : null; };
+  const cell = (a, k, hi = true, txt) => { const v = S[a][k]; return el("td", { class: "num" + (v !== null && v === best(k, hi) && aps.length > 1 ? " best" : "") }, txt ?? fmt(v)); };
+  const t = $("evsum"); t.replaceChildren(head(["Approach", "Findings", "Precision", "Recall", "F1", "FDR", "FPR", "LLM input tokens", "Token reduction", "Runtime (s)", "Consistency"]));
+  for (const a of aps) t.append(el("tr", {}, el("td", {}, a), el("td", { class: "num" }, S[a].findings), cell(a, "precision"), cell(a, "recall", true, `${fmt(S[a].recall)} (${S[a].gold_found}/${S[a].gold})`),
+    cell(a, "f1"), cell(a, "fdr", false), cell(a, "fpr", false), el("td", { class: "num" }, fmt(S[a].llm_input_tokens)),
+    el("td", { class: "num" }, S[a].reduction_pct === null ? "-" : S[a].reduction_pct + "%"), el("td", { class: "num" }, S[a].seconds), el("td", { class: "num" }, fmt(S[a].consistency))));
+  const box = $("evapps"); box.replaceChildren();
+  for (const [name, r] of Object.entries(E.gold)) {
+    const tb = el("table"); tb.append(head(["Approach", "Findings", "Precision", "Recall", "F1", "FPR", "Missed gold items"]));
+    for (const a of E.approaches) { const x = r[a]; if (!x) continue;
+      tb.append(x.skipped ? row([a, `skipped (${x.skipped})`]) : row([a, x.findings, fmt(x.precision), `${fmt(x.recall)} (${x.gold_found}/${x.gold})`, fmt(x.f1), fmt(x.fpr), x.missed.join(", ") || "-"])); }
+    box.append(el("h3", {}, `${name} (${r.loc} lines of code)`), tb);
+  }
+  for (const [id, group] of [["evclean", E.clean], ["evother", E.other]]) {
+    const names = Object.keys(group || {}), tb = $(id);
+    const cols = [...new Set(names.flatMap(n => Object.keys(group[n]).filter(k => k !== "loc")))];
+    tb.replaceChildren(head(["App", "LOC", ...cols.map(c => `${c}: findings (high+)`)]));
+    for (const n of names) tb.append(row([n, group[n].loc, ...cols.map(c => group[n][c] ? `${group[n][c].findings} (${group[n][c].high_or_critical})` : "-")]));
+    if (!names.length) tb.append(row(["not evaluated"]));
+  }
+}
+</script>
+</body>
+</html>

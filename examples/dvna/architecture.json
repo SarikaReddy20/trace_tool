@@ -1,0 +1,1856 @@
+{
+ "repo": "dvna",
+ "languages": [
+  "js"
+ ],
+ "components": [
+  {
+   "id": "C1",
+   "name": "core\\appHandler",
+   "file": "core\\appHandler.js",
+   "kind": "handler",
+   "lang": "js",
+   "loc": 248
+  },
+  {
+   "id": "C2",
+   "name": "core\\authHandler",
+   "file": "core\\authHandler.js",
+   "kind": "handler",
+   "lang": "js",
+   "loc": 105
+  },
+  {
+   "id": "C3",
+   "name": "core\\passport",
+   "file": "core\\passport.js",
+   "kind": "script",
+   "lang": "js",
+   "loc": 89
+  },
+  {
+   "id": "C4",
+   "name": "routes\\app",
+   "file": "routes\\app.js",
+   "kind": "handler",
+   "lang": "js",
+   "loc": 67
+  },
+  {
+   "id": "C5",
+   "name": "routes\\main",
+   "file": "routes\\main.js",
+   "kind": "handler",
+   "lang": "js",
+   "loc": 68
+  },
+  {
+   "id": "C6",
+   "name": "server",
+   "file": "server.js",
+   "kind": "script",
+   "lang": "js",
+   "loc": 42
+  }
+ ],
+ "datastores": [
+  {
+   "id": "D1",
+   "type": "sql",
+   "tables": [
+    "Product",
+    "User",
+    "Users"
+   ],
+   "data": [
+    "credentials",
+    "identifier",
+    "pii",
+    "secret"
+   ],
+   "rw": [
+    "read",
+    "write"
+   ]
+  }
+ ],
+ "externals": [],
+ "auth": [
+  {
+   "id": "A1",
+   "mechanism": "password-hash",
+   "libs": [
+    "bcrypt"
+   ]
+  },
+  {
+   "id": "A2",
+   "mechanism": "session",
+   "libs": [
+    "express-session"
+   ]
+  },
+  {
+   "id": "A3",
+   "mechanism": "passport",
+   "libs": [
+    "passport",
+    "passport-local"
+   ]
+  }
+ ],
+ "entrypoints": [
+  {
+   "id": "E1",
+   "method": "GET",
+   "path": "/",
+   "file": "routes\\app.js",
+   "line": 6,
+   "snippet": "router.get('/', authHandler.isAuthenticated, function (req, res) { res",
+   "handler": "<inline:6>",
+   "comp": "C4",
+   "auth": [
+    "authHandler.isAuthenticated"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [
+    "query"
+   ],
+   "data": [],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E2",
+   "method": "GET",
+   "path": "/usersearch",
+   "file": "routes\\app.js",
+   "line": 10,
+   "snippet": "router.get('/usersearch', authHandler.isAuthenticated, function (req, ",
+   "handler": "<inline:10>",
+   "comp": "C4",
+   "auth": [
+    "authHandler.isAuthenticated"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [],
+   "data": [],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E3",
+   "method": "GET",
+   "path": "/ping",
+   "file": "routes\\app.js",
+   "line": 16,
+   "snippet": "router.get('/ping', authHandler.isAuthenticated, function (req, res) {",
+   "handler": "<inline:16>",
+   "comp": "C4",
+   "auth": [
+    "authHandler.isAuthenticated"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [],
+   "data": [],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E4",
+   "method": "GET",
+   "path": "/bulkproducts",
+   "file": "routes\\app.js",
+   "line": 22,
+   "snippet": "router.get('/bulkproducts', authHandler.isAuthenticated, function (req",
+   "handler": "<inline:22>",
+   "comp": "C4",
+   "auth": [
+    "authHandler.isAuthenticated"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [
+    "query"
+   ],
+   "data": [],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E5",
+   "method": "GET",
+   "path": "/products",
+   "file": "routes\\app.js",
+   "line": 26,
+   "snippet": "router.get('/products', authHandler.isAuthenticated, appHandler.listPr",
+   "handler": "listProducts",
+   "comp": "C1",
+   "auth": [
+    "authHandler.isAuthenticated"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [],
+   "data": [],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E6",
+   "method": "GET",
+   "path": "/modifyproduct",
+   "file": "routes\\app.js",
+   "line": 28,
+   "snippet": "router.get('/modifyproduct', authHandler.isAuthenticated, appHandler.m",
+   "handler": "modifyProduct",
+   "comp": "C1",
+   "auth": [
+    "authHandler.isAuthenticated"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [
+    "query"
+   ],
+   "data": [],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E7",
+   "method": "GET",
+   "path": "/useredit",
+   "file": "routes\\app.js",
+   "line": 30,
+   "snippet": "router.get('/useredit', authHandler.isAuthenticated, appHandler.userEd",
+   "handler": "userEdit",
+   "comp": "C1",
+   "auth": [
+    "authHandler.isAuthenticated"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [],
+   "data": [
+    "identifier",
+    "pii"
+   ],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E8",
+   "method": "GET",
+   "path": "/calc",
+   "file": "routes\\app.js",
+   "line": 32,
+   "snippet": "router.get('/calc', authHandler.isAuthenticated, function (req, res) {",
+   "handler": "<inline:32>",
+   "comp": "C4",
+   "auth": [
+    "authHandler.isAuthenticated"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [],
+   "data": [],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E9",
+   "method": "GET",
+   "path": "/admin",
+   "file": "routes\\app.js",
+   "line": 36,
+   "snippet": "router.get('/admin', authHandler.isAuthenticated, function (req, res) ",
+   "handler": "<inline:36>",
+   "comp": "C4",
+   "auth": [
+    "authHandler.isAuthenticated"
+   ],
+   "authz": true,
+   "public": false,
+   "inputs": [],
+   "data": [],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E10",
+   "method": "GET",
+   "path": "/admin/usersapi",
+   "file": "routes\\app.js",
+   "line": 42,
+   "snippet": "router.get('/admin/usersapi', authHandler.isAuthenticated, appHandler.",
+   "handler": "listUsersAPI",
+   "comp": "C1",
+   "auth": [
+    "authHandler.isAuthenticated"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [],
+   "data": [],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E11",
+   "method": "GET",
+   "path": "/admin/users",
+   "file": "routes\\app.js",
+   "line": 44,
+   "snippet": "router.get('/admin/users', authHandler.isAuthenticated, function(req, ",
+   "handler": "<inline:44>",
+   "comp": "C4",
+   "auth": [
+    "authHandler.isAuthenticated"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [],
+   "data": [],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E12",
+   "method": "GET",
+   "path": "/redirect",
+   "file": "routes\\app.js",
+   "line": 48,
+   "snippet": "router.get('/redirect', appHandler.redirect)",
+   "handler": "redirect",
+   "comp": "C1",
+   "auth": [
+    "none"
+   ],
+   "authz": false,
+   "public": true,
+   "inputs": [
+    "query"
+   ],
+   "data": [],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E13",
+   "method": "POST",
+   "path": "/usersearch",
+   "file": "routes\\app.js",
+   "line": 50,
+   "snippet": "router.post('/usersearch', authHandler.isAuthenticated, appHandler.use",
+   "handler": "userSearch",
+   "comp": "C1",
+   "auth": [
+    "authHandler.isAuthenticated"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [
+    "body"
+   ],
+   "data": [
+    "identifier"
+   ],
+   "state_changing": true,
+   "id_param": false
+  },
+  {
+   "id": "E14",
+   "method": "POST",
+   "path": "/ping",
+   "file": "routes\\app.js",
+   "line": 52,
+   "snippet": "router.post('/ping', authHandler.isAuthenticated, appHandler.ping)",
+   "handler": "ping",
+   "comp": "C1",
+   "auth": [
+    "authHandler.isAuthenticated"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [
+    "body"
+   ],
+   "data": [
+    "pii"
+   ],
+   "state_changing": true,
+   "id_param": false
+  },
+  {
+   "id": "E15",
+   "method": "POST",
+   "path": "/products",
+   "file": "routes\\app.js",
+   "line": 54,
+   "snippet": "router.post('/products', authHandler.isAuthenticated, appHandler.produ",
+   "handler": "productSearch",
+   "comp": "C1",
+   "auth": [
+    "authHandler.isAuthenticated"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [
+    "body"
+   ],
+   "data": [],
+   "state_changing": true,
+   "id_param": false
+  },
+  {
+   "id": "E16",
+   "method": "POST",
+   "path": "/modifyproduct",
+   "file": "routes\\app.js",
+   "line": 56,
+   "snippet": "router.post('/modifyproduct', authHandler.isAuthenticated, appHandler.",
+   "handler": "modifyProductSubmit",
+   "comp": "C1",
+   "auth": [
+    "authHandler.isAuthenticated"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [
+    "body",
+    "query"
+   ],
+   "data": [],
+   "state_changing": true,
+   "id_param": false
+  },
+  {
+   "id": "E17",
+   "method": "POST",
+   "path": "/useredit",
+   "file": "routes\\app.js",
+   "line": 58,
+   "snippet": "router.post('/useredit', authHandler.isAuthenticated, appHandler.userE",
+   "handler": "userEditSubmit",
+   "comp": "C1",
+   "auth": [
+    "authHandler.isAuthenticated"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [
+    "body"
+   ],
+   "data": [
+    "credentials",
+    "identifier",
+    "pii"
+   ],
+   "state_changing": true,
+   "id_param": false
+  },
+  {
+   "id": "E18",
+   "method": "POST",
+   "path": "/calc",
+   "file": "routes\\app.js",
+   "line": 60,
+   "snippet": "router.post('/calc', authHandler.isAuthenticated, appHandler.calc)",
+   "handler": "calc",
+   "comp": "C1",
+   "auth": [
+    "authHandler.isAuthenticated"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [
+    "body"
+   ],
+   "data": [],
+   "state_changing": true,
+   "id_param": false
+  },
+  {
+   "id": "E19",
+   "method": "POST",
+   "path": "/bulkproducts",
+   "file": "routes\\app.js",
+   "line": 62,
+   "snippet": "router.post('/bulkproducts',authHandler.isAuthenticated, appHandler.bu",
+   "handler": "bulkProducts",
+   "comp": "C1",
+   "auth": [
+    "authHandler.isAuthenticated"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [
+    "query",
+    "files"
+   ],
+   "data": [],
+   "state_changing": true,
+   "id_param": false
+  },
+  {
+   "id": "E20",
+   "method": "POST",
+   "path": "/bulkproductslegacy",
+   "file": "routes\\app.js",
+   "line": 64,
+   "snippet": "router.post('/bulkproductslegacy',authHandler.isAuthenticated, appHand",
+   "handler": "bulkProductsLegacy",
+   "comp": "C1",
+   "auth": [
+    "authHandler.isAuthenticated"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [
+    "query",
+    "files"
+   ],
+   "data": [],
+   "state_changing": true,
+   "id_param": false
+  },
+  {
+   "id": "E21",
+   "method": "GET",
+   "path": "/",
+   "file": "routes\\main.js",
+   "line": 6,
+   "snippet": "router.get('/', authHandler.isAuthenticated, function (req, res) { res",
+   "handler": "<inline:6>",
+   "comp": "C5",
+   "auth": [
+    "authHandler.isAuthenticated"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [
+    "query"
+   ],
+   "data": [],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E22",
+   "method": "GET",
+   "path": "/login",
+   "file": "routes\\main.js",
+   "line": 10,
+   "snippet": "router.get('/login', authHandler.isNotAuthenticated, function (req, re",
+   "handler": "<inline:10>",
+   "comp": "C5",
+   "auth": [
+    "authHandler.isNotAuthenticated"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [],
+   "data": [
+    "identifier"
+   ],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E23",
+   "method": "GET",
+   "path": "/learn/vulnerability/:vuln",
+   "file": "routes\\main.js",
+   "line": 14,
+   "snippet": "router.get('/learn/vulnerability/:vuln', authHandler.isAuthenticated, ",
+   "handler": "<inline:14>",
+   "comp": "C5",
+   "auth": [
+    "authHandler.isAuthenticated"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [
+    "params"
+   ],
+   "data": [],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E24",
+   "method": "GET",
+   "path": "/learn",
+   "file": "routes\\main.js",
+   "line": 32,
+   "snippet": "router.get('/learn', authHandler.isAuthenticated, function (req, res) ",
+   "handler": "<inline:32>",
+   "comp": "C5",
+   "auth": [
+    "authHandler.isAuthenticated"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [],
+   "data": [],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E25",
+   "method": "GET",
+   "path": "/register",
+   "file": "routes\\main.js",
+   "line": 36,
+   "snippet": "router.get('/register', authHandler.isNotAuthenticated, function (req,",
+   "handler": "<inline:36>",
+   "comp": "C5",
+   "auth": [
+    "authHandler.isNotAuthenticated"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [],
+   "data": [],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E26",
+   "method": "GET",
+   "path": "/logout",
+   "file": "routes\\main.js",
+   "line": 40,
+   "snippet": "router.get('/logout', function (req, res) { req.logout(); res.redirect",
+   "handler": "<inline:40>",
+   "comp": "C5",
+   "auth": [
+    "none"
+   ],
+   "authz": false,
+   "public": true,
+   "inputs": [
+    "query"
+   ],
+   "data": [],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E27",
+   "method": "GET",
+   "path": "/forgotpw",
+   "file": "routes\\main.js",
+   "line": 45,
+   "snippet": "router.get('/forgotpw', function (req, res) { res.render('forgotpw') }",
+   "handler": "<inline:45>",
+   "comp": "C5",
+   "auth": [
+    "none"
+   ],
+   "authz": false,
+   "public": true,
+   "inputs": [],
+   "data": [],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E28",
+   "method": "GET",
+   "path": "/resetpw",
+   "file": "routes\\main.js",
+   "line": 49,
+   "snippet": "router.get('/resetpw', authHandler.resetPw)",
+   "handler": "resetPw",
+   "comp": "C2",
+   "auth": [
+    "none"
+   ],
+   "authz": false,
+   "public": true,
+   "inputs": [
+    "query"
+   ],
+   "data": [
+    "identifier",
+    "secret"
+   ],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E29",
+   "method": "POST",
+   "path": "/login",
+   "file": "routes\\main.js",
+   "line": 51,
+   "snippet": "router.post('/login', passport.authenticate('login', { successRedirect",
+   "handler": null,
+   "comp": null,
+   "auth": [
+    "none"
+   ],
+   "authz": false,
+   "public": true,
+   "inputs": [],
+   "data": [],
+   "state_changing": true,
+   "id_param": false
+  },
+  {
+   "id": "E30",
+   "method": "POST",
+   "path": "/register",
+   "file": "routes\\main.js",
+   "line": 57,
+   "snippet": "router.post('/register', passport.authenticate('signup', { successRedi",
+   "handler": null,
+   "comp": null,
+   "auth": [
+    "none"
+   ],
+   "authz": false,
+   "public": true,
+   "inputs": [],
+   "data": [],
+   "state_changing": true,
+   "id_param": false
+  },
+  {
+   "id": "E31",
+   "method": "POST",
+   "path": "/forgotpw",
+   "file": "routes\\main.js",
+   "line": 63,
+   "snippet": "router.post('/forgotpw', authHandler.forgotPw)",
+   "handler": "forgotPw",
+   "comp": "C2",
+   "auth": [
+    "none"
+   ],
+   "authz": false,
+   "public": true,
+   "inputs": [
+    "body",
+    "query"
+   ],
+   "data": [
+    "identifier",
+    "pii"
+   ],
+   "state_changing": true,
+   "id_param": false
+  },
+  {
+   "id": "E32",
+   "method": "POST",
+   "path": "/resetpw",
+   "file": "routes\\main.js",
+   "line": 65,
+   "snippet": "router.post('/resetpw', authHandler.resetPwSubmit)",
+   "handler": "resetPwSubmit",
+   "comp": "C2",
+   "auth": [
+    "none"
+   ],
+   "authz": false,
+   "public": true,
+   "inputs": [
+    "body",
+    "query"
+   ],
+   "data": [
+    "credentials",
+    "identifier",
+    "secret"
+   ],
+   "state_changing": true,
+   "id_param": false
+  }
+ ],
+ "signals": [
+  {
+   "type": "cmd-exec",
+   "file": "core\\appHandler.js",
+   "line": 39,
+   "fid": 6,
+   "func": "ping",
+   "snippet": "exec('ping -c 2 ' + req.body.address, function (err, stdout, stderr) { output = ",
+   "check": "exec('ping -c 2 ' + req.body.a",
+   "tainted": true,
+   "dynamic": true,
+   "id": "S1",
+   "comp": "C1",
+   "entries": [
+    "E14"
+   ],
+   "path": [
+    "E14",
+    "C1",
+    "S1"
+   ]
+  },
+  {
+   "type": "code-eval",
+   "file": "core\\appHandler.js",
+   "line": 197,
+   "fid": 14,
+   "func": "calc",
+   "snippet": "mathjs.eval(req.body.eqn)",
+   "check": "mathjs.eval(req.body.eqn)",
+   "tainted": true,
+   "id": "S2",
+   "comp": "C1",
+   "entries": [
+    "E18"
+   ],
+   "path": [
+    "E18",
+    "C1",
+    "S2"
+   ]
+  },
+  {
+   "type": "deser",
+   "file": "core\\appHandler.js",
+   "line": 218,
+   "fid": 16,
+   "func": "bulkProductsLegacy",
+   "snippet": "serialize.unserialize(req.files.products.data.toString('utf8'))",
+   "check": "serialize.unserialize(req.file",
+   "tainted": true,
+   "id": "S3",
+   "comp": "C1",
+   "entries": [
+    "E20"
+   ],
+   "path": [
+    "E20",
+    "C1",
+    "S3"
+   ]
+  },
+  {
+   "type": "hardcoded-secret",
+   "file": "server.js",
+   "line": 24,
+   "fid": 0,
+   "func": "<module>",
+   "snippet": "secret = \"***\"",
+   "check": "secret",
+   "tainted": false,
+   "id": "S4",
+   "comp": "C6",
+   "entries": [],
+   "path": [
+    "S4"
+   ]
+  },
+  {
+   "type": "open-redirect",
+   "file": "core\\appHandler.js",
+   "line": 188,
+   "fid": 13,
+   "func": "redirect",
+   "snippet": "res.redirect(req.query.url)",
+   "check": "res.redirect(req.query.url)",
+   "tainted": true,
+   "id": "S5",
+   "comp": "C1",
+   "entries": [
+    "E1",
+    "E12",
+    "E16",
+    "E19",
+    "E20",
+    "E21",
+    "E26",
+    "E28",
+    "E31",
+    "E32"
+   ],
+   "path": [
+    "E12",
+    "C1",
+    "S5"
+   ]
+  },
+  {
+   "type": "open-redirect",
+   "file": "core\\appHandler.js",
+   "line": 227,
+   "fid": 16,
+   "func": "bulkProductsLegacy",
+   "snippet": "res.redirect('/app/products')",
+   "check": "res.redirect('/app/products')",
+   "tainted": true,
+   "id": "S6",
+   "comp": "C1",
+   "entries": [
+    "E20"
+   ],
+   "path": [
+    "E20",
+    "C1",
+    "S6"
+   ]
+  },
+  {
+   "type": "open-redirect",
+   "file": "core\\appHandler.js",
+   "line": 244,
+   "fid": 17,
+   "func": "bulkProducts",
+   "snippet": "res.redirect('/app/products')",
+   "check": "res.redirect('/app/products')",
+   "tainted": true,
+   "id": "S7",
+   "comp": "C1",
+   "entries": [
+    "E19"
+   ],
+   "path": [
+    "E19",
+    "C1",
+    "S7"
+   ]
+  },
+  {
+   "type": "session-insecure",
+   "file": "server.js",
+   "line": 23,
+   "fid": 0,
+   "func": "<module>",
+   "snippet": "session({ secret: 'keyboard cat', resave: true, saveUninitialized: true, cookie:",
+   "check": "session({",
+   "tainted": false,
+   "flags": [
+    "secure-not-set"
+   ],
+   "id": "S8",
+   "comp": "C6",
+   "entries": [],
+   "path": [
+    "S8"
+   ]
+  },
+  {
+   "type": "sqli",
+   "file": "core\\appHandler.js",
+   "line": 11,
+   "fid": 5,
+   "func": "userSearch",
+   "snippet": "db.sequelize.query(query, { model: db.User })",
+   "check": "db.sequelize.query(query, {",
+   "tainted": true,
+   "dynamic": true,
+   "id": "S9",
+   "comp": "C1",
+   "entries": [
+    "E13"
+   ],
+   "path": [
+    "E13",
+    "C1",
+    "S9"
+   ]
+  },
+  {
+   "type": "xxe",
+   "file": "core\\appHandler.js",
+   "line": 235,
+   "fid": 17,
+   "func": "bulkProducts",
+   "snippet": "libxmljs.parseXmlString(req.files.products.data.toString('utf8'), {noent:true,no",
+   "check": "libxmljs.parseXmlString(req.fi",
+   "tainted": true,
+   "id": "S10",
+   "comp": "C1",
+   "entries": [
+    "E19"
+   ],
+   "path": [
+    "E19",
+    "C1",
+    "S10"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "core\\appHandler.js",
+   "line": 11,
+   "fid": 5,
+   "func": "userSearch",
+   "snippet": "db.sequelize.query(query, { model: db.User })",
+   "check": "db.sequelize.query(query, {",
+   "tainted": true,
+   "rw": "read",
+   "table": "Users",
+   "tags": [
+    "identifier"
+   ],
+   "method": "query",
+   "dsid": "D1",
+   "id": "S11",
+   "comp": "C1",
+   "entries": [
+    "E13"
+   ],
+   "path": [
+    "E13",
+    "C1",
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "core\\appHandler.js",
+   "line": 48,
+   "fid": 7,
+   "func": "listProducts",
+   "snippet": "db.Product.findAll()",
+   "check": "db.Product.findAll()",
+   "tainted": false,
+   "rw": "read",
+   "table": "Product",
+   "tags": [],
+   "method": "findAll",
+   "dsid": "D1",
+   "id": "S12",
+   "comp": "C1",
+   "entries": [
+    "E5"
+   ],
+   "path": [
+    "E5",
+    "C1",
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "core\\appHandler.js",
+   "line": 59,
+   "fid": 8,
+   "func": "productSearch",
+   "snippet": "db.Product.findAll({ where: { name: { [Op.like]: '%' + req.body.name + '%' } } }",
+   "check": "db.Product.findAll({",
+   "tainted": true,
+   "rw": "read",
+   "table": "Product",
+   "tags": [],
+   "method": "findAll",
+   "dsid": "D1",
+   "id": "S13",
+   "comp": "C1",
+   "entries": [
+    "E15"
+   ],
+   "path": [
+    "E15",
+    "C1",
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "core\\appHandler.js",
+   "line": 85,
+   "fid": 9,
+   "func": "modifyProduct",
+   "snippet": "db.Product.find({ where: { 'id': req.query.id } })",
+   "check": "db.Product.find({",
+   "tainted": true,
+   "rw": "read",
+   "table": "Product",
+   "tags": [],
+   "method": "find",
+   "dsid": "D1",
+   "id": "S14",
+   "comp": "C1",
+   "entries": [
+    "E6"
+   ],
+   "path": [
+    "E6",
+    "C1",
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "core\\appHandler.js",
+   "line": 107,
+   "fid": 10,
+   "func": "modifyProductSubmit",
+   "snippet": "db.Product.find({ where: { 'id': req.body.id } })",
+   "check": "db.Product.find({",
+   "tainted": true,
+   "rw": "read",
+   "table": "Product",
+   "tags": [],
+   "method": "find",
+   "dsid": "D1",
+   "id": "S15",
+   "comp": "C1",
+   "entries": [
+    "E16"
+   ],
+   "path": [
+    "E16",
+    "C1",
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "core\\appHandler.js",
+   "line": 145,
+   "fid": 12,
+   "func": "userEditSubmit",
+   "snippet": "db.User.find({ where: { 'id': req.body.id } })",
+   "check": "db.User.find({",
+   "tainted": true,
+   "rw": "read",
+   "table": "User",
+   "tags": [
+    "credentials",
+    "identifier",
+    "pii"
+   ],
+   "method": "find",
+   "dsid": "D1",
+   "id": "S16",
+   "comp": "C1",
+   "entries": [
+    "E17"
+   ],
+   "path": [
+    "E17",
+    "C1",
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "core\\appHandler.js",
+   "line": 207,
+   "fid": 15,
+   "func": "listUsersAPI",
+   "snippet": "db.User.findAll({})",
+   "check": "db.User.findAll({})",
+   "tainted": false,
+   "rw": "read",
+   "table": "User",
+   "tags": [],
+   "method": "findAll",
+   "dsid": "D1",
+   "id": "S17",
+   "comp": "C1",
+   "entries": [
+    "E10"
+   ],
+   "path": [
+    "E10",
+    "C1",
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "core\\authHandler.js",
+   "line": 21,
+   "fid": 21,
+   "func": "forgotPw",
+   "snippet": "db.User.find({ where: { 'login': req.body.login } })",
+   "check": "db.User.find({",
+   "tainted": true,
+   "rw": "read",
+   "table": "User",
+   "tags": [
+    "identifier",
+    "pii"
+   ],
+   "method": "find",
+   "dsid": "D1",
+   "id": "S18",
+   "comp": "C2",
+   "entries": [
+    "E31"
+   ],
+   "path": [
+    "E31",
+    "C2",
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "core\\authHandler.js",
+   "line": 43,
+   "fid": 22,
+   "func": "resetPw",
+   "snippet": "db.User.find({ where: { 'login': req.query.login } })",
+   "check": "db.User.find({",
+   "tainted": true,
+   "rw": "read",
+   "table": "User",
+   "tags": [
+    "identifier",
+    "secret"
+   ],
+   "method": "find",
+   "dsid": "D1",
+   "id": "S19",
+   "comp": "C2",
+   "entries": [
+    "E28"
+   ],
+   "path": [
+    "E28",
+    "C2",
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "core\\authHandler.js",
+   "line": 72,
+   "fid": 23,
+   "func": "resetPwSubmit",
+   "snippet": "db.User.find({ where: { 'login': req.body.login } })",
+   "check": "db.User.find({",
+   "tainted": true,
+   "rw": "read",
+   "table": "User",
+   "tags": [
+    "credentials",
+    "identifier",
+    "secret"
+   ],
+   "method": "find",
+   "dsid": "D1",
+   "id": "S20",
+   "comp": "C2",
+   "entries": [
+    "E32"
+   ],
+   "path": [
+    "E32",
+    "C2",
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "core\\passport.js",
+   "line": 13,
+   "fid": 25,
+   "func": "exports",
+   "snippet": "db.User.findOne({ where: { 'id': uid } })",
+   "check": "db.User.findOne({",
+   "tainted": false,
+   "rw": "read",
+   "table": "User",
+   "tags": [
+    "credentials",
+    "identifier",
+    "pii"
+   ],
+   "method": "findOne",
+   "dsid": "D1",
+   "id": "S21",
+   "comp": "C3",
+   "entries": [],
+   "path": [
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "core\\passport.js",
+   "line": 31,
+   "fid": 25,
+   "func": "exports",
+   "snippet": "db.User.findOne({ where: { 'login': username } })",
+   "check": "db.User.findOne({",
+   "tainted": false,
+   "rw": "read",
+   "table": "User",
+   "tags": [
+    "credentials",
+    "identifier",
+    "pii"
+   ],
+   "method": "findOne",
+   "dsid": "D1",
+   "id": "S22",
+   "comp": "C3",
+   "entries": [],
+   "path": [
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "core\\passport.js",
+   "line": 55,
+   "fid": 27,
+   "func": "findOrCreateUser",
+   "snippet": "db.User.findOne({ where: { 'email': username } })",
+   "check": "db.User.findOne({",
+   "tainted": false,
+   "rw": "read",
+   "table": "User",
+   "tags": [
+    "credentials",
+    "identifier",
+    "pii"
+   ],
+   "method": "findOne",
+   "dsid": "D1",
+   "id": "S23",
+   "comp": "C3",
+   "entries": [],
+   "path": [
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "core\\passport.js",
+   "line": 65,
+   "fid": 27,
+   "func": "findOrCreateUser",
+   "snippet": "db.User.create({ email: req.body.email, password: createHash(password), name: re",
+   "check": "db.User.create({",
+   "tainted": true,
+   "rw": "write",
+   "table": "User",
+   "tags": [
+    "credentials",
+    "identifier",
+    "pii"
+   ],
+   "method": "create",
+   "dsid": "D1",
+   "id": "S24",
+   "comp": "C3",
+   "entries": [],
+   "path": [
+    "D1"
+   ]
+  }
+ ],
+ "flows": [
+  {
+   "id": "F1",
+   "from": "E1",
+   "to": "C4",
+   "kind": "entry"
+  },
+  {
+   "id": "F2",
+   "from": "E2",
+   "to": "C4",
+   "kind": "entry"
+  },
+  {
+   "id": "F3",
+   "from": "E3",
+   "to": "C4",
+   "kind": "entry"
+  },
+  {
+   "id": "F4",
+   "from": "E4",
+   "to": "C4",
+   "kind": "entry"
+  },
+  {
+   "id": "F5",
+   "from": "E5",
+   "to": "C1",
+   "kind": "entry"
+  },
+  {
+   "id": "F6",
+   "from": "E6",
+   "to": "C1",
+   "kind": "entry"
+  },
+  {
+   "id": "F7",
+   "from": "E7",
+   "to": "C1",
+   "kind": "entry"
+  },
+  {
+   "id": "F8",
+   "from": "E8",
+   "to": "C4",
+   "kind": "entry"
+  },
+  {
+   "id": "F9",
+   "from": "E9",
+   "to": "C4",
+   "kind": "entry"
+  },
+  {
+   "id": "F10",
+   "from": "E10",
+   "to": "C1",
+   "kind": "entry"
+  },
+  {
+   "id": "F11",
+   "from": "E11",
+   "to": "C4",
+   "kind": "entry"
+  },
+  {
+   "id": "F12",
+   "from": "E12",
+   "to": "C1",
+   "kind": "entry"
+  },
+  {
+   "id": "F13",
+   "from": "E13",
+   "to": "C1",
+   "kind": "entry"
+  },
+  {
+   "id": "F14",
+   "from": "E14",
+   "to": "C1",
+   "kind": "entry"
+  },
+  {
+   "id": "F15",
+   "from": "E15",
+   "to": "C1",
+   "kind": "entry"
+  },
+  {
+   "id": "F16",
+   "from": "E16",
+   "to": "C1",
+   "kind": "entry"
+  },
+  {
+   "id": "F17",
+   "from": "E17",
+   "to": "C1",
+   "kind": "entry"
+  },
+  {
+   "id": "F18",
+   "from": "E18",
+   "to": "C1",
+   "kind": "entry"
+  },
+  {
+   "id": "F19",
+   "from": "E19",
+   "to": "C1",
+   "kind": "entry"
+  },
+  {
+   "id": "F20",
+   "from": "E20",
+   "to": "C1",
+   "kind": "entry"
+  },
+  {
+   "id": "F21",
+   "from": "E21",
+   "to": "C5",
+   "kind": "entry"
+  },
+  {
+   "id": "F22",
+   "from": "E22",
+   "to": "C5",
+   "kind": "entry"
+  },
+  {
+   "id": "F23",
+   "from": "E23",
+   "to": "C5",
+   "kind": "entry"
+  },
+  {
+   "id": "F24",
+   "from": "E24",
+   "to": "C5",
+   "kind": "entry"
+  },
+  {
+   "id": "F25",
+   "from": "E25",
+   "to": "C5",
+   "kind": "entry"
+  },
+  {
+   "id": "F26",
+   "from": "E26",
+   "to": "C5",
+   "kind": "entry"
+  },
+  {
+   "id": "F27",
+   "from": "E27",
+   "to": "C5",
+   "kind": "entry"
+  },
+  {
+   "id": "F28",
+   "from": "E28",
+   "to": "C2",
+   "kind": "entry"
+  },
+  {
+   "id": "F29",
+   "from": "E31",
+   "to": "C2",
+   "kind": "entry"
+  },
+  {
+   "id": "F30",
+   "from": "E32",
+   "to": "C2",
+   "kind": "entry"
+  },
+  {
+   "id": "F31",
+   "from": "C4",
+   "to": "C1",
+   "kind": "call"
+  },
+  {
+   "id": "F32",
+   "from": "C5",
+   "to": "C1",
+   "kind": "call"
+  },
+  {
+   "id": "F33",
+   "from": "C2",
+   "to": "C1",
+   "kind": "call"
+  },
+  {
+   "id": "F34",
+   "from": "C1",
+   "to": "D1",
+   "kind": "db",
+   "rw": [
+    "read"
+   ],
+   "data": [
+    "credentials",
+    "identifier",
+    "pii"
+   ]
+  },
+  {
+   "id": "F35",
+   "from": "C2",
+   "to": "D1",
+   "kind": "db",
+   "rw": [
+    "read"
+   ],
+   "data": [
+    "credentials",
+    "identifier",
+    "pii",
+    "secret"
+   ]
+  },
+  {
+   "id": "F36",
+   "from": "C3",
+   "to": "D1",
+   "kind": "db",
+   "rw": [
+    "read",
+    "write"
+   ],
+   "data": [
+    "credentials",
+    "identifier",
+    "pii"
+   ]
+  }
+ ],
+ "flags": {
+  "rate_limit": {
+   "present": false,
+   "pattern": "rate.?limit|throttl|slow.?down|brute.?force|flask_limiter",
+   "scope": "code"
+  },
+  "csrf": {
+   "present": true,
+   "pattern": "csrf|xsrf|csurf|lusca",
+   "scope": "code"
+  },
+  "sec_headers": {
+   "present": false,
+   "pattern": "helmet|x-frame-options|content-security-policy|strict-transport-security",
+   "scope": "code"
+  },
+  "logging": {
+   "present": true,
+   "pattern": "winston|morgan|bunyan|pino|log4js|logging\\.(info|warning|error|getLogger|basicConfig)|loguru|structlog|\\blogger\\.",
+   "scope": "code"
+  },
+  "tls": {
+   "present": false,
+   "pattern": "https\\.createServer|require\\(['\\\"]https['\\\"]\\)|from ['\\\"]https['\\\"]|ssl_context|ssl\\.create_default_context|tls\\.createServer|\\bssl\\b",
+   "scope": "code"
+  },
+  "pwd_hash": {
+   "present": true,
+   "pattern": "bcrypt|argon2|scrypt|pbkdf2|passlib|generate_password_hash|hashlib|createHash|\\bmd5\\b|sha\\d+",
+   "scope": "code"
+  },
+  "privacy_notice": {
+   "present": false,
+   "pattern": "privacy|consent|gdpr|data.protection|cookie.policy",
+   "scope": "repo"
+  },
+  "erasure": {
+   "present": false,
+   "pattern": "delete.?account|erase|right.to.be.forgotten|remove.?account|deactivate|close.?account",
+   "scope": "repo"
+  },
+  "cors": {
+   "present": false,
+   "pattern": "cors"
+  },
+  "validation": {
+   "present": false,
+   "pattern": "joi|validator|ajv|marshmallow|pydantic"
+  }
+ },
+ "tracking_libs": [],
+ "packages": [
+  {
+   "name": "bcrypt",
+   "version": "^1.0.3",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": [
+    "GHSA-5wg4-74h6-q47v"
+   ]
+  },
+  {
+   "name": "csurf",
+   "version": "^1.9.0",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": []
+  },
+  {
+   "name": "ejs",
+   "version": "^2.5.7",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": [
+    "GHSA-ghr5-ch3p-vcr6",
+    "GHSA-phwq-j96m-2c2q"
+   ]
+  },
+  {
+   "name": "express",
+   "version": "^4.16.2",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": [
+    "GHSA-qw6h-vgh9-j6wx",
+    "GHSA-rv95-896h-c2vc"
+   ]
+  },
+  {
+   "name": "express-fileupload",
+   "version": "^0.4.0",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": [
+    "GHSA-9wcg-jrwf-8gg7",
+    "GHSA-q3w9-g74q-vp5f",
+    "GHSA-w4m6-x6c2-j5c9"
+   ]
+  },
+  {
+   "name": "express-flash",
+   "version": "0.0.2",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": []
+  },
+  {
+   "name": "express-session",
+   "version": "^1.15.6",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": []
+  },
+  {
+   "name": "flash",
+   "version": "^1.1.0",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": []
+  },
+  {
+   "name": "libxmljs",
+   "version": "^0.19.1",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": [
+    "GHSA-6433-x5p4-8jc7",
+    "GHSA-773h-w45w-f2f9",
+    "GHSA-jv72-59wq-8rxm",
+    "GHSA-mg49-jqgw-gcj6"
+   ]
+  },
+  {
+   "name": "mathjs",
+   "version": "3.10.1",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": [
+    "GHSA-pv8x-p9hq-j328",
+    "GHSA-vx5c-87qx-cv6c",
+    "GHSA-x2fc-mxcx-w4mf"
+   ]
+  },
+  {
+   "name": "md5",
+   "version": "^2.2.1",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": []
+  },
+  {
+   "name": "morgan",
+   "version": "^1.9.0",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": [
+    "GHSA-4vj7-5mj6-jm8m",
+    "GHSA-9f6g-j8ch-79g4",
+    "GHSA-gwg9-rgvj-4h5j",
+    "GHSA-jxfw-x594-9x9m"
+   ]
+  },
+  {
+   "name": "mysql2",
+   "version": "^1.4.2",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": [
+    "GHSA-3f6p-5ww8-9rcr",
+    "GHSA-49j4-86m8-q2jw",
+    "GHSA-4rch-2fh8-94vw",
+    "GHSA-fpw7-j2hg-69v5",
+    "GHSA-mqr2-w7wj-jjgr",
+    "GHSA-pmh2-wpjm-fj45",
+    "GHSA-rgwj-5xj2-c3m3"
+   ]
+  },
+  {
+   "name": "node-serialize",
+   "version": "0.0.4",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": [
+    "GHSA-q4v7-4rhw-9hqm"
+   ]
+  },
+  {
+   "name": "passport",
+   "version": "^0.4.0",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": [
+    "GHSA-v923-w3x8-wh69"
+   ]
+  },
+  {
+   "name": "passport-local",
+   "version": "^1.0.0",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": []
+  },
+  {
+   "name": "sequelize",
+   "version": "^4.13.10",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": [
+    "GHSA-8c25-f3mj-v6h8",
+    "GHSA-f598-mfpv-gmfx",
+    "GHSA-fw4p-36j9-rrj3",
+    "GHSA-j9xp-92vc-559j",
+    "GHSA-m9jw-237r-gvfv",
+    "GHSA-v8fg-2rw7-q452",
+    "GHSA-vqfx-gj96-3w95",
+    "GHSA-wrh9-cjv3-2hpw"
+   ]
+  },
+  {
+   "name": "winston",
+   "version": "^3.0.0",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": []
+  },
+  {
+   "name": "x-xss-protection",
+   "version": "^1.1.0",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": []
+  }
+ ],
+ "boundaries": [
+  {
+   "id": "B1",
+   "between": "internet | entrypoints",
+   "public_entries": 8,
+   "total": 32
+  },
+  {
+   "id": "B2",
+   "between": "application | datastores",
+   "ids": [
+    "D1"
+   ]
+  }
+ ],
+ "app_data": [
+  "credentials",
+  "identifier",
+  "pii",
+  "secret"
+ ],
+ "stats": {
+  "files": 12,
+  "functions": 52,
+  "entrypoints": 32,
+  "signals": 10,
+  "source_bytes": 20795,
+  "raw_tokens_est": 5199
+ }
+}

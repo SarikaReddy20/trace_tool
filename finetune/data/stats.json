@@ -1,0 +1,92 @@
+{
+ "skipped": {
+  "too_long": 7,
+  "variant_no_routes": 9
+ },
+ "train": {
+  "examples": 621,
+  "synthetic": 560,
+  "real": 61,
+  "sources": [
+   "dvws-node",
+   "flask-realworld-example-app",
+   "hackathon-starter",
+   "node-express-boilerplate",
+   "node-express-mongoose-demo",
+   "vulnerable-node",
+   "vulpy"
+  ],
+  "empty_additional": 15,
+  "label_counts": {
+   "hidden": 270,
+   "missing-function-authz": 304,
+   "mass-assignment": 367,
+   "plaintext-outbound": 71,
+   "recovery-abuse": 119,
+   "unrestricted-upload": 112,
+   "automated-signup": 195,
+   "unauth-sensitive-read": 305,
+   "jwt-no-revocation": 162,
+   "secret-in-query": 6,
+   "linking-externals": 7
+  },
+  "tokens_est": {
+   "median": 1931,
+   "max": 3984,
+   "total": 1220342
+  }
+ },
+ "val": {
+  "examples": 78,
+  "synthetic": 70,
+  "real": 8,
+  "sources": [
+   "microblog",
+   "vuln-nodejs-app"
+  ],
+  "empty_additional": 2,
+  "label_counts": {
+   "missing-function-authz": 39,
+   "plaintext-outbound": 10,
+   "unauth-sensitive-read": 39,
+   "mass-assignment": 53,
+   "unrestricted-upload": 16,
+   "recovery-abuse": 16,
+   "automated-signup": 19,
+   "jwt-no-revocation": 15,
+   "secret-in-query": 4
+  },
+  "tokens_est": {
+   "median": 1931,
+   "max": 3324,
+   "total": 153301
+  }
+ },
+ "test": {
+  "examples": 73,
+  "synthetic": 70,
+  "real": 3,
+  "sources": [
+   "NodeGoat",
+   "Vulnerable-Flask-App",
+   "dvna"
+  ],
+  "empty_additional": 3,
+  "label_counts": {
+   "unauth-sensitive-read": 43,
+   "missing-function-authz": 39,
+   "plaintext-outbound": 10,
+   "automated-signup": 29,
+   "mass-assignment": 42,
+   "jwt-no-revocation": 17,
+   "unrestricted-upload": 15,
+   "recovery-abuse": 21,
+   "secret-in-query": 1
+  },
+  "tokens_est": {
+   "median": 1862,
+   "max": 3112,
+   "total": 139891
+  }
+ }
+}

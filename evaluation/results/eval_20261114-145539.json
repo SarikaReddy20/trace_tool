@@ -1,0 +1,1114 @@
+{
+ "created": "2026-11-14 13:52:29",
+ "bench": "C:\\Users\\sarik\\Desktop\\trace_bench",
+ "approaches": [
+  "pattern",
+  "trace",
+  "raw-llm:qwen2.5-coder:7b",
+  "trace+llm:qwen2.5-coder:7b",
+  "trace+llm:trace-qwen"
+ ],
+ "osv": true,
+ "gold": {
+  "NodeGoat": {
+   "loc": 1521,
+   "raw_tokens": 14463,
+   "pattern": {
+    "findings": 7,
+    "matched_findings": 3,
+    "gold": 17,
+    "gold_found": 3,
+    "precision": 0.429,
+    "recall": 0.176,
+    "f1": 0.25,
+    "fdr": 0.571,
+    "cells": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 6,
+     "tn": 4
+    },
+    "fpr": 0.0,
+    "missed": [
+     "G3",
+     "G4",
+     "G5",
+     "G6",
+     "G7",
+     "G8",
+     "G9",
+     "G10",
+     "G11",
+     "G12",
+     "G13",
+     "G14",
+     "G16",
+     "G17"
+    ],
+    "unmatched": [
+     "OS command injection",
+     "Weak randomness (3 locations)",
+     "Weak randomness (2 locations)",
+     "Weak randomness (2 locations)"
+    ],
+    "by_severity": {
+     "Critical": 0,
+     "High": 3,
+     "Medium": 1,
+     "Low": 3
+    },
+    "seconds": 0.03,
+    "llm_input_tokens": null,
+    "consistency": 1.0
+   },
+   "trace": {
+    "findings": 20,
+    "matched_findings": 14,
+    "gold": 17,
+    "gold_found": 14,
+    "precision": 0.7,
+    "recall": 0.824,
+    "f1": 0.757,
+    "fdr": 0.3,
+    "cells": {
+     "tp": 9,
+     "fp": 2,
+     "fn": 0,
+     "tn": 2
+    },
+    "fpr": 0.5,
+    "missed": [
+     "G3",
+     "G5",
+     "G8"
+    ],
+    "unmatched": [
+     "No audit logging for authentication and state changes",
+     "No rate limiting on public endpoints",
+     "Hard-coded secret or credential in source (3 locations)",
+     "Person identifiers carried in URLs",
+     "Personal data collected without any privacy notice or consent mechanism",
+     "No data-erasure / account-deletion capability found"
+    ],
+    "by_severity": {
+     "Critical": 2,
+     "High": 7,
+     "Medium": 8,
+     "Low": 3
+    },
+    "seconds": 0.77,
+    "llm_input_tokens": 1188,
+    "raw_tokens": 13273,
+    "reduction_pct": 91.0,
+    "validation": {
+     "validated": 20,
+     "unverified": 0,
+     "rejected": 0
+    },
+    "consistency": 1.0
+   },
+   "raw-llm:qwen2.5-coder:7b": {
+    "findings": 0,
+    "matched_findings": 0,
+    "gold": 17,
+    "gold_found": 0,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0,
+    "fdr": null,
+    "cells": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 9,
+     "tn": 4
+    },
+    "fpr": 0.0,
+    "missed": [
+     "G1",
+     "G2",
+     "G3",
+     "G4",
+     "G5",
+     "G6",
+     "G7",
+     "G8",
+     "G9",
+     "G10",
+     "G11",
+     "G12",
+     "G13",
+     "G14",
+     "G15",
+     "G16",
+     "G17"
+    ],
+    "unmatched": [],
+    "by_severity": {
+     "Critical": 0,
+     "High": 0,
+     "Medium": 0,
+     "Low": 0
+    },
+    "seconds": 805.47,
+    "llm_input_tokens": 4951,
+    "llm": {
+     "input_tokens": 4951,
+     "files_included": 6,
+     "files_left_out": 15,
+     "proposed": 0,
+     "invalid": 0,
+     "error": null
+    }
+   },
+   "trace+llm:qwen2.5-coder:7b": {
+    "findings": 25,
+    "matched_findings": 17,
+    "gold": 17,
+    "gold_found": 14,
+    "precision": 0.68,
+    "recall": 0.824,
+    "f1": 0.745,
+    "fdr": 0.32,
+    "cells": {
+     "tp": 9,
+     "fp": 2,
+     "fn": 0,
+     "tn": 2
+    },
+    "fpr": 0.5,
+    "missed": [
+     "G3",
+     "G5",
+     "G8"
+    ],
+    "unmatched": [
+     "Cross-Site Scripting (XSS)",
+     "Broken Authentication",
+     "No audit logging for authentication and state changes",
+     "No rate limiting on public endpoints",
+     "Hard-coded secret or credential in source (3 locations)",
+     "Person identifiers carried in URLs",
+     "Personal data collected without any privacy notice or consent mechanism",
+     "No data-erasure / account-deletion capability found"
+    ],
+    "by_severity": {
+     "Critical": 2,
+     "High": 12,
+     "Medium": 8,
+     "Low": 3
+    },
+    "seconds": 309.26,
+    "llm_input_tokens": 1188,
+    "raw_tokens": 13273,
+    "reduction_pct": 91.0,
+    "validation": {
+     "validated": 20,
+     "unverified": 5,
+     "rejected": 0
+    },
+    "llm": {
+     "provider": "ollama",
+     "model": "qwen2.5-coder:7b",
+     "notes_applied": 1,
+     "proposed": 5,
+     "accepted": 5,
+     "rejected_invalid": 0,
+     "error": null
+    }
+   },
+   "trace+llm:trace-qwen": {
+    "findings": 23,
+    "matched_findings": 15,
+    "gold": 17,
+    "gold_found": 14,
+    "precision": 0.652,
+    "recall": 0.824,
+    "f1": 0.728,
+    "fdr": 0.348,
+    "cells": {
+     "tp": 9,
+     "fp": 2,
+     "fn": 0,
+     "tn": 2
+    },
+    "fpr": 0.5,
+    "missed": [
+     "G3",
+     "G5",
+     "G8"
+    ],
+    "unmatched": [
+     "Unauthenticated read of personal data via GET /profile",
+     "No audit logging for authentication and state changes",
+     "No rate limiting on public endpoints",
+     "Hard-coded secret or credential in source (3 locations)",
+     "Person identifiers carried in URLs",
+     "Mass assignment: request body stored without schema validation (POST /contributions)",
+     "Personal data collected without any privacy notice or consent mechanism",
+     "No data-erasure / account-deletion capability found"
+    ],
+    "by_severity": {
+     "Critical": 2,
+     "High": 8,
+     "Medium": 10,
+     "Low": 3
+    },
+    "seconds": 257.12,
+    "llm_input_tokens": 1188,
+    "raw_tokens": 13273,
+    "reduction_pct": 91.0,
+    "validation": {
+     "validated": 20,
+     "unverified": 3,
+     "rejected": 0
+    },
+    "llm": {
+     "provider": "ollama",
+     "model": "trace-qwen",
+     "notes_applied": 4,
+     "proposed": 3,
+     "accepted": 3,
+     "rejected_invalid": 0,
+     "error": null
+    }
+   }
+  },
+  "Vulnerable-Flask-App": {
+   "loc": 288,
+   "raw_tokens": 3017,
+   "pattern": {
+    "findings": 9,
+    "matched_findings": 5,
+    "gold": 14,
+    "gold_found": 5,
+    "precision": 0.556,
+    "recall": 0.357,
+    "f1": 0.435,
+    "fdr": 0.444,
+    "cells": {
+     "tp": 5,
+     "fp": 0,
+     "fn": 2,
+     "tn": 6
+    },
+    "fpr": 0.0,
+    "missed": [
+     "G2",
+     "G4",
+     "G5",
+     "G6",
+     "G8",
+     "G9",
+     "G11",
+     "G13",
+     "G14"
+    ],
+    "unmatched": [
+     "Weak randomness (2 locations)",
+     "Hard-coded secret",
+     "TLS certificate verification disabled",
+     "Cross-site scripting (unescaped output) (2 locations)"
+    ],
+    "by_severity": {
+     "Critical": 0,
+     "High": 2,
+     "Medium": 5,
+     "Low": 2
+    },
+    "seconds": 0.01,
+    "llm_input_tokens": null,
+    "consistency": 1.0
+   },
+   "trace": {
+    "findings": 17,
+    "matched_findings": 11,
+    "gold": 14,
+    "gold_found": 9,
+    "precision": 0.647,
+    "recall": 0.643,
+    "f1": 0.645,
+    "fdr": 0.353,
+    "cells": {
+     "tp": 7,
+     "fp": 3,
+     "fn": 0,
+     "tn": 3
+    },
+    "fpr": 0.5,
+    "missed": [
+     "G2",
+     "G4",
+     "G6",
+     "G10",
+     "G11"
+    ],
+    "unmatched": [
+     "Path traversal on file read",
+     "State-changing endpoints without authentication",
+     "Person identifiers carried in URLs",
+     "No security headers middleware",
+     "Personal data collected without any privacy notice or consent mechanism",
+     "No data-erasure / account-deletion capability found"
+    ],
+    "by_severity": {
+     "Critical": 3,
+     "High": 6,
+     "Medium": 5,
+     "Low": 3
+    },
+    "seconds": 0.24,
+    "llm_input_tokens": 699,
+    "raw_tokens": 3102,
+    "reduction_pct": 77.5,
+    "validation": {
+     "validated": 17,
+     "unverified": 0,
+     "rejected": 0
+    },
+    "consistency": 1.0
+   },
+   "raw-llm:qwen2.5-coder:7b": {
+    "findings": 15,
+    "matched_findings": 1,
+    "gold": 14,
+    "gold_found": 1,
+    "precision": 0.067,
+    "recall": 0.071,
+    "f1": 0.069,
+    "fdr": 0.933,
+    "cells": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 5,
+     "tn": 6
+    },
+    "fpr": 0.0,
+    "missed": [
+     "G2",
+     "G3",
+     "G4",
+     "G5",
+     "G6",
+     "G7",
+     "G8",
+     "G9",
+     "G10",
+     "G11",
+     "G12",
+     "G13",
+     "G14"
+    ],
+    "unmatched": [
+     "Insecure JWT Verification",
+     "Insecure JWT Verification",
+     "Insecure JWT Verification",
+     "Insecure JWT Verification",
+     "Insecure JWT Verification",
+     "Insecure JWT Verification",
+     "Insecure JWT Verification",
+     "Insecure JWT Verification",
+     "Insecure JWT Verification",
+     "Insecure JWT Verification",
+     "Insecure JWT Verification",
+     "Insecure JWT Verification",
+     "Insecure JWT Verification",
+     "Insecure JWT Verification"
+    ],
+    "by_severity": {
+     "Critical": 0,
+     "High": 15,
+     "Medium": 0,
+     "Low": 0
+    },
+    "seconds": 472.99,
+    "llm_input_tokens": 3278,
+    "llm": {
+     "input_tokens": 3278,
+     "files_included": 2,
+     "files_left_out": 0,
+     "proposed": 15,
+     "invalid": 0,
+     "error": null
+    }
+   },
+   "trace+llm:qwen2.5-coder:7b": {
+    "findings": 22,
+    "matched_findings": 13,
+    "gold": 14,
+    "gold_found": 9,
+    "precision": 0.591,
+    "recall": 0.643,
+    "f1": 0.616,
+    "fdr": 0.409,
+    "cells": {
+     "tp": 7,
+     "fp": 3,
+     "fn": 0,
+     "tn": 3
+    },
+    "fpr": 0.5,
+    "missed": [
+     "G2",
+     "G4",
+     "G6",
+     "G10",
+     "G11"
+    ],
+    "unmatched": [
+     "Path traversal on file read",
+     "State-changing endpoints without authentication",
+     "Cross-Site Scripting (XSS)",
+     "Broken Access Control",
+     "Broken Authentication",
+     "Person identifiers carried in URLs",
+     "No security headers middleware",
+     "Personal data collected without any privacy notice or consent mechanism",
+     "No data-erasure / account-deletion capability found"
+    ],
+    "by_severity": {
+     "Critical": 3,
+     "High": 11,
+     "Medium": 5,
+     "Low": 3
+    },
+    "seconds": 236.89,
+    "llm_input_tokens": 699,
+    "raw_tokens": 3102,
+    "reduction_pct": 77.5,
+    "validation": {
+     "validated": 17,
+     "unverified": 5,
+     "rejected": 0
+    },
+    "llm": {
+     "provider": "ollama",
+     "model": "qwen2.5-coder:7b",
+     "notes_applied": 1,
+     "proposed": 5,
+     "accepted": 5,
+     "rejected_invalid": 0,
+     "error": null
+    }
+   },
+   "trace+llm:trace-qwen": {
+    "findings": 21,
+    "matched_findings": 14,
+    "gold": 14,
+    "gold_found": 10,
+    "precision": 0.667,
+    "recall": 0.714,
+    "f1": 0.69,
+    "fdr": 0.333,
+    "cells": {
+     "tp": 7,
+     "fp": 3,
+     "fn": 0,
+     "tn": 3
+    },
+    "fpr": 0.5,
+    "missed": [
+     "G2",
+     "G4",
+     "G10",
+     "G11"
+    ],
+    "unmatched": [
+     "Path traversal on file read",
+     "State-changing endpoints without authentication",
+     "Person identifiers carried in URLs",
+     "Mass assignment: request body stored without schema validation (POST /register/user)",
+     "No security headers middleware",
+     "Personal data collected without any privacy notice or consent mechanism",
+     "No data-erasure / account-deletion capability found"
+    ],
+    "by_severity": {
+     "Critical": 3,
+     "High": 7,
+     "Medium": 8,
+     "Low": 3
+    },
+    "seconds": 247.29,
+    "llm_input_tokens": 699,
+    "raw_tokens": 3102,
+    "reduction_pct": 77.5,
+    "validation": {
+     "validated": 17,
+     "unverified": 4,
+     "rejected": 0
+    },
+    "llm": {
+     "provider": "ollama",
+     "model": "trace-qwen",
+     "notes_applied": 4,
+     "proposed": 4,
+     "accepted": 4,
+     "rejected_invalid": 0,
+     "error": null
+    }
+   }
+  },
+  "dvna": {
+   "loc": 681,
+   "raw_tokens": 5015,
+   "pattern": {
+    "findings": 7,
+    "matched_findings": 6,
+    "gold": 15,
+    "gold_found": 6,
+    "precision": 0.857,
+    "recall": 0.4,
+    "f1": 0.545,
+    "fdr": 0.143,
+    "cells": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 2,
+     "tn": 7
+    },
+    "fpr": 0.0,
+    "missed": [
+     "G3",
+     "G4",
+     "G5",
+     "G6",
+     "G7",
+     "G9",
+     "G10",
+     "G13",
+     "G15"
+    ],
+    "unmatched": [
+     "Weak hashing (MD5/SHA-1) (3 locations)"
+    ],
+    "by_severity": {
+     "Critical": 0,
+     "High": 4,
+     "Medium": 3,
+     "Low": 0
+    },
+    "seconds": 0.04,
+    "llm_input_tokens": null,
+    "consistency": 1.0
+   },
+   "trace": {
+    "findings": 17,
+    "matched_findings": 10,
+    "gold": 15,
+    "gold_found": 8,
+    "precision": 0.588,
+    "recall": 0.533,
+    "f1": 0.559,
+    "fdr": 0.412,
+    "cells": {
+     "tp": 5,
+     "fp": 3,
+     "fn": 1,
+     "tn": 4
+    },
+    "fpr": 0.429,
+    "missed": [
+     "G3",
+     "G4",
+     "G7",
+     "G9",
+     "G10",
+     "G13",
+     "G15"
+    ],
+    "unmatched": [
+     "Application serves sensitive data over plain HTTP",
+     "Personal data and credentials exposed in transit (no TLS in code)",
+     "Login endpoint without brute-force protection",
+     "No rate limiting on public endpoints",
+     "No security headers middleware",
+     "Personal data collected without any privacy notice or consent mechanism",
+     "No data-erasure / account-deletion capability found"
+    ],
+    "by_severity": {
+     "Critical": 4,
+     "High": 6,
+     "Medium": 4,
+     "Low": 3
+    },
+    "seconds": 0.4,
+    "llm_input_tokens": 1364,
+    "raw_tokens": 5199,
+    "reduction_pct": 73.8,
+    "validation": {
+     "validated": 17,
+     "unverified": 0,
+     "rejected": 0
+    },
+    "consistency": 1.0
+   },
+   "raw-llm:qwen2.5-coder:7b": {
+    "findings": 1,
+    "matched_findings": 1,
+    "gold": 15,
+    "gold_found": 1,
+    "precision": 1.0,
+    "recall": 0.067,
+    "f1": 0.125,
+    "fdr": 0.0,
+    "cells": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 5,
+     "tn": 7
+    },
+    "fpr": 0.0,
+    "missed": [
+     "G1",
+     "G3",
+     "G4",
+     "G5",
+     "G6",
+     "G7",
+     "G8",
+     "G9",
+     "G10",
+     "G11",
+     "G12",
+     "G13",
+     "G14",
+     "G15"
+    ],
+    "unmatched": [],
+    "by_severity": {
+     "Critical": 0,
+     "High": 1,
+     "Medium": 0,
+     "Low": 0
+    },
+    "seconds": 774.81,
+    "llm_input_tokens": 4972,
+    "llm": {
+     "input_tokens": 4972,
+     "files_included": 11,
+     "files_left_out": 1,
+     "proposed": 15,
+     "invalid": 14,
+     "error": null
+    }
+   },
+   "trace+llm:qwen2.5-coder:7b": {
+    "findings": 22,
+    "matched_findings": 11,
+    "gold": 15,
+    "gold_found": 9,
+    "precision": 0.5,
+    "recall": 0.6,
+    "f1": 0.545,
+    "fdr": 0.5,
+    "cells": {
+     "tp": 5,
+     "fp": 3,
+     "fn": 1,
+     "tn": 4
+    },
+    "fpr": 0.429,
+    "missed": [
+     "G3",
+     "G7",
+     "G9",
+     "G10",
+     "G13",
+     "G15"
+    ],
+    "unmatched": [
+     "Application serves sensitive data over plain HTTP",
+     "Personal data and credentials exposed in transit (no TLS in code)",
+     "Login endpoint without brute-force protection",
+     "Cross-Site Scripting (XSS)",
+     "Broken Authentication",
+     "Broken Access Control",
+     "Insufficient Logging and Monitoring",
+     "No rate limiting on public endpoints",
+     "No security headers middleware",
+     "Personal data collected without any privacy notice or consent mechanism",
+     "No data-erasure / account-deletion capability found"
+    ],
+    "by_severity": {
+     "Critical": 4,
+     "High": 11,
+     "Medium": 4,
+     "Low": 3
+    },
+    "seconds": 362.55,
+    "llm_input_tokens": 1364,
+    "raw_tokens": 5199,
+    "reduction_pct": 73.8,
+    "validation": {
+     "validated": 17,
+     "unverified": 5,
+     "rejected": 0
+    },
+    "llm": {
+     "provider": "ollama",
+     "model": "qwen2.5-coder:7b",
+     "notes_applied": 1,
+     "proposed": 5,
+     "accepted": 5,
+     "rejected_invalid": 0,
+     "error": null
+    }
+   },
+   "trace+llm:trace-qwen": {
+    "findings": 21,
+    "matched_findings": 12,
+    "gold": 15,
+    "gold_found": 11,
+    "precision": 0.571,
+    "recall": 0.733,
+    "f1": 0.642,
+    "fdr": 0.429,
+    "cells": {
+     "tp": 5,
+     "fp": 3,
+     "fn": 1,
+     "tn": 4
+    },
+    "fpr": 0.429,
+    "missed": [
+     "G3",
+     "G9",
+     "G13",
+     "G15"
+    ],
+    "unmatched": [
+     "Application serves sensitive data over plain HTTP",
+     "Personal data and credentials exposed in transit (no TLS in code)",
+     "Login endpoint without brute-force protection",
+     "No rate limiting on public endpoints",
+     "Unrestricted file upload on POST /bulkproductslegacy",
+     "Automated/fake account creation via /register",
+     "No security headers middleware",
+     "Personal data collected without any privacy notice or consent mechanism",
+     "No data-erasure / account-deletion capability found"
+    ],
+    "by_severity": {
+     "Critical": 4,
+     "High": 7,
+     "Medium": 7,
+     "Low": 3
+    },
+    "seconds": 305.83,
+    "llm_input_tokens": 1364,
+    "raw_tokens": 5199,
+    "reduction_pct": 73.8,
+    "validation": {
+     "validated": 17,
+     "unverified": 4,
+     "rejected": 0
+    },
+    "llm": {
+     "provider": "ollama",
+     "model": "trace-qwen",
+     "notes_applied": 4,
+     "proposed": 4,
+     "accepted": 4,
+     "rejected_invalid": 0,
+     "error": null
+    }
+   }
+  }
+ },
+ "clean": {
+  "flask-realworld-example-app": {
+   "loc": 862,
+   "pattern": {
+    "findings": 0,
+    "high_or_critical": 0,
+    "per_kloc": 0.0,
+    "seconds": 0.06,
+    "llm_input_tokens": null
+   },
+   "trace": {
+    "findings": 10,
+    "high_or_critical": 3,
+    "per_kloc": 11.6,
+    "seconds": 0.53,
+    "llm_input_tokens": 790,
+    "raw_tokens": 8607,
+    "reduction_pct": 90.8,
+    "validation": {
+     "validated": 10,
+     "unverified": 0,
+     "rejected": 0
+    }
+   }
+  },
+  "microblog": {
+   "loc": 1171,
+   "pattern": {
+    "findings": 2,
+    "high_or_critical": 1,
+    "per_kloc": 1.71,
+    "seconds": 0.07,
+    "llm_input_tokens": null
+   },
+   "trace": {
+    "findings": 11,
+    "high_or_critical": 3,
+    "per_kloc": 9.39,
+    "seconds": 0.93,
+    "llm_input_tokens": 1309,
+    "raw_tokens": 12997,
+    "reduction_pct": 89.9,
+    "validation": {
+     "validated": 11,
+     "unverified": 0,
+     "rejected": 0
+    }
+   }
+  },
+  "node-express-boilerplate": {
+   "loc": 1823,
+   "pattern": {
+    "findings": 2,
+    "high_or_critical": 1,
+    "per_kloc": 1.1,
+    "seconds": 0.17,
+    "llm_input_tokens": null
+   },
+   "trace": {
+    "findings": 10,
+    "high_or_critical": 2,
+    "per_kloc": 5.49,
+    "seconds": 0.81,
+    "llm_input_tokens": 758,
+    "raw_tokens": 13906,
+    "reduction_pct": 94.5,
+    "validation": {
+     "validated": 10,
+     "unverified": 0,
+     "rejected": 0
+    }
+   }
+  },
+  "node-express-mongoose-demo": {
+   "loc": 1252,
+   "pattern": {
+    "findings": 1,
+    "high_or_critical": 0,
+    "per_kloc": 0.8,
+    "seconds": 0.07,
+    "llm_input_tokens": null
+   },
+   "trace": {
+    "findings": 6,
+    "high_or_critical": 0,
+    "per_kloc": 4.79,
+    "seconds": 0.71,
+    "llm_input_tokens": 952,
+    "raw_tokens": 8378,
+    "reduction_pct": 88.6,
+    "validation": {
+     "validated": 6,
+     "unverified": 0,
+     "rejected": 0
+    }
+   }
+  },
+  "hackathon-starter": {
+   "loc": 6205,
+   "pattern": {
+    "findings": 10,
+    "high_or_critical": 0,
+    "per_kloc": 1.61,
+    "seconds": 0.37,
+    "llm_input_tokens": null
+   },
+   "trace": {
+    "findings": 13,
+    "high_or_critical": 5,
+    "per_kloc": 2.1,
+    "seconds": 4.53,
+    "llm_input_tokens": 3565,
+    "raw_tokens": 60445,
+    "reduction_pct": 94.1,
+    "validation": {
+     "validated": 13,
+     "unverified": 0,
+     "rejected": 0
+    }
+   }
+  }
+ },
+ "other": {
+  "vulpy": {
+   "loc": 1663,
+   "pattern": {
+    "findings": 15,
+    "high_or_critical": 4,
+    "per_kloc": 9.02,
+    "seconds": 0.21,
+    "llm_input_tokens": null
+   },
+   "trace": {
+    "findings": 17,
+    "high_or_critical": 6,
+    "per_kloc": 10.22,
+    "seconds": 1.3,
+    "llm_input_tokens": 1325,
+    "raw_tokens": 15336,
+    "reduction_pct": 91.4,
+    "validation": {
+     "validated": 17,
+     "unverified": 0,
+     "rejected": 0
+    }
+   }
+  },
+  "vulnerable-node": {
+   "loc": 1482,
+   "pattern": {
+    "findings": 15,
+    "high_or_critical": 7,
+    "per_kloc": 10.12,
+    "seconds": 0.11,
+    "llm_input_tokens": null
+   },
+   "trace": {
+    "findings": 39,
+    "high_or_critical": 20,
+    "per_kloc": 26.32,
+    "seconds": 1.14,
+    "llm_input_tokens": 2466,
+    "raw_tokens": 16725,
+    "reduction_pct": 85.3,
+    "validation": {
+     "validated": 39,
+     "unverified": 0,
+     "rejected": 0
+    }
+   }
+  },
+  "vuln-nodejs-app": {
+   "loc": 1284,
+   "pattern": {
+    "findings": 13,
+    "high_or_critical": 4,
+    "per_kloc": 10.12,
+    "seconds": 0.08,
+    "llm_input_tokens": null
+   },
+   "trace": {
+    "findings": 21,
+    "high_or_critical": 9,
+    "per_kloc": 16.36,
+    "seconds": 1.16,
+    "llm_input_tokens": 1768,
+    "raw_tokens": 12475,
+    "reduction_pct": 85.8,
+    "validation": {
+     "validated": 21,
+     "unverified": 0,
+     "rejected": 0
+    }
+   }
+  },
+  "dvws-node": {
+   "loc": 2790,
+   "pattern": {
+    "findings": 12,
+    "high_or_critical": 9,
+    "per_kloc": 4.3,
+    "seconds": 0.19,
+    "llm_input_tokens": null
+   },
+   "trace": {
+    "findings": 22,
+    "high_or_critical": 5,
+    "per_kloc": 7.89,
+    "seconds": 1.94,
+    "llm_input_tokens": 1960,
+    "raw_tokens": 29995,
+    "reduction_pct": 93.5,
+    "validation": {
+     "validated": 22,
+     "unverified": 0,
+     "rejected": 0
+    }
+   }
+  }
+ },
+ "summary": {
+  "pattern": {
+   "findings": 23,
+   "matched_findings": 14,
+   "gold": 46,
+   "gold_found": 14,
+   "precision": 0.609,
+   "recall": 0.304,
+   "f1": 0.406,
+   "fdr": 0.391,
+   "fpr": 0.0,
+   "seconds": 0.08,
+   "llm_input_tokens": null,
+   "reduction_pct": null,
+   "consistency": 1.0
+  },
+  "trace": {
+   "findings": 54,
+   "matched_findings": 35,
+   "gold": 46,
+   "gold_found": 31,
+   "precision": 0.648,
+   "recall": 0.674,
+   "f1": 0.661,
+   "fdr": 0.352,
+   "fpr": 0.471,
+   "seconds": 1.41,
+   "llm_input_tokens": 3251,
+   "reduction_pct": 80.8,
+   "consistency": 1.0
+  },
+  "raw-llm:qwen2.5-coder:7b": {
+   "findings": 16,
+   "matched_findings": 2,
+   "gold": 46,
+   "gold_found": 2,
+   "precision": 0.125,
+   "recall": 0.043,
+   "f1": 0.065,
+   "fdr": 0.875,
+   "fpr": 0.0,
+   "seconds": 2053.27,
+   "llm_input_tokens": 13201,
+   "reduction_pct": null,
+   "consistency": null
+  },
+  "trace+llm:qwen2.5-coder:7b": {
+   "findings": 69,
+   "matched_findings": 41,
+   "gold": 46,
+   "gold_found": 32,
+   "precision": 0.594,
+   "recall": 0.696,
+   "f1": 0.641,
+   "fdr": 0.406,
+   "fpr": 0.471,
+   "seconds": 908.7,
+   "llm_input_tokens": 3251,
+   "reduction_pct": 80.8,
+   "consistency": null
+  },
+  "trace+llm:trace-qwen": {
+   "findings": 65,
+   "matched_findings": 41,
+   "gold": 46,
+   "gold_found": 35,
+   "precision": 0.631,
+   "recall": 0.761,
+   "f1": 0.69,
+   "fdr": 0.369,
+   "fpr": 0.471,
+   "seconds": 810.24,
+   "llm_input_tokens": 3251,
+   "reduction_pct": 80.8,
+   "consistency": null
+  }
+ },
+ "llm_errors": {}
+}

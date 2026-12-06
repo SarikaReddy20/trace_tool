@@ -1,0 +1,1012 @@
+{
+ "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+ "version": "2.1.0",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "TRACE",
+     "version": "1.0",
+     "rules": [
+      {
+       "id": "SIG-cmd-exec",
+       "name": "SIG cmd exec",
+       "shortDescription": {
+        "text": "OS command execution with dynamic input"
+       },
+       "fullDescription": {
+        "text": "A shell command is built from dynamic values and executed on the host."
+       },
+       "help": {
+        "text": "Avoid shells; use execFile/subprocess with argument arrays and strict allow-lists."
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "STRIDE",
+         "Elevation of Privilege",
+         "A03:2021-Injection"
+        ],
+        "security-severity": "9.5"
+       }
+      },
+      {
+       "id": "SIG-code-eval",
+       "name": "SIG code eval",
+       "shortDescription": {
+        "text": "Dynamic code evaluation (eval/Function/exec)"
+       },
+       "fullDescription": {
+        "text": "Input reaches an evaluator that runs it as code in the application process."
+       },
+       "help": {
+        "text": "Replace eval with a safe parser (e.g. Number(), JSON.parse); never evaluate user input."
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "STRIDE",
+         "Elevation of Privilege",
+         "A03:2021-Injection"
+        ],
+        "security-severity": "9.5"
+       }
+      },
+      {
+       "id": "SIG-deser",
+       "name": "SIG deser",
+       "shortDescription": {
+        "text": "Unsafe deserialization"
+       },
+       "fullDescription": {
+        "text": "Untrusted data is deserialised with a library that can instantiate objects / run code."
+       },
+       "help": {
+        "text": "Use data-only formats (JSON) with schema validation; avoid pickle/node-serialize/yaml.load."
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "STRIDE",
+         "Elevation of Privilege",
+         "A08:2021-Software and Data Integrity Failures"
+        ],
+        "security-severity": "9.5"
+       }
+      },
+      {
+       "id": "SIG-sqli",
+       "name": "SIG sqli",
+       "shortDescription": {
+        "text": "SQL injection via string-built query"
+       },
+       "fullDescription": {
+        "text": "A query is assembled by concatenating/interpolating values, so attacker-controlled text can change the statement."
+       },
+       "help": {
+        "text": "Use parameterised queries / ORM bindings; never concatenate input into SQL."
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "STRIDE",
+         "Tampering",
+         "A03:2021-Injection"
+        ],
+        "security-severity": "9.5"
+       }
+      },
+      {
+       "id": "SIG-xxe",
+       "name": "SIG xxe",
+       "shortDescription": {
+        "text": "XML external entity processing enabled"
+       },
+       "fullDescription": {
+        "text": "The XML parser is configured to expand external entities."
+       },
+       "help": {
+        "text": "Disable entity expansion/DTD loading (noent:false)."
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "STRIDE",
+         "Information Disclosure",
+         "A05:2021-Security Misconfiguration"
+        ],
+        "security-severity": "7.5"
+       }
+      },
+      {
+       "id": "SIG-open-redirect",
+       "name": "SIG open redirect",
+       "shortDescription": {
+        "text": "Open redirect (3 locations)"
+       },
+       "fullDescription": {
+        "text": "The redirect target comes straight from a request parameter, enabling phishing via trusted links."
+       },
+       "help": {
+        "text": "Redirect only to allow-listed or relative paths."
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "STRIDE",
+         "Spoofing",
+         "A01:2021-Broken Access Control"
+        ],
+        "security-severity": "7.5"
+       }
+      },
+      {
+       "id": "ARC-no-tls",
+       "name": "ARC no tls",
+       "shortDescription": {
+        "text": "Application serves sensitive data over plain HTTP"
+       },
+       "fullDescription": {
+        "text": "No TLS configuration was found while routes handle credentials/personal data. (TLS may be terminated upstream - verify.)"
+       },
+       "help": {
+        "text": "Serve over HTTPS / enforce HSTS or document TLS termination."
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "STRIDE",
+         "Information Disclosure",
+         "A02:2021-Cryptographic Failures"
+        ],
+        "security-severity": "7.5"
+       }
+      },
+      {
+       "id": "LIN-data-disclosure-transport",
+       "name": "LIN data disclosure transport",
+       "shortDescription": {
+        "text": "Personal data and credentials exposed in transit (no TLS in code)"
+       },
+       "fullDescription": {
+        "text": "Personal data flows to clients without transport encryption configured in the application."
+       },
+       "help": {
+        "text": "Enforce TLS for all personal-data routes."
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "LINDDUN",
+         "Data Disclosure",
+         "A02:2021-Cryptographic Failures"
+        ],
+        "security-severity": "7.5"
+       }
+      },
+      {
+       "id": "ARC-admin-authz",
+       "name": "ARC admin authz",
+       "shortDescription": {
+        "text": "Admin routes without role-based authorisation"
+       },
+       "fullDescription": {
+        "text": "Admin-style routes show no role/permission check."
+       },
+       "help": {
+        "text": "Enforce role checks server-side on every admin route."
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "STRIDE",
+         "Elevation of Privilege",
+         "A01:2021-Broken Access Control"
+        ],
+        "security-severity": "7.5"
+       }
+      },
+      {
+       "id": "ARC-login-bruteforce",
+       "name": "ARC login bruteforce",
+       "shortDescription": {
+        "text": "Login endpoint without brute-force protection"
+       },
+       "fullDescription": {
+        "text": "Credential-guessing is possible because no rate limiting / lockout control exists in the code."
+       },
+       "help": {
+        "text": "Add rate limiting, account lockout/back-off and MFA."
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "STRIDE",
+         "Spoofing",
+         "A07:2021-Identification and Authentication Failures"
+        ],
+        "security-severity": "7.5"
+       }
+      },
+      {
+       "id": "ARC-no-ratelimit",
+       "name": "ARC no ratelimit",
+       "shortDescription": {
+        "text": "No rate limiting on public endpoints"
+       },
+       "fullDescription": {
+        "text": "Unauthenticated callers can issue unlimited requests."
+       },
+       "help": {
+        "text": "Add global and per-route rate limits."
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "STRIDE",
+         "Denial of Service",
+         "A04:2021-Insecure Design"
+        ],
+        "security-severity": "5.0"
+       }
+      },
+      {
+       "id": "DEP-known-vulns",
+       "name": "DEP known vulns",
+       "shortDescription": {
+        "text": "Dependencies with known vulnerabilities (11)"
+       },
+       "fullDescription": {
+        "text": "OSV.dev reports advisories for: bcrypt (GHSA-5wg4-74h6-q47v), ejs (GHSA-ghr5-ch3p-vcr6), express (GHSA-qw6h-vgh9-j6wx), express-fileupload (GHSA-9wcg-jrwf-8gg7), libxmljs (GHSA-6433-x5p4-8jc7)"
+       },
+       "help": {
+        "text": "Upgrade to patched versions; add dependency scanning to CI."
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "STRIDE",
+         "Elevation of Privilege",
+         "A06:2021-Vulnerable and Outdated Components"
+        ],
+        "security-severity": "5.0"
+       }
+      },
+      {
+       "id": "SIG-hardcoded-secret",
+       "name": "SIG hardcoded secret",
+       "shortDescription": {
+        "text": "Hard-coded secret or credential in source"
+       },
+       "fullDescription": {
+        "text": "A secret value is committed to source, so anyone with the code can forge sessions/tokens or log in."
+       },
+       "help": {
+        "text": "Load secrets from environment/secret manager; rotate the exposed values."
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "STRIDE",
+         "Spoofing",
+         "A02:2021-Cryptographic Failures"
+        ],
+        "security-severity": "5.0"
+       }
+      },
+      {
+       "id": "SIG-session-insecure",
+       "name": "SIG session insecure",
+       "shortDescription": {
+        "text": "Insecure session cookie configuration"
+       },
+       "fullDescription": {
+        "text": "Session cookies lack Secure/HttpOnly protections, easing theft or interception."
+       },
+       "help": {
+        "text": "Set secure, httpOnly and sameSite on session cookies."
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "STRIDE",
+         "Spoofing",
+         "A05:2021-Security Misconfiguration"
+        ],
+        "security-severity": "5.0"
+       }
+      },
+      {
+       "id": "ARC-no-headers",
+       "name": "ARC no headers",
+       "shortDescription": {
+        "text": "No security headers middleware"
+       },
+       "fullDescription": {
+        "text": "No helmet/CSP/HSTS configuration found, leaving browser protections at defaults."
+       },
+       "help": {
+        "text": "Add helmet (or equivalent) with CSP, HSTS and frame protections."
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "STRIDE",
+         "Information Disclosure",
+         "A05:2021-Security Misconfiguration"
+        ],
+        "security-severity": "2.0"
+       }
+      },
+      {
+       "id": "LIN-unawareness",
+       "name": "LIN unawareness",
+       "shortDescription": {
+        "text": "Personal data collected without any privacy notice or consent mechanism"
+       },
+       "fullDescription": {
+        "text": "Routes collect personal data but neither code nor templates mention privacy/consent."
+       },
+       "help": {
+        "text": "Provide a privacy notice and record consent where required."
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "LINDDUN",
+         "Unawareness",
+         "A04:2021-Insecure Design"
+        ],
+        "security-severity": "2.0"
+       }
+      },
+      {
+       "id": "LIN-noncompliance-erasure",
+       "name": "LIN noncompliance erasure",
+       "shortDescription": {
+        "text": "No data-erasure / account-deletion capability found"
+       },
+       "fullDescription": {
+        "text": "Personal data is stored but no route or code supports deletion requests."
+       },
+       "help": {
+        "text": "Add account deletion / data erasure and retention limits."
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "LINDDUN",
+         "Non-compliance",
+         "A04:2021-Insecure Design"
+        ],
+        "security-severity": "2.0"
+       }
+      }
+     ]
+    }
+   },
+   "originalUriBaseIds": {
+    "SRCROOT": {
+     "description": {
+      "text": "root of repository dvna"
+     }
+    }
+   },
+   "results": [
+    {
+     "ruleId": "SIG-cmd-exec",
+     "level": "error",
+     "message": {
+      "text": "OS command execution with dynamic input. A shell command is built from dynamic values and executed on the host."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "core/appHandler.js",
+         "uriBaseId": "SRCROOT"
+        },
+        "region": {
+         "startLine": 39
+        }
+       }
+      }
+     ],
+     "properties": {
+      "traceId": "T1",
+      "framework": "STRIDE",
+      "category": "Elevation of Privilege",
+      "severity": "Critical",
+      "risk": 20,
+      "status": "validated",
+      "source": "rule",
+      "attackPath": [
+       "E14",
+       "C1",
+       "S1"
+      ],
+      "mitigation": "Avoid shells; use execFile/subprocess with argument arrays and strict allow-lists."
+     }
+    },
+    {
+     "ruleId": "SIG-code-eval",
+     "level": "error",
+     "message": {
+      "text": "Dynamic code evaluation (eval/Function/exec). Input reaches an evaluator that runs it as code in the application process."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "core/appHandler.js",
+         "uriBaseId": "SRCROOT"
+        },
+        "region": {
+         "startLine": 197
+        }
+       }
+      }
+     ],
+     "properties": {
+      "traceId": "T2",
+      "framework": "STRIDE",
+      "category": "Elevation of Privilege",
+      "severity": "Critical",
+      "risk": 20,
+      "status": "validated",
+      "source": "rule",
+      "attackPath": [
+       "E18",
+       "C1",
+       "S2"
+      ],
+      "mitigation": "Replace eval with a safe parser (e.g. Number(), JSON.parse); never evaluate user input."
+     }
+    },
+    {
+     "ruleId": "SIG-deser",
+     "level": "error",
+     "message": {
+      "text": "Unsafe deserialization. Untrusted data is deserialised with a library that can instantiate objects / run code."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "core/appHandler.js",
+         "uriBaseId": "SRCROOT"
+        },
+        "region": {
+         "startLine": 218
+        }
+       }
+      }
+     ],
+     "properties": {
+      "traceId": "T3",
+      "framework": "STRIDE",
+      "category": "Elevation of Privilege",
+      "severity": "Critical",
+      "risk": 20,
+      "status": "validated",
+      "source": "rule",
+      "attackPath": [
+       "E20",
+       "C1",
+       "S3"
+      ],
+      "mitigation": "Use data-only formats (JSON) with schema validation; avoid pickle/node-serialize/yaml.load."
+     }
+    },
+    {
+     "ruleId": "SIG-sqli",
+     "level": "error",
+     "message": {
+      "text": "SQL injection via string-built query. A query is assembled by concatenating/interpolating values, so attacker-controlled text can change the statement."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "core/appHandler.js",
+         "uriBaseId": "SRCROOT"
+        },
+        "region": {
+         "startLine": 11
+        }
+       }
+      }
+     ],
+     "properties": {
+      "traceId": "T4",
+      "framework": "STRIDE",
+      "category": "Tampering",
+      "severity": "Critical",
+      "risk": 20,
+      "status": "validated",
+      "source": "rule",
+      "attackPath": [
+       "E13",
+       "C1",
+       "S9",
+       "D1"
+      ],
+      "mitigation": "Use parameterised queries / ORM bindings; never concatenate input into SQL."
+     }
+    },
+    {
+     "ruleId": "SIG-xxe",
+     "level": "error",
+     "message": {
+      "text": "XML external entity processing enabled. The XML parser is configured to expand external entities."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "core/appHandler.js",
+         "uriBaseId": "SRCROOT"
+        },
+        "region": {
+         "startLine": 235
+        }
+       }
+      }
+     ],
+     "properties": {
+      "traceId": "T5",
+      "framework": "STRIDE",
+      "category": "Information Disclosure",
+      "severity": "High",
+      "risk": 16,
+      "status": "validated",
+      "source": "rule",
+      "attackPath": [
+       "E19",
+       "C1",
+       "S10"
+      ],
+      "mitigation": "Disable entity expansion/DTD loading (noent:false)."
+     }
+    },
+    {
+     "ruleId": "SIG-open-redirect",
+     "level": "error",
+     "message": {
+      "text": "Open redirect (3 locations). The redirect target comes straight from a request parameter, enabling phishing via trusted links."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "core/appHandler.js",
+         "uriBaseId": "SRCROOT"
+        },
+        "region": {
+         "startLine": 188
+        }
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "core/appHandler.js",
+         "uriBaseId": "SRCROOT"
+        },
+        "region": {
+         "startLine": 227
+        }
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "core/appHandler.js",
+         "uriBaseId": "SRCROOT"
+        },
+        "region": {
+         "startLine": 244
+        }
+       }
+      }
+     ],
+     "properties": {
+      "traceId": "T6",
+      "framework": "STRIDE",
+      "category": "Spoofing",
+      "severity": "High",
+      "risk": 15,
+      "status": "validated",
+      "source": "rule",
+      "attackPath": [
+       "E12",
+       "C1",
+       "S5"
+      ],
+      "mitigation": "Redirect only to allow-listed or relative paths."
+     }
+    },
+    {
+     "ruleId": "ARC-no-tls",
+     "level": "error",
+     "message": {
+      "text": "Application serves sensitive data over plain HTTP. No TLS configuration was found while routes handle credentials/personal data. (TLS may be terminated upstream - verify.)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "routes/app.js",
+         "uriBaseId": "SRCROOT"
+        },
+        "region": {
+         "startLine": 30
+        }
+       }
+      }
+     ],
+     "properties": {
+      "traceId": "T7",
+      "framework": "STRIDE",
+      "category": "Information Disclosure",
+      "severity": "High",
+      "risk": 15,
+      "status": "validated",
+      "source": "rule",
+      "attackPath": [
+       "B1",
+       "E7"
+      ],
+      "mitigation": "Serve over HTTPS / enforce HSTS or document TLS termination."
+     }
+    },
+    {
+     "ruleId": "LIN-data-disclosure-transport",
+     "level": "error",
+     "message": {
+      "text": "Personal data and credentials exposed in transit (no TLS in code). Personal data flows to clients without transport encryption configured in the application."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "routes/app.js",
+         "uriBaseId": "SRCROOT"
+        },
+        "region": {
+         "startLine": 30
+        }
+       }
+      }
+     ],
+     "properties": {
+      "traceId": "T8",
+      "framework": "LINDDUN",
+      "category": "Data Disclosure",
+      "severity": "High",
+      "risk": 15,
+      "status": "validated",
+      "source": "rule",
+      "attackPath": [
+       "B1",
+       "E7"
+      ],
+      "mitigation": "Enforce TLS for all personal-data routes."
+     }
+    },
+    {
+     "ruleId": "ARC-admin-authz",
+     "level": "error",
+     "message": {
+      "text": "Admin routes without role-based authorisation. Admin-style routes show no role/permission check."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "routes/app.js",
+         "uriBaseId": "SRCROOT"
+        },
+        "region": {
+         "startLine": 42
+        }
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "routes/app.js",
+         "uriBaseId": "SRCROOT"
+        },
+        "region": {
+         "startLine": 44
+        }
+       }
+      }
+     ],
+     "properties": {
+      "traceId": "T9",
+      "framework": "STRIDE",
+      "category": "Elevation of Privilege",
+      "severity": "High",
+      "risk": 15,
+      "status": "validated",
+      "source": "rule",
+      "attackPath": [
+       "E10",
+       "C1"
+      ],
+      "mitigation": "Enforce role checks server-side on every admin route."
+     }
+    },
+    {
+     "ruleId": "ARC-login-bruteforce",
+     "level": "error",
+     "message": {
+      "text": "Login endpoint without brute-force protection. Credential-guessing is possible because no rate limiting / lockout control exists in the code."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "routes/main.js",
+         "uriBaseId": "SRCROOT"
+        },
+        "region": {
+         "startLine": 51
+        }
+       }
+      }
+     ],
+     "properties": {
+      "traceId": "T10",
+      "framework": "STRIDE",
+      "category": "Spoofing",
+      "severity": "High",
+      "risk": 12,
+      "status": "validated",
+      "source": "rule",
+      "attackPath": [
+       "E29"
+      ],
+      "mitigation": "Add rate limiting, account lockout/back-off and MFA."
+     }
+    },
+    {
+     "ruleId": "ARC-no-ratelimit",
+     "level": "warning",
+     "message": {
+      "text": "No rate limiting on public endpoints. Unauthenticated callers can issue unlimited requests."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "routes/app.js",
+         "uriBaseId": "SRCROOT"
+        },
+        "region": {
+         "startLine": 48
+        }
+       }
+      }
+     ],
+     "properties": {
+      "traceId": "T11",
+      "framework": "STRIDE",
+      "category": "Denial of Service",
+      "severity": "Medium",
+      "risk": 9,
+      "status": "validated",
+      "source": "rule",
+      "attackPath": [
+       "E12",
+       "C1"
+      ],
+      "mitigation": "Add global and per-route rate limits."
+     }
+    },
+    {
+     "ruleId": "DEP-known-vulns",
+     "level": "warning",
+     "message": {
+      "text": "Dependencies with known vulnerabilities (11). OSV.dev reports advisories for: bcrypt (GHSA-5wg4-74h6-q47v), ejs (GHSA-ghr5-ch3p-vcr6), express (GHSA-qw6h-vgh9-j6wx), express-fileupload (GHSA-9wcg-jrwf-8gg7), libxmljs (GHSA-6433-x5p4-8jc7)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "package.json",
+         "uriBaseId": "SRCROOT"
+        }
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "package.json",
+         "uriBaseId": "SRCROOT"
+        }
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "package.json",
+         "uriBaseId": "SRCROOT"
+        }
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "package.json",
+         "uriBaseId": "SRCROOT"
+        }
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "package.json",
+         "uriBaseId": "SRCROOT"
+        }
+       }
+      }
+     ],
+     "properties": {
+      "traceId": "T12",
+      "framework": "STRIDE",
+      "category": "Elevation of Privilege",
+      "severity": "Medium",
+      "risk": 9,
+      "status": "validated",
+      "source": "rule",
+      "attackPath": [],
+      "mitigation": "Upgrade to patched versions; add dependency scanning to CI."
+     }
+    },
+    {
+     "ruleId": "SIG-hardcoded-secret",
+     "level": "warning",
+     "message": {
+      "text": "Hard-coded secret or credential in source. A secret value is committed to source, so anyone with the code can forge sessions/tokens or log in."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server.js",
+         "uriBaseId": "SRCROOT"
+        },
+        "region": {
+         "startLine": 24
+        }
+       }
+      }
+     ],
+     "properties": {
+      "traceId": "T13",
+      "framework": "STRIDE",
+      "category": "Spoofing",
+      "severity": "Medium",
+      "risk": 8,
+      "status": "validated",
+      "source": "rule",
+      "attackPath": [
+       "S4"
+      ],
+      "mitigation": "Load secrets from environment/secret manager; rotate the exposed values."
+     }
+    },
+    {
+     "ruleId": "SIG-session-insecure",
+     "level": "warning",
+     "message": {
+      "text": "Insecure session cookie configuration. Session cookies lack Secure/HttpOnly protections, easing theft or interception."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server.js",
+         "uriBaseId": "SRCROOT"
+        },
+        "region": {
+         "startLine": 23
+        }
+       }
+      }
+     ],
+     "properties": {
+      "traceId": "T14",
+      "framework": "STRIDE",
+      "category": "Spoofing",
+      "severity": "Medium",
+      "risk": 6,
+      "status": "validated",
+      "source": "rule",
+      "attackPath": [
+       "S8"
+      ],
+      "mitigation": "Set secure, httpOnly and sameSite on session cookies."
+     }
+    },
+    {
+     "ruleId": "ARC-no-headers",
+     "level": "note",
+     "message": {
+      "text": "No security headers middleware. No helmet/CSP/HSTS configuration found, leaving browser protections at defaults."
+     },
+     "locations": [],
+     "properties": {
+      "traceId": "T15",
+      "framework": "STRIDE",
+      "category": "Information Disclosure",
+      "severity": "Low",
+      "risk": 4,
+      "status": "validated",
+      "source": "rule",
+      "attackPath": [
+       "E1"
+      ],
+      "mitigation": "Add helmet (or equivalent) with CSP, HSTS and frame protections."
+     }
+    },
+    {
+     "ruleId": "LIN-unawareness",
+     "level": "note",
+     "message": {
+      "text": "Personal data collected without any privacy notice or consent mechanism. Routes collect personal data but neither code nor templates mention privacy/consent."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "routes/app.js",
+         "uriBaseId": "SRCROOT"
+        },
+        "region": {
+         "startLine": 52
+        }
+       }
+      }
+     ],
+     "properties": {
+      "traceId": "T16",
+      "framework": "LINDDUN",
+      "category": "Unawareness",
+      "severity": "Low",
+      "risk": 4,
+      "status": "validated",
+      "source": "rule",
+      "attackPath": [
+       "E14",
+       "C1"
+      ],
+      "mitigation": "Provide a privacy notice and record consent where required."
+     }
+    },
+    {
+     "ruleId": "LIN-noncompliance-erasure",
+     "level": "note",
+     "message": {
+      "text": "No data-erasure / account-deletion capability found. Personal data is stored but no route or code supports deletion requests."
+     },
+     "locations": [],
+     "properties": {
+      "traceId": "T17",
+      "framework": "LINDDUN",
+      "category": "Non-compliance",
+      "severity": "Low",
+      "risk": 4,
+      "status": "validated",
+      "source": "rule",
+      "attackPath": [],
+      "mitigation": "Add account deletion / data erasure and retention limits."
+     }
+    }
+   ]
+  }
+ ]
+}

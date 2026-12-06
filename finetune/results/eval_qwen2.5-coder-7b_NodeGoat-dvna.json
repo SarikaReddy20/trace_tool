@@ -1,0 +1,75 @@
+{
+ "models": [
+  "qwen2.5-coder:7b"
+ ],
+ "repos": {
+  "NodeGoat": {
+   "gold_items": 17,
+   "rules": {
+    "found": 14,
+    "findings": 20,
+    "missed": [
+     "G3",
+     "G5",
+     "G8"
+    ]
+   },
+   "qwen2.5-coder:7b": {
+    "found": 14,
+    "added_gold": [],
+    "llm_proposed": 5,
+    "llm_accepted": 5,
+    "llm_invalid": 0,
+    "llm_gold_hits": 2,
+    "llm_precision_vs_gold": 0.4,
+    "notes": 1,
+    "error": null,
+    "seconds": 208.8,
+    "accepted_titles": [
+     "Cross-Site Scripting (XSS)",
+     "Broken Authentication",
+     "Sensitive Data Exposure",
+     "Insecure Deserialization",
+     "Insecure Cookie Configuration"
+    ]
+   }
+  },
+  "dvna": {
+   "gold_items": 15,
+   "rules": {
+    "found": 8,
+    "findings": 17,
+    "missed": [
+     "G3",
+     "G4",
+     "G7",
+     "G9",
+     "G10",
+     "G13",
+     "G15"
+    ]
+   },
+   "qwen2.5-coder:7b": {
+    "found": 9,
+    "added_gold": [
+     "G4"
+    ],
+    "llm_proposed": 5,
+    "llm_accepted": 5,
+    "llm_invalid": 0,
+    "llm_gold_hits": 2,
+    "llm_precision_vs_gold": 0.4,
+    "notes": 1,
+    "error": null,
+    "seconds": 263.6,
+    "accepted_titles": [
+     "Cross-Site Scripting (XSS)",
+     "Broken Authentication",
+     "Sensitive Data Exposure",
+     "Broken Access Control",
+     "Insufficient Logging and Monitoring"
+    ]
+   }
+  }
+ }
+}

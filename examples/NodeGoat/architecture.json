@@ -1,0 +1,1788 @@
+{
+ "repo": "NodeGoat",
+ "languages": [
+  "js"
+ ],
+ "components": [
+  {
+   "id": "C1",
+   "name": "app\\data\\allocations-dao",
+   "file": "app\\data\\allocations-dao.js",
+   "kind": "data-access",
+   "lang": "js",
+   "loc": 114
+  },
+  {
+   "id": "C2",
+   "name": "app\\data\\benefits-dao",
+   "file": "app\\data\\benefits-dao.js",
+   "kind": "data-access",
+   "lang": "js",
+   "loc": 43
+  },
+  {
+   "id": "C3",
+   "name": "app\\data\\contributions-dao",
+   "file": "app\\data\\contributions-dao.js",
+   "kind": "data-access",
+   "lang": "js",
+   "loc": 86
+  },
+  {
+   "id": "C4",
+   "name": "app\\data\\memos-dao",
+   "file": "app\\data\\memos-dao.js",
+   "kind": "data-access",
+   "lang": "js",
+   "loc": 39
+  },
+  {
+   "id": "C5",
+   "name": "app\\data\\profile-dao",
+   "file": "app\\data\\profile-dao.js",
+   "kind": "module",
+   "lang": "js",
+   "loc": 113
+  },
+  {
+   "id": "C6",
+   "name": "app\\data\\user-dao",
+   "file": "app\\data\\user-dao.js",
+   "kind": "data-access",
+   "lang": "js",
+   "loc": 123
+  },
+  {
+   "id": "C7",
+   "name": "app\\routes\\allocations",
+   "file": "app\\routes\\allocations.js",
+   "kind": "handler",
+   "lang": "js",
+   "loc": 34
+  },
+  {
+   "id": "C8",
+   "name": "app\\routes\\benefits",
+   "file": "app\\routes\\benefits.js",
+   "kind": "handler",
+   "lang": "js",
+   "loc": 57
+  },
+  {
+   "id": "C9",
+   "name": "app\\routes\\contributions",
+   "file": "app\\routes\\contributions.js",
+   "kind": "handler",
+   "lang": "js",
+   "loc": 80
+  },
+  {
+   "id": "C10",
+   "name": "app\\routes\\index",
+   "file": "app\\routes\\index.js",
+   "kind": "handler",
+   "lang": "js",
+   "loc": 85
+  },
+  {
+   "id": "C11",
+   "name": "app\\routes\\memos",
+   "file": "app\\routes\\memos.js",
+   "kind": "handler",
+   "lang": "js",
+   "loc": 37
+  },
+  {
+   "id": "C12",
+   "name": "app\\routes\\profile",
+   "file": "app\\routes\\profile.js",
+   "kind": "handler",
+   "lang": "js",
+   "loc": 111
+  },
+  {
+   "id": "C13",
+   "name": "app\\routes\\research",
+   "file": "app\\routes\\research.js",
+   "kind": "handler",
+   "lang": "js",
+   "loc": 38
+  },
+  {
+   "id": "C14",
+   "name": "app\\routes\\session",
+   "file": "app\\routes\\session.js",
+   "kind": "handler",
+   "lang": "js",
+   "loc": 277
+  },
+  {
+   "id": "C15",
+   "name": "app\\routes\\tutorial",
+   "file": "app\\routes\\tutorial.js",
+   "kind": "handler",
+   "lang": "js",
+   "loc": 39
+  },
+  {
+   "id": "C16",
+   "name": "artifacts\\db-reset",
+   "file": "artifacts\\db-reset.js",
+   "kind": "script",
+   "lang": "js",
+   "loc": 135
+  },
+  {
+   "id": "C17",
+   "name": "server",
+   "file": "server.js",
+   "kind": "script",
+   "lang": "js",
+   "loc": 157
+  }
+ ],
+ "datastores": [
+  {
+   "id": "D1",
+   "type": "mongodb",
+   "tables": [
+    "allocations",
+    "contributions",
+    "counters",
+    "memos",
+    "users"
+   ],
+   "data": [
+    "credentials",
+    "identifier",
+    "pii"
+   ],
+   "rw": [
+    "read",
+    "write"
+   ]
+  }
+ ],
+ "externals": [
+  {
+   "id": "X1",
+   "host": "dynamic",
+   "lib": "needle",
+   "plaintext": false,
+   "data": []
+  }
+ ],
+ "auth": [
+  {
+   "id": "A1",
+   "mechanism": "password-hash",
+   "libs": [
+    "bcrypt-nodejs"
+   ]
+  },
+  {
+   "id": "A2",
+   "mechanism": "session",
+   "libs": [
+    "express-session"
+   ]
+  }
+ ],
+ "entrypoints": [
+  {
+   "id": "E1",
+   "method": "GET",
+   "path": "/",
+   "file": "app\\routes\\index.js",
+   "line": 30,
+   "snippet": "app.get(\"/\", sessionHandler.displayWelcomePage)",
+   "handler": "displayWelcomePage",
+   "comp": "C14",
+   "auth": [
+    "inline-session-check"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [],
+   "data": [
+    "identifier"
+   ],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E2",
+   "method": "GET",
+   "path": "/login",
+   "file": "app\\routes\\index.js",
+   "line": 33,
+   "snippet": "app.get(\"/login\", sessionHandler.displayLoginPage)",
+   "handler": "displayLoginPage",
+   "comp": "C14",
+   "auth": [
+    "none"
+   ],
+   "authz": false,
+   "public": true,
+   "inputs": [],
+   "data": [
+    "credentials",
+    "identifier"
+   ],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E3",
+   "method": "POST",
+   "path": "/login",
+   "file": "app\\routes\\index.js",
+   "line": 34,
+   "snippet": "app.post(\"/login\", sessionHandler.handleLoginRequest)",
+   "handler": "handleLoginRequest",
+   "comp": "C14",
+   "auth": [
+    "none"
+   ],
+   "authz": true,
+   "public": true,
+   "inputs": [
+    "body"
+   ],
+   "data": [
+    "credentials",
+    "identifier"
+   ],
+   "state_changing": true,
+   "id_param": false
+  },
+  {
+   "id": "E4",
+   "method": "GET",
+   "path": "/signup",
+   "file": "app\\routes\\index.js",
+   "line": 37,
+   "snippet": "app.get(\"/signup\", sessionHandler.displaySignupPage)",
+   "handler": "displaySignupPage",
+   "comp": "C14",
+   "auth": [
+    "none"
+   ],
+   "authz": false,
+   "public": true,
+   "inputs": [],
+   "data": [
+    "credentials",
+    "identifier",
+    "pii"
+   ],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E5",
+   "method": "POST",
+   "path": "/signup",
+   "file": "app\\routes\\index.js",
+   "line": 38,
+   "snippet": "app.post(\"/signup\", sessionHandler.handleSignup)",
+   "handler": "handleSignup",
+   "comp": "C14",
+   "auth": [
+    "none"
+   ],
+   "authz": false,
+   "public": true,
+   "inputs": [
+    "body"
+   ],
+   "data": [
+    "credentials",
+    "identifier",
+    "pii"
+   ],
+   "state_changing": true,
+   "id_param": false
+  },
+  {
+   "id": "E6",
+   "method": "GET",
+   "path": "/logout",
+   "file": "app\\routes\\index.js",
+   "line": 41,
+   "snippet": "app.get(\"/logout\", sessionHandler.displayLogoutPage)",
+   "handler": "displayLogoutPage",
+   "comp": "C14",
+   "auth": [
+    "none"
+   ],
+   "authz": false,
+   "public": true,
+   "inputs": [],
+   "data": [],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E7",
+   "method": "GET",
+   "path": "/dashboard",
+   "file": "app\\routes\\index.js",
+   "line": 44,
+   "snippet": "app.get(\"/dashboard\", isLoggedIn, sessionHandler.displayWelcomePage)",
+   "handler": "displayWelcomePage",
+   "comp": "C14",
+   "auth": [
+    "isLoggedIn"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [],
+   "data": [
+    "identifier"
+   ],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E8",
+   "method": "GET",
+   "path": "/profile",
+   "file": "app\\routes\\index.js",
+   "line": 47,
+   "snippet": "app.get(\"/profile\", isLoggedIn, profileHandler.displayProfile)",
+   "handler": "displayProfile",
+   "comp": "C12",
+   "auth": [
+    "isLoggedIn"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [],
+   "data": [
+    "identifier"
+   ],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E9",
+   "method": "POST",
+   "path": "/profile",
+   "file": "app\\routes\\index.js",
+   "line": 48,
+   "snippet": "app.post(\"/profile\", isLoggedIn, profileHandler.handleProfileUpdate)",
+   "handler": "handleProfileUpdate",
+   "comp": "C12",
+   "auth": [
+    "isLoggedIn"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [
+    "body"
+   ],
+   "data": [
+    "financial",
+    "identifier",
+    "pii"
+   ],
+   "state_changing": true,
+   "id_param": false
+  },
+  {
+   "id": "E10",
+   "method": "GET",
+   "path": "/contributions",
+   "file": "app\\routes\\index.js",
+   "line": 51,
+   "snippet": "app.get(\"/contributions\", isLoggedIn, contributionsHandler.displayCont",
+   "handler": "displayContributions",
+   "comp": "C9",
+   "auth": [
+    "isLoggedIn"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [],
+   "data": [
+    "identifier",
+    "pii"
+   ],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E11",
+   "method": "POST",
+   "path": "/contributions",
+   "file": "app\\routes\\index.js",
+   "line": 52,
+   "snippet": "app.post(\"/contributions\", isLoggedIn, contributionsHandler.handleCont",
+   "handler": "handleContributionsUpdate",
+   "comp": "C9",
+   "auth": [
+    "isLoggedIn"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [
+    "body"
+   ],
+   "data": [
+    "identifier",
+    "pii"
+   ],
+   "state_changing": true,
+   "id_param": false
+  },
+  {
+   "id": "E12",
+   "method": "GET",
+   "path": "/benefits",
+   "file": "app\\routes\\index.js",
+   "line": 55,
+   "snippet": "app.get(\"/benefits\", isLoggedIn, benefitsHandler.displayBenefits)",
+   "handler": "displayBenefits",
+   "comp": "C8",
+   "auth": [
+    "isLoggedIn"
+   ],
+   "authz": true,
+   "public": false,
+   "inputs": [],
+   "data": [],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E13",
+   "method": "POST",
+   "path": "/benefits",
+   "file": "app\\routes\\index.js",
+   "line": 56,
+   "snippet": "app.post(\"/benefits\", isLoggedIn, benefitsHandler.updateBenefits)",
+   "handler": "updateBenefits",
+   "comp": "C8",
+   "auth": [
+    "isLoggedIn"
+   ],
+   "authz": true,
+   "public": false,
+   "inputs": [
+    "body"
+   ],
+   "data": [
+    "identifier"
+   ],
+   "state_changing": true,
+   "id_param": false
+  },
+  {
+   "id": "E14",
+   "method": "GET",
+   "path": "/allocations/:userId",
+   "file": "app\\routes\\index.js",
+   "line": 63,
+   "snippet": "app.get(\"/allocations/:userId\", isLoggedIn, allocationsHandler.display",
+   "handler": "displayAllocations",
+   "comp": "C7",
+   "auth": [
+    "isLoggedIn"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [
+    "query",
+    "params"
+   ],
+   "data": [
+    "identifier",
+    "pii"
+   ],
+   "state_changing": false,
+   "id_param": true
+  },
+  {
+   "id": "E15",
+   "method": "GET",
+   "path": "/memos",
+   "file": "app\\routes\\index.js",
+   "line": 66,
+   "snippet": "app.get(\"/memos\", isLoggedIn, memosHandler.displayMemos)",
+   "handler": "displayMemos",
+   "comp": "C11",
+   "auth": [
+    "isLoggedIn"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [],
+   "data": [
+    "identifier"
+   ],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E16",
+   "method": "POST",
+   "path": "/memos",
+   "file": "app\\routes\\index.js",
+   "line": 67,
+   "snippet": "app.post(\"/memos\", isLoggedIn, memosHandler.addMemos)",
+   "handler": "addMemos",
+   "comp": "C11",
+   "auth": [
+    "isLoggedIn"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [
+    "body"
+   ],
+   "data": [
+    "identifier"
+   ],
+   "state_changing": true,
+   "id_param": false
+  },
+  {
+   "id": "E17",
+   "method": "GET",
+   "path": "/learn",
+   "file": "app\\routes\\index.js",
+   "line": 70,
+   "snippet": "app.get(\"/learn\", isLoggedIn, (req, res) => { return res.redirect(req.",
+   "handler": "<inline:70>",
+   "comp": "C10",
+   "auth": [
+    "isLoggedIn"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [
+    "query"
+   ],
+   "data": [],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E18",
+   "method": "GET",
+   "path": "/research",
+   "file": "app\\routes\\index.js",
+   "line": 76,
+   "snippet": "app.get(\"/research\", isLoggedIn, researchHandler.displayResearch)",
+   "handler": "displayResearch",
+   "comp": "C13",
+   "auth": [
+    "isLoggedIn"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [
+    "query",
+    "params"
+   ],
+   "data": [],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E19",
+   "method": "GET",
+   "path": "/",
+   "file": "app\\routes\\tutorial.js",
+   "line": 8,
+   "snippet": "router.get(\"/\", (req, res) => { \"use strict\"; return res.render(\"tutor",
+   "handler": "<inline:8>",
+   "comp": "C15",
+   "auth": [
+    "none"
+   ],
+   "authz": false,
+   "public": true,
+   "inputs": [],
+   "data": [],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E20",
+   "method": "GET",
+   "path": "/${page}",
+   "file": "app\\routes\\tutorial.js",
+   "line": 31,
+   "snippet": "router.get(`/${page}`, (req, res) => { \"use strict\"; return res.render",
+   "handler": "<inline:31>",
+   "comp": "C15",
+   "auth": [
+    "none"
+   ],
+   "authz": false,
+   "public": true,
+   "inputs": [],
+   "data": [],
+   "state_changing": false,
+   "id_param": false
+  }
+ ],
+ "signals": [
+  {
+   "type": "code-eval",
+   "file": "app\\routes\\contributions.js",
+   "line": 32,
+   "fid": 46,
+   "func": "handleContributionsUpdate",
+   "snippet": "eval(req.body.preTax)",
+   "check": "eval(req.body.preTax)",
+   "tainted": true,
+   "id": "S1",
+   "comp": "C9",
+   "entries": [
+    "E11"
+   ],
+   "path": [
+    "E11",
+    "C9",
+    "S1"
+   ]
+  },
+  {
+   "type": "code-eval",
+   "file": "app\\routes\\contributions.js",
+   "line": 33,
+   "fid": 46,
+   "func": "handleContributionsUpdate",
+   "snippet": "eval(req.body.afterTax)",
+   "check": "eval(req.body.afterTax)",
+   "tainted": true,
+   "id": "S2",
+   "comp": "C9",
+   "entries": [
+    "E11"
+   ],
+   "path": [
+    "E11",
+    "C9",
+    "S2"
+   ]
+  },
+  {
+   "type": "code-eval",
+   "file": "app\\routes\\contributions.js",
+   "line": 34,
+   "fid": 46,
+   "func": "handleContributionsUpdate",
+   "snippet": "eval(req.body.roth)",
+   "check": "eval(req.body.roth)",
+   "tainted": true,
+   "id": "S3",
+   "comp": "C9",
+   "entries": [
+    "E11"
+   ],
+   "path": [
+    "E11",
+    "C9",
+    "S3"
+   ]
+  },
+  {
+   "type": "hardcoded-secret",
+   "file": "artifacts\\db-reset.js",
+   "line": 18,
+   "fid": 79,
+   "func": "<module>",
+   "snippet": "\"password\" = \"***\"",
+   "check": "password",
+   "tainted": false,
+   "id": "S4",
+   "comp": "C16",
+   "entries": [],
+   "path": [
+    "S4"
+   ]
+  },
+  {
+   "type": "hardcoded-secret",
+   "file": "artifacts\\db-reset.js",
+   "line": 27,
+   "fid": 79,
+   "func": "<module>",
+   "snippet": "\"password\" = \"***\"",
+   "check": "password",
+   "tainted": false,
+   "id": "S5",
+   "comp": "C16",
+   "entries": [],
+   "path": [
+    "S5"
+   ]
+  },
+  {
+   "type": "hardcoded-secret",
+   "file": "artifacts\\db-reset.js",
+   "line": 35,
+   "fid": 79,
+   "func": "<module>",
+   "snippet": "\"password\" = \"***\"",
+   "check": "password",
+   "tainted": false,
+   "id": "S6",
+   "comp": "C16",
+   "entries": [],
+   "path": [
+    "S6"
+   ]
+  },
+  {
+   "type": "nosqli",
+   "file": "app\\data\\allocations-dao.js",
+   "line": 78,
+   "fid": 5,
+   "func": "searchCriteria",
+   "snippet": "$where: `this.userId == ${parsedUserId} && this.stocks > '${threshold}'`",
+   "check": "$where: `this.userId == ${pars",
+   "tainted": true,
+   "dynamic": true,
+   "id": "S7",
+   "comp": "C1",
+   "entries": [
+    "E14"
+   ],
+   "path": [
+    "E14",
+    "C7",
+    "C1",
+    "S7"
+   ]
+  },
+  {
+   "type": "open-redirect",
+   "file": "app\\routes\\index.js",
+   "line": 72,
+   "fid": 51,
+   "func": "<inline:70>",
+   "snippet": "res.redirect(req.query.url)",
+   "check": "res.redirect(req.query.url)",
+   "tainted": true,
+   "id": "S8",
+   "comp": "C10",
+   "entries": [
+    "E17"
+   ],
+   "path": [
+    "E17",
+    "C10",
+    "S8"
+   ]
+  },
+  {
+   "type": "redos",
+   "file": "app\\routes\\profile.js",
+   "line": 59,
+   "fid": 59,
+   "func": "handleProfileUpdate",
+   "snippet": "/([0-9]+)+\\#/",
+   "check": "/([0-9]+)+\\#/",
+   "tainted": false,
+   "id": "S9",
+   "comp": "C12",
+   "entries": [
+    "E9"
+   ],
+   "path": [
+    "E9",
+    "C12",
+    "S9"
+   ]
+  },
+  {
+   "type": "session-insecure",
+   "file": "server.js",
+   "line": 78,
+   "fid": 0,
+   "func": "<module>",
+   "snippet": "session({ secret: cookieSecret, saveUninitialized: true, resave: true })",
+   "check": "session({",
+   "tainted": false,
+   "flags": [
+    "secure-not-set"
+   ],
+   "id": "S10",
+   "comp": "C17",
+   "entries": [],
+   "path": [
+    "S10"
+   ]
+  },
+  {
+   "type": "ssrf",
+   "file": "app\\routes\\research.js",
+   "line": 16,
+   "fid": 62,
+   "func": "displayResearch",
+   "snippet": "needle.get(url, (error, newResponse, body) => { if (!error && newResponse.status",
+   "check": "needle.get(url, (error, newRes",
+   "tainted": true,
+   "id": "S11",
+   "comp": "C13",
+   "entries": [
+    "E18"
+   ],
+   "path": [
+    "E18",
+    "C13",
+    "S11"
+   ]
+  },
+  {
+   "type": "user-enum",
+   "file": "app\\routes\\session.js",
+   "line": 60,
+   "fid": 70,
+   "func": "handleLoginRequest",
+   "snippet": "const invalidUserNameErrorMessage = \"Invalid username\";",
+   "check": "const invalidUserNameErrorMess",
+   "tainted": false,
+   "id": "S12",
+   "comp": "C14",
+   "entries": [
+    "E3"
+   ],
+   "path": [
+    "E3",
+    "C14",
+    "S12"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "app\\data\\allocations-dao.js",
+   "line": 29,
+   "fid": 3,
+   "func": "update",
+   "snippet": "allocationsCol.update({ userId: parsedUserId }, allocations, { upsert: true }, e",
+   "check": "allocationsCol.update({",
+   "tainted": false,
+   "rw": "write",
+   "table": "allocations",
+   "tags": [
+    "identifier",
+    "pii"
+   ],
+   "method": "update",
+   "dsid": "D1",
+   "id": "S13",
+   "comp": "C1",
+   "entries": [
+    "E5"
+   ],
+   "path": [
+    "E5",
+    "C14",
+    "C1",
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "app\\data\\allocations-dao.js",
+   "line": 86,
+   "fid": 4,
+   "func": "getByUserIdAndThreshold",
+   "snippet": "allocationsCol.find(searchCriteria())",
+   "check": "allocationsCol.find(searchCrit",
+   "tainted": true,
+   "rw": "read",
+   "table": "allocations",
+   "tags": [
+    "identifier",
+    "pii"
+   ],
+   "method": "find",
+   "dsid": "D1",
+   "id": "S14",
+   "comp": "C1",
+   "entries": [
+    "E14"
+   ],
+   "path": [
+    "E14",
+    "C7",
+    "C1",
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "app\\data\\benefits-dao.js",
+   "line": 16,
+   "fid": 8,
+   "func": "getAllNonAdminUsers",
+   "snippet": "usersCol.find({ \"isAdmin\": { $ne: true } })",
+   "check": "usersCol.find({",
+   "tainted": false,
+   "rw": "read",
+   "table": "users",
+   "tags": [],
+   "method": "find",
+   "dsid": "D1",
+   "id": "S15",
+   "comp": "C2",
+   "entries": [
+    "E12",
+    "E13"
+   ],
+   "path": [
+    "E12",
+    "C8",
+    "C2",
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "app\\data\\benefits-dao.js",
+   "line": 24,
+   "fid": 9,
+   "func": "updateBenefits",
+   "snippet": "usersCol.update({ _id: parseInt(userId) }, { $set: { benefitStartDate: startDate",
+   "check": "usersCol.update({",
+   "tainted": false,
+   "rw": "write",
+   "table": "users",
+   "tags": [
+    "identifier"
+   ],
+   "method": "update",
+   "dsid": "D1",
+   "id": "S16",
+   "comp": "C2",
+   "entries": [],
+   "path": [
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "app\\data\\contributions-dao.js",
+   "line": 28,
+   "fid": 12,
+   "func": "update",
+   "snippet": "contributionsDB.update({ userId }, contributions, { upsert: true }, err => { if ",
+   "check": "contributionsDB.update({",
+   "tainted": true,
+   "rw": "write",
+   "table": "contributions",
+   "tags": [
+    "identifier",
+    "pii"
+   ],
+   "method": "update",
+   "dsid": "D1",
+   "id": "S17",
+   "comp": "C3",
+   "entries": [
+    "E11"
+   ],
+   "path": [
+    "E11",
+    "C9",
+    "C3",
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "app\\data\\contributions-dao.js",
+   "line": 57,
+   "fid": 13,
+   "func": "getByUserId",
+   "snippet": "contributionsDB.findOne({ userId: userId }, (err, contributions) => { if (err) r",
+   "check": "contributionsDB.findOne({",
+   "tainted": false,
+   "rw": "read",
+   "table": "contributions",
+   "tags": [
+    "identifier",
+    "pii"
+   ],
+   "method": "findOne",
+   "dsid": "D1",
+   "id": "S18",
+   "comp": "C3",
+   "entries": [
+    "E10"
+   ],
+   "path": [
+    "E10",
+    "C9",
+    "C3",
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "app\\data\\memos-dao.js",
+   "line": 23,
+   "fid": 16,
+   "func": "insert",
+   "snippet": "memosCol.insert(memos, (err, result) => !err ? callback(null, result) : callback",
+   "check": "memosCol.insert(memos, (err, r",
+   "tainted": true,
+   "rw": "write",
+   "table": "memos",
+   "tags": [],
+   "method": "insert",
+   "dsid": "D1",
+   "id": "S19",
+   "comp": "C4",
+   "entries": [
+    "E5",
+    "E16"
+   ],
+   "path": [
+    "E5",
+    "C14",
+    "C6",
+    "C4",
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "app\\data\\memos-dao.js",
+   "line": 28,
+   "fid": 17,
+   "func": "getAllMemos",
+   "snippet": "memosCol.find({})",
+   "check": "memosCol.find({})",
+   "tainted": false,
+   "rw": "read",
+   "table": "memos",
+   "tags": [],
+   "method": "find",
+   "dsid": "D1",
+   "id": "S20",
+   "comp": "C4",
+   "entries": [
+    "E15",
+    "E16"
+   ],
+   "path": [
+    "E15",
+    "C11",
+    "C4",
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "app\\data\\user-dao.js",
+   "line": 45,
+   "fid": 28,
+   "func": "addUser",
+   "snippet": "usersCol.insert(user, (err, result) => !err ? callback(null, result.ops[0]) : ca",
+   "check": "usersCol.insert(user, (err, re",
+   "tainted": true,
+   "rw": "write",
+   "table": "users",
+   "tags": [
+    "credentials",
+    "identifier",
+    "pii"
+   ],
+   "method": "insert",
+   "dsid": "D1",
+   "id": "S21",
+   "comp": "C6",
+   "entries": [
+    "E5"
+   ],
+   "path": [
+    "E5",
+    "C14",
+    "C6",
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "app\\data\\user-dao.js",
+   "line": 91,
+   "fid": 30,
+   "func": "validateLogin",
+   "snippet": "usersCol.findOne({ userName: userName }, validateUserDoc)",
+   "check": "usersCol.findOne({",
+   "tainted": true,
+   "rw": "read",
+   "table": "users",
+   "tags": [
+    "credentials",
+    "identifier"
+   ],
+   "method": "findOne",
+   "dsid": "D1",
+   "id": "S22",
+   "comp": "C6",
+   "entries": [
+    "E3"
+   ],
+   "path": [
+    "E3",
+    "C14",
+    "C6",
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "app\\data\\user-dao.js",
+   "line": 98,
+   "fid": 33,
+   "func": "getUserById",
+   "snippet": "usersCol.findOne({ _id: parseInt(userId) }, callback)",
+   "check": "usersCol.findOne({",
+   "tainted": true,
+   "rw": "read",
+   "table": "users",
+   "tags": [
+    "identifier"
+   ],
+   "method": "findOne",
+   "dsid": "D1",
+   "id": "S23",
+   "comp": "C6",
+   "entries": [
+    "E1",
+    "E5",
+    "E7",
+    "E10",
+    "E11",
+    "E14"
+   ],
+   "path": [
+    "E5",
+    "C14",
+    "C1",
+    "C6",
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "app\\data\\user-dao.js",
+   "line": 104,
+   "fid": 34,
+   "func": "getUserByUserName",
+   "snippet": "usersCol.findOne({ userName: userName }, callback)",
+   "check": "usersCol.findOne({",
+   "tainted": true,
+   "rw": "read",
+   "table": "users",
+   "tags": [
+    "identifier"
+   ],
+   "method": "findOne",
+   "dsid": "D1",
+   "id": "S24",
+   "comp": "C6",
+   "entries": [
+    "E5"
+   ],
+   "path": [
+    "E5",
+    "C14",
+    "C6",
+    "D1"
+   ]
+  },
+  {
+   "type": "http-out",
+   "file": "app\\routes\\research.js",
+   "line": 16,
+   "fid": 62,
+   "func": "displayResearch",
+   "snippet": "needle.get(url, (error, newResponse, body) => { if (!error && newResponse.status",
+   "check": "needle.get(url, (error, newRes",
+   "tainted": true,
+   "host": "dynamic",
+   "plaintext": false,
+   "lib": "needle",
+   "tags": [],
+   "xid": "X1",
+   "id": "S25",
+   "comp": "C13",
+   "entries": [
+    "E18"
+   ],
+   "path": [
+    "E18",
+    "C13",
+    "X1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "artifacts\\db-reset.js",
+   "line": 90,
+   "fid": 79,
+   "func": "<module>",
+   "snippet": "countersCol.insert({ _id: \"userId\", seq: 3 }, (err, data) => { parseResponse(err",
+   "check": "countersCol.insert({",
+   "tainted": false,
+   "rw": "write",
+   "table": "counters",
+   "tags": [
+    "identifier"
+   ],
+   "method": "insert",
+   "dsid": "D1",
+   "id": "S26",
+   "comp": "C16",
+   "entries": [],
+   "path": [
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "artifacts\\db-reset.js",
+   "line": 101,
+   "fid": 79,
+   "func": "<module>",
+   "snippet": "usersCol.insertMany(USERS_TO_INSERT, (err, data) => { const finalAllocations = [",
+   "check": "usersCol.insertMany(USERS_TO_I",
+   "tainted": false,
+   "rw": "write",
+   "table": "users",
+   "tags": [
+    "identifier"
+   ],
+   "method": "insertMany",
+   "dsid": "D1",
+   "id": "S27",
+   "comp": "C16",
+   "entries": [],
+   "path": [
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "artifacts\\db-reset.js",
+   "line": 127,
+   "fid": 79,
+   "func": "<module>",
+   "snippet": "allocationsCol.insertMany(finalAllocations, (err, data) => { parseResponse(err, ",
+   "check": "allocationsCol.insertMany(fina",
+   "tainted": false,
+   "rw": "write",
+   "table": "allocations",
+   "tags": [],
+   "method": "insertMany",
+   "dsid": "D1",
+   "id": "S28",
+   "comp": "C16",
+   "entries": [],
+   "path": [
+    "D1"
+   ]
+  }
+ ],
+ "flows": [
+  {
+   "id": "F1",
+   "from": "E1",
+   "to": "C14",
+   "kind": "entry"
+  },
+  {
+   "id": "F2",
+   "from": "E2",
+   "to": "C14",
+   "kind": "entry"
+  },
+  {
+   "id": "F3",
+   "from": "E3",
+   "to": "C14",
+   "kind": "entry"
+  },
+  {
+   "id": "F4",
+   "from": "E4",
+   "to": "C14",
+   "kind": "entry"
+  },
+  {
+   "id": "F5",
+   "from": "E5",
+   "to": "C14",
+   "kind": "entry"
+  },
+  {
+   "id": "F6",
+   "from": "E6",
+   "to": "C14",
+   "kind": "entry"
+  },
+  {
+   "id": "F7",
+   "from": "E7",
+   "to": "C14",
+   "kind": "entry"
+  },
+  {
+   "id": "F8",
+   "from": "E8",
+   "to": "C12",
+   "kind": "entry"
+  },
+  {
+   "id": "F9",
+   "from": "E9",
+   "to": "C12",
+   "kind": "entry"
+  },
+  {
+   "id": "F10",
+   "from": "E10",
+   "to": "C9",
+   "kind": "entry"
+  },
+  {
+   "id": "F11",
+   "from": "E11",
+   "to": "C9",
+   "kind": "entry"
+  },
+  {
+   "id": "F12",
+   "from": "E12",
+   "to": "C8",
+   "kind": "entry"
+  },
+  {
+   "id": "F13",
+   "from": "E13",
+   "to": "C8",
+   "kind": "entry"
+  },
+  {
+   "id": "F14",
+   "from": "E14",
+   "to": "C7",
+   "kind": "entry"
+  },
+  {
+   "id": "F15",
+   "from": "E15",
+   "to": "C11",
+   "kind": "entry"
+  },
+  {
+   "id": "F16",
+   "from": "E16",
+   "to": "C11",
+   "kind": "entry"
+  },
+  {
+   "id": "F17",
+   "from": "E17",
+   "to": "C10",
+   "kind": "entry"
+  },
+  {
+   "id": "F18",
+   "from": "E18",
+   "to": "C13",
+   "kind": "entry"
+  },
+  {
+   "id": "F19",
+   "from": "E19",
+   "to": "C15",
+   "kind": "entry"
+  },
+  {
+   "id": "F20",
+   "from": "E20",
+   "to": "C15",
+   "kind": "entry"
+  },
+  {
+   "id": "F21",
+   "from": "C14",
+   "to": "C6",
+   "kind": "call"
+  },
+  {
+   "id": "F22",
+   "from": "C6",
+   "to": "C4",
+   "kind": "call"
+  },
+  {
+   "id": "F23",
+   "from": "C14",
+   "to": "C1",
+   "kind": "call"
+  },
+  {
+   "id": "F24",
+   "from": "C1",
+   "to": "C6",
+   "kind": "call"
+  },
+  {
+   "id": "F25",
+   "from": "C12",
+   "to": "C5",
+   "kind": "call"
+  },
+  {
+   "id": "F26",
+   "from": "C9",
+   "to": "C3",
+   "kind": "call"
+  },
+  {
+   "id": "F27",
+   "from": "C3",
+   "to": "C6",
+   "kind": "call"
+  },
+  {
+   "id": "F28",
+   "from": "C8",
+   "to": "C2",
+   "kind": "call"
+  },
+  {
+   "id": "F29",
+   "from": "C7",
+   "to": "C1",
+   "kind": "call"
+  },
+  {
+   "id": "F30",
+   "from": "C11",
+   "to": "C4",
+   "kind": "call"
+  },
+  {
+   "id": "F31",
+   "from": "C1",
+   "to": "D1",
+   "kind": "db",
+   "rw": [
+    "read",
+    "write"
+   ],
+   "data": [
+    "identifier",
+    "pii"
+   ]
+  },
+  {
+   "id": "F32",
+   "from": "C2",
+   "to": "D1",
+   "kind": "db",
+   "rw": [
+    "read",
+    "write"
+   ],
+   "data": [
+    "identifier"
+   ]
+  },
+  {
+   "id": "F33",
+   "from": "C3",
+   "to": "D1",
+   "kind": "db",
+   "rw": [
+    "read",
+    "write"
+   ],
+   "data": [
+    "identifier",
+    "pii"
+   ]
+  },
+  {
+   "id": "F34",
+   "from": "C4",
+   "to": "D1",
+   "kind": "db",
+   "rw": [
+    "read",
+    "write"
+   ],
+   "data": []
+  },
+  {
+   "id": "F35",
+   "from": "C6",
+   "to": "D1",
+   "kind": "db",
+   "rw": [
+    "read",
+    "write"
+   ],
+   "data": [
+    "credentials",
+    "identifier",
+    "pii"
+   ]
+  },
+  {
+   "id": "F36",
+   "from": "C13",
+   "to": "X1",
+   "kind": "http",
+   "plaintext": false,
+   "data": []
+  },
+  {
+   "id": "F37",
+   "from": "C16",
+   "to": "D1",
+   "kind": "db",
+   "rw": [
+    "write"
+   ],
+   "data": [
+    "identifier"
+   ]
+  }
+ ],
+ "flags": {
+  "rate_limit": {
+   "present": false,
+   "pattern": "rate.?limit|throttl|slow.?down|brute.?force|flask_limiter",
+   "scope": "code"
+  },
+  "csrf": {
+   "present": false,
+   "pattern": "csrf|xsrf|csurf|lusca",
+   "scope": "code"
+  },
+  "sec_headers": {
+   "present": false,
+   "pattern": "helmet|x-frame-options|content-security-policy|strict-transport-security",
+   "scope": "code"
+  },
+  "logging": {
+   "present": false,
+   "pattern": "winston|morgan|bunyan|pino|log4js|logging\\.(info|warning|error|getLogger|basicConfig)|loguru|structlog|\\blogger\\.",
+   "scope": "code"
+  },
+  "tls": {
+   "present": false,
+   "pattern": "https\\.createServer|require\\(['\\\"]https['\\\"]\\)|from ['\\\"]https['\\\"]|ssl_context|ssl\\.create_default_context|tls\\.createServer|\\bssl\\b",
+   "scope": "code"
+  },
+  "pwd_hash": {
+   "present": true,
+   "pattern": "bcrypt|argon2|scrypt|pbkdf2|passlib|generate_password_hash|hashlib|createHash|\\bmd5\\b|sha\\d+",
+   "scope": "code"
+  },
+  "privacy_notice": {
+   "present": false,
+   "pattern": "privacy|consent|gdpr|data.protection|cookie.policy",
+   "scope": "repo"
+  },
+  "erasure": {
+   "present": false,
+   "pattern": "delete.?account|erase|right.to.be.forgotten|remove.?account|deactivate|close.?account",
+   "scope": "repo"
+  },
+  "cors": {
+   "present": false,
+   "pattern": "cors"
+  },
+  "validation": {
+   "present": false,
+   "pattern": "joi|validator|ajv|marshmallow|pydantic"
+  }
+ },
+ "tracking_libs": [],
+ "packages": [
+  {
+   "name": "bcrypt-nodejs",
+   "version": "0.0.3",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": []
+  },
+  {
+   "name": "body-parser",
+   "version": "^1.15.1",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": [
+    "GHSA-27r3-jxmh-p828",
+    "GHSA-qwcr-r2fm-qrc7",
+    "GHSA-v422-hmwv-36x6"
+   ]
+  },
+  {
+   "name": "consolidate",
+   "version": "^0.14.1",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": []
+  },
+  {
+   "name": "csurf",
+   "version": "^1.8.3",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": []
+  },
+  {
+   "name": "dont-sniff-mimetype",
+   "version": "^1.0.0",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": []
+  },
+  {
+   "name": "express",
+   "version": "^4.13.4",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": [
+    "GHSA-qw6h-vgh9-j6wx",
+    "GHSA-rv95-896h-c2vc"
+   ]
+  },
+  {
+   "name": "express-session",
+   "version": "^1.13.0",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": []
+  },
+  {
+   "name": "forever",
+   "version": "^2.0.0",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": []
+  },
+  {
+   "name": "helmet",
+   "version": "^2.0.0",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": []
+  },
+  {
+   "name": "marked",
+   "version": "0.3.5",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": [
+    "GHSA-5v2h-r2cx-5xgj",
+    "GHSA-7px7-7xjx-hxm8",
+    "GHSA-p9wx-2529-fp83",
+    "GHSA-rrrm-qjm4-v8hf",
+    "GHSA-vfvf-mqq8-rwqc",
+    "GHSA-x5pg-88wf-qq4p"
+   ]
+  },
+  {
+   "name": "mongodb",
+   "version": "^2.1.18",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": [
+    "GHSA-mh5c-679w-hh4r"
+   ]
+  },
+  {
+   "name": "needle",
+   "version": "2.2.4",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": []
+  },
+  {
+   "name": "node-esapi",
+   "version": "0.0.1",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": []
+  },
+  {
+   "name": "serve-favicon",
+   "version": "^2.3.0",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": []
+  },
+  {
+   "name": "swig",
+   "version": "^1.4.2",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": [
+    "GHSA-2rq5-699j-x7p6"
+   ]
+  },
+  {
+   "name": "underscore",
+   "version": "^1.8.3",
+   "eco": "npm",
+   "file": "package.json",
+   "vulns": [
+    "GHSA-cf4h-3jhx-xvhq",
+    "GHSA-qpx9-hpmf-5gmw"
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "id": "B1",
+   "between": "internet | entrypoints",
+   "public_entries": 7,
+   "total": 20
+  },
+  {
+   "id": "B2",
+   "between": "application | datastores",
+   "ids": [
+    "D1"
+   ]
+  },
+  {
+   "id": "B3",
+   "between": "application | external services",
+   "ids": [
+    "X1"
+   ]
+  }
+ ],
+ "app_data": [
+  "credentials",
+  "financial",
+  "identifier",
+  "pii"
+ ],
+ "stats": {
+  "files": 20,
+  "functions": 83,
+  "entrypoints": 20,
+  "signals": 12,
+  "source_bytes": 53089,
+  "raw_tokens_est": 13273
+ }
+}

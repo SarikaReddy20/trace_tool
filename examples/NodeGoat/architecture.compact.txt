@@ -1,0 +1,102 @@
+REPO NodeGoat lang=js files=20 funcs=83
+APP tls=no logging=no rate_limit=no csrf=no sec_headers=no cors=no validation=no pwd_hash=yes data=credentials,financial,identifier,pii
+COMPONENTS
+C1 app\data\allocations-dao type=data-access
+C2 app\data\benefits-dao type=data-access
+C3 app\data\contributions-dao type=data-access
+C4 app\data\memos-dao type=data-access
+C5 app\data\profile-dao type=module
+C6 app\data\user-dao type=data-access
+C7 app\routes\allocations type=handler
+C8 app\routes\benefits type=handler
+C9 app\routes\contributions type=handler
+C10 app\routes\index type=handler
+C11 app\routes\memos type=handler
+C12 app\routes\profile type=handler
+C13 app\routes\research type=handler
+C14 app\routes\session type=handler
+C15 app\routes\tutorial type=handler
+C16 artifacts\db-reset type=script
+C17 server type=script
+D1 mongodb tables=allocations,contributions,counters,memos,users data=credentials,identifier,pii
+X1 ext dynamic via=needle plaintext=no
+AUTH
+A1 password-hash libs=bcrypt-nodejs
+A2 session libs=express-session
+ENTRYPOINTS
+E1 GET / -> C14 auth=inline-session-check authz=n in=- data=identifier
+E2 GET /login -> C14 auth=none authz=n in=- data=credentials,identifier
+E3 POST /login -> C14 auth=none authz=y in=body data=credentials,identifier sig=S12
+E4 GET /signup -> C14 auth=none authz=n in=- data=credentials,identifier,pii
+E5 POST /signup -> C14 auth=none authz=n in=body data=credentials,identifier,pii
+E6 GET /logout -> C14 auth=none authz=n in=- data=-
+E7 GET /dashboard -> C14 auth=isLoggedIn authz=n in=- data=identifier
+E8 GET /profile -> C12 auth=isLoggedIn authz=n in=- data=identifier
+E9 POST /profile -> C12 auth=isLoggedIn authz=n in=body data=financial,identifier,pii sig=S9
+E10 GET /contributions -> C9 auth=isLoggedIn authz=n in=- data=identifier,pii
+E11 POST /contributions -> C9 auth=isLoggedIn authz=n in=body data=identifier,pii sig=S1,S2,S3
+E12 GET /benefits -> C8 auth=isLoggedIn authz=y in=- data=-
+E13 POST /benefits -> C8 auth=isLoggedIn authz=y in=body data=identifier
+E14 GET /allocations/:userId -> C7 auth=isLoggedIn authz=n in=query,params data=identifier,pii sig=S7
+E15 GET /memos -> C11 auth=isLoggedIn authz=n in=- data=identifier
+E16 POST /memos -> C11 auth=isLoggedIn authz=n in=body data=identifier
+E17 GET /learn -> C10 auth=isLoggedIn authz=n in=query data=- sig=S8
+E18 GET /research -> C13 auth=isLoggedIn authz=n in=query,params data=- sig=S11
+E19 GET / -> C15 auth=none authz=n in=- data=-
+E20 GET /${page} -> C15 auth=none authz=n in=- data=-
+FLOWS
+F1 E1>C14 entry
+F2 E2>C14 entry
+F3 E3>C14 entry
+F4 E4>C14 entry
+F5 E5>C14 entry
+F6 E6>C14 entry
+F7 E7>C14 entry
+F8 E8>C12 entry
+F9 E9>C12 entry
+F10 E10>C9 entry
+F11 E11>C9 entry
+F12 E12>C8 entry
+F13 E13>C8 entry
+F14 E14>C7 entry
+F15 E15>C11 entry
+F16 E16>C11 entry
+F17 E17>C10 entry
+F18 E18>C13 entry
+F19 E19>C15 entry
+F20 E20>C15 entry
+F21 C14>C6 call
+F22 C6>C4 call
+F23 C14>C1 call
+F24 C1>C6 call
+F25 C12>C5 call
+F26 C9>C3 call
+F27 C3>C6 call
+F28 C8>C2 call
+F29 C7>C1 call
+F30 C11>C4 call
+F31 C1>D1 db rw=read/write
+F32 C2>D1 db rw=read/write
+F33 C3>D1 db rw=read/write
+F34 C4>D1 db rw=read/write
+F35 C6>D1 db rw=read/write
+F36 C13>X1 http
+F37 C16>D1 db rw=write
+SIGNALS
+S1 code-eval C9 app\routes\contributions.js:32 tainted reach=E11 `eval(req.body.preTax)`
+S2 code-eval C9 app\routes\contributions.js:33 tainted reach=E11 `eval(req.body.afterTax)`
+S3 code-eval C9 app\routes\contributions.js:34 tainted reach=E11 `eval(req.body.roth)`
+S4 hardcoded-secret C16 artifacts\db-reset.js:18 reach=- `"password" = "***"`
+S5 hardcoded-secret C16 artifacts\db-reset.js:27 reach=- `"password" = "***"`
+S6 hardcoded-secret C16 artifacts\db-reset.js:35 reach=- `"password" = "***"`
+S7 nosqli C1 app\data\allocations-dao.js:78 tainted reach=E14 `$where: `this.userId == ${parsedUserId} && this.st`
+S8 open-redirect C10 app\routes\index.js:72 tainted reach=E17 `res.redirect(req.query.url)`
+S9 redos C12 app\routes\profile.js:59 reach=E9 `/([0-9]+)+\#/`
+S10 session-insecure C17 server.js:78 reach=- `session({ secret: cookieSecret, saveUninitialized:`
+S11 ssrf C13 app\routes\research.js:16 tainted reach=E18 `needle.get(url, (error, newResponse, body) => { if`
+S12 user-enum C14 app\routes\session.js:60 reach=E3 `const invalidUserNameErrorMessage = "Invalid usern`
+PACKAGES total=16 P1:bcrypt-nodejs@0.0.3 P2:body-parser@^1.15.1!GHSA-27r3-jxmh-p828,GHSA-qwcr-r2fm-qrc7 P3:express@^4.13.4!GHSA-qw6h-vgh9-j6wx,GHSA-rv95-896h-c2vc P4:express-session@^1.13.0 P5:marked@0.3.5!GHSA-5v2h-r2cx-5xgj,GHSA-7px7-7xjx-hxm8 P6:mongodb@^2.1.18!GHSA-mh5c-679w-hh4r P7:swig@^1.4.2!GHSA-2rq5-699j-x7p6 P8:underscore@^1.8.3!GHSA-cf4h-3jhx-xvhq,GHSA-qpx9-hpmf-5gmw
+BOUNDARIES
+B1 internet | entrypoints
+B2 application | datastores
+B3 application | external services

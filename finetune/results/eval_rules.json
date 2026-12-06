@@ -1,0 +1,47 @@
+{
+ "models": [],
+ "repos": {
+  "NodeGoat": {
+   "gold_items": 17,
+   "rules": {
+    "found": 14,
+    "findings": 20,
+    "missed": [
+     "G3",
+     "G5",
+     "G8"
+    ]
+   }
+  },
+  "dvna": {
+   "gold_items": 15,
+   "rules": {
+    "found": 8,
+    "findings": 17,
+    "missed": [
+     "G3",
+     "G4",
+     "G7",
+     "G9",
+     "G10",
+     "G13",
+     "G15"
+    ]
+   }
+  },
+  "Vulnerable-Flask-App": {
+   "gold_items": 14,
+   "rules": {
+    "found": 9,
+    "findings": 17,
+    "missed": [
+     "G2",
+     "G4",
+     "G6",
+     "G10",
+     "G11"
+    ]
+   }
+  }
+ }
+}

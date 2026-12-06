@@ -1,0 +1,20 @@
+{
+ "models": [
+  "trace-qwen"
+ ],
+ "synthetic": {
+  "trace-qwen": {
+   "examples": 5,
+   "json_valid": 5,
+   "proposed": 25,
+   "valid": 10,
+   "tp": 3,
+   "gold": 16,
+   "seconds": 681.3,
+   "precision": 0.3,
+   "recall": 0.188,
+   "f1": 0.231,
+   "invalid_rate": 0.6
+  }
+ }
+}

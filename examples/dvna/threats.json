@@ -1,0 +1,944 @@
+{
+ "findings": [
+  {
+   "id": "T1",
+   "rule": "SIG-cmd-exec",
+   "framework": "STRIDE",
+   "category": "Elevation of Privilege",
+   "title": "OS command execution with dynamic input",
+   "severity": "Critical",
+   "risk": 20,
+   "factors": {
+    "impact": 5,
+    "likelihood": 4,
+    "sensitive_data_bump": 0,
+    "notes": "authenticated route, but open self-registration exists"
+   },
+   "owasp": "A03:2021-Injection",
+   "affected": [
+    "C1",
+    "E14",
+    "S1"
+   ],
+   "attack_path": [
+    "E14",
+    "C1",
+    "S1"
+   ],
+   "goal": "execute commands on the host",
+   "evidence": [
+    {
+     "kind": "code",
+     "id": "S1",
+     "file": "core\\appHandler.js",
+     "line": 39,
+     "snippet": "exec('ping -c 2 ' + req.body.address, function (err, stdout, stderr) { output = ",
+     "check": "exec('ping -c 2 ' + req.body.a"
+    }
+   ],
+   "rationale": "A shell command is built from dynamic values and executed on the host.",
+   "mitigation": "Avoid shells; use execFile/subprocess with argument arrays and strict allow-lists.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T2",
+   "rule": "SIG-code-eval",
+   "framework": "STRIDE",
+   "category": "Elevation of Privilege",
+   "title": "Dynamic code evaluation (eval/Function/exec)",
+   "severity": "Critical",
+   "risk": 20,
+   "factors": {
+    "impact": 5,
+    "likelihood": 4,
+    "sensitive_data_bump": 0,
+    "notes": "authenticated route, but open self-registration exists"
+   },
+   "owasp": "A03:2021-Injection",
+   "affected": [
+    "C1",
+    "E18",
+    "S2"
+   ],
+   "attack_path": [
+    "E18",
+    "C1",
+    "S2"
+   ],
+   "goal": "remote code execution",
+   "evidence": [
+    {
+     "kind": "code",
+     "id": "S2",
+     "file": "core\\appHandler.js",
+     "line": 197,
+     "snippet": "mathjs.eval(req.body.eqn)",
+     "check": "mathjs.eval(req.body.eqn)"
+    }
+   ],
+   "rationale": "Input reaches an evaluator that runs it as code in the application process.",
+   "mitigation": "Replace eval with a safe parser (e.g. Number(), JSON.parse); never evaluate user input.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T3",
+   "rule": "SIG-deser",
+   "framework": "STRIDE",
+   "category": "Elevation of Privilege",
+   "title": "Unsafe deserialization",
+   "severity": "Critical",
+   "risk": 20,
+   "factors": {
+    "impact": 5,
+    "likelihood": 4,
+    "sensitive_data_bump": 0,
+    "notes": "authenticated route, but open self-registration exists"
+   },
+   "owasp": "A08:2021-Software and Data Integrity Failures",
+   "affected": [
+    "C1",
+    "E20",
+    "S3"
+   ],
+   "attack_path": [
+    "E20",
+    "C1",
+    "S3"
+   ],
+   "goal": "remote code execution",
+   "evidence": [
+    {
+     "kind": "code",
+     "id": "S3",
+     "file": "core\\appHandler.js",
+     "line": 218,
+     "snippet": "serialize.unserialize(req.files.products.data.toString('utf8'))",
+     "check": "serialize.unserialize(req.file"
+    }
+   ],
+   "rationale": "Untrusted data is deserialised with a library that can instantiate objects / run code.",
+   "mitigation": "Use data-only formats (JSON) with schema validation; avoid pickle/node-serialize/yaml.load.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T4",
+   "rule": "SIG-sqli",
+   "framework": "STRIDE",
+   "category": "Tampering",
+   "title": "SQL injection via string-built query",
+   "severity": "Critical",
+   "risk": 20,
+   "factors": {
+    "impact": 5,
+    "likelihood": 4,
+    "sensitive_data_bump": 0,
+    "notes": "authenticated route, but open self-registration exists"
+   },
+   "owasp": "A03:2021-Injection",
+   "affected": [
+    "C1",
+    "E13",
+    "S9"
+   ],
+   "attack_path": [
+    "E13",
+    "C1",
+    "S9",
+    "D1"
+   ],
+   "goal": "read or modify the datastore",
+   "evidence": [
+    {
+     "kind": "code",
+     "id": "S9",
+     "file": "core\\appHandler.js",
+     "line": 11,
+     "snippet": "db.sequelize.query(query, { model: db.User })",
+     "check": "db.sequelize.query(query, {"
+    }
+   ],
+   "rationale": "A query is assembled by concatenating/interpolating values, so attacker-controlled text can change the statement.",
+   "mitigation": "Use parameterised queries / ORM bindings; never concatenate input into SQL.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T5",
+   "rule": "SIG-xxe",
+   "framework": "STRIDE",
+   "category": "Information Disclosure",
+   "title": "XML external entity processing enabled",
+   "severity": "High",
+   "risk": 16,
+   "factors": {
+    "impact": 4,
+    "likelihood": 4,
+    "sensitive_data_bump": 0,
+    "notes": "authenticated route, but open self-registration exists"
+   },
+   "owasp": "A05:2021-Security Misconfiguration",
+   "affected": [
+    "C1",
+    "E19",
+    "S10"
+   ],
+   "attack_path": [
+    "E19",
+    "C1",
+    "S10"
+   ],
+   "goal": "read local files via XML",
+   "evidence": [
+    {
+     "kind": "code",
+     "id": "S10",
+     "file": "core\\appHandler.js",
+     "line": 235,
+     "snippet": "libxmljs.parseXmlString(req.files.products.data.toString('utf8'), {noent:true,no",
+     "check": "libxmljs.parseXmlString(req.fi"
+    }
+   ],
+   "rationale": "The XML parser is configured to expand external entities.",
+   "mitigation": "Disable entity expansion/DTD loading (noent:false).",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T6",
+   "rule": "SIG-open-redirect",
+   "framework": "STRIDE",
+   "category": "Spoofing",
+   "title": "Open redirect (3 locations)",
+   "severity": "High",
+   "risk": 15,
+   "factors": {
+    "impact": 3,
+    "likelihood": 5,
+    "sensitive_data_bump": 0
+   },
+   "owasp": "A01:2021-Broken Access Control",
+   "affected": [
+    "C1",
+    "E1",
+    "E12",
+    "E16",
+    "E19",
+    "E20",
+    "E21",
+    "E26",
+    "E28",
+    "E31",
+    "E32",
+    "S5",
+    "S6",
+    "S7"
+   ],
+   "attack_path": [
+    "E12",
+    "C1",
+    "S5"
+   ],
+   "goal": "phish users via a trusted domain",
+   "evidence": [
+    {
+     "kind": "code",
+     "id": "S5",
+     "file": "core\\appHandler.js",
+     "line": 188,
+     "snippet": "res.redirect(req.query.url)",
+     "check": "res.redirect(req.query.url)"
+    },
+    {
+     "kind": "code",
+     "id": "S6",
+     "file": "core\\appHandler.js",
+     "line": 227,
+     "snippet": "res.redirect('/app/products')",
+     "check": "res.redirect('/app/products')"
+    },
+    {
+     "kind": "code",
+     "id": "S7",
+     "file": "core\\appHandler.js",
+     "line": 244,
+     "snippet": "res.redirect('/app/products')",
+     "check": "res.redirect('/app/products')"
+    }
+   ],
+   "rationale": "The redirect target comes straight from a request parameter, enabling phishing via trusted links.",
+   "mitigation": "Redirect only to allow-listed or relative paths.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T7",
+   "rule": "ARC-no-tls",
+   "framework": "STRIDE",
+   "category": "Information Disclosure",
+   "title": "Application serves sensitive data over plain HTTP",
+   "severity": "High",
+   "risk": 15,
+   "factors": {
+    "impact": 5,
+    "likelihood": 3,
+    "sensitive_data_bump": 1,
+    "notes": "TLS termination at a proxy would lower this"
+   },
+   "owasp": "A02:2021-Cryptographic Failures",
+   "affected": [
+    "E7",
+    "E14",
+    "E17",
+    "E31",
+    "E32"
+   ],
+   "attack_path": [
+    "B1",
+    "E7"
+   ],
+   "goal": "sniff credentials and personal data",
+   "evidence": [
+    {
+     "kind": "absence",
+     "id": "APP",
+     "flag": "tls",
+     "pattern": "https\\.createServer|require\\(['\\\"]https['\\\"]\\)|from ['\\\"]https['\\\"]|ssl_context|ssl\\.create_default_context|tls\\.createServer|\\bssl\\b",
+     "scope": "code",
+     "desc": "no 'tls' control found in code"
+    },
+    {
+     "kind": "code",
+     "id": "E7",
+     "file": "routes\\app.js",
+     "line": 30,
+     "snippet": "router.get('/useredit', authHandler.isAuthenticated, appHandler.userEd",
+     "check": "router.get('/useredit', authHa"
+    }
+   ],
+   "rationale": "No TLS configuration was found while routes handle credentials/personal data. (TLS may be terminated upstream - verify.)",
+   "mitigation": "Serve over HTTPS / enforce HSTS or document TLS termination.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T8",
+   "rule": "LIN-data-disclosure-transport",
+   "framework": "LINDDUN",
+   "category": "Data Disclosure",
+   "title": "Personal data and credentials exposed in transit (no TLS in code)",
+   "severity": "High",
+   "risk": 15,
+   "factors": {
+    "impact": 5,
+    "likelihood": 3,
+    "sensitive_data_bump": 1
+   },
+   "owasp": "A02:2021-Cryptographic Failures",
+   "affected": [
+    "E7",
+    "E14",
+    "E17",
+    "E31",
+    "E32"
+   ],
+   "attack_path": [
+    "B1",
+    "E7"
+   ],
+   "goal": "intercept personal data",
+   "evidence": [
+    {
+     "kind": "absence",
+     "id": "APP",
+     "flag": "tls",
+     "pattern": "https\\.createServer|require\\(['\\\"]https['\\\"]\\)|from ['\\\"]https['\\\"]|ssl_context|ssl\\.create_default_context|tls\\.createServer|\\bssl\\b",
+     "scope": "code",
+     "desc": "no 'tls' control found in code"
+    },
+    {
+     "kind": "code",
+     "id": "E7",
+     "file": "routes\\app.js",
+     "line": 30,
+     "snippet": "router.get('/useredit', authHandler.isAuthenticated, appHandler.userEd",
+     "check": "router.get('/useredit', authHa"
+    }
+   ],
+   "rationale": "Personal data flows to clients without transport encryption configured in the application.",
+   "mitigation": "Enforce TLS for all personal-data routes.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T9",
+   "rule": "ARC-admin-authz",
+   "framework": "STRIDE",
+   "category": "Elevation of Privilege",
+   "title": "Admin routes without role-based authorisation",
+   "severity": "High",
+   "risk": 15,
+   "factors": {
+    "impact": 5,
+    "likelihood": 3,
+    "sensitive_data_bump": 0
+   },
+   "owasp": "A01:2021-Broken Access Control",
+   "affected": [
+    "E10",
+    "E11"
+   ],
+   "attack_path": [
+    "E10",
+    "C1"
+   ],
+   "goal": "gain administrative functions",
+   "evidence": [
+    {
+     "kind": "code",
+     "id": "E10",
+     "file": "routes\\app.js",
+     "line": 42,
+     "snippet": "router.get('/admin/usersapi', authHandler.isAuthenticated, appHandler.",
+     "check": "router.get('/admin/usersapi', "
+    },
+    {
+     "kind": "code",
+     "id": "E11",
+     "file": "routes\\app.js",
+     "line": 44,
+     "snippet": "router.get('/admin/users', authHandler.isAuthenticated, function(req, ",
+     "check": "router.get('/admin/users', aut"
+    }
+   ],
+   "rationale": "Admin-style routes show no role/permission check.",
+   "mitigation": "Enforce role checks server-side on every admin route.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T10",
+   "rule": "ARC-login-bruteforce",
+   "framework": "STRIDE",
+   "category": "Spoofing",
+   "title": "Login endpoint without brute-force protection",
+   "severity": "High",
+   "risk": 12,
+   "factors": {
+    "impact": 3,
+    "likelihood": 4,
+    "sensitive_data_bump": 0
+   },
+   "owasp": "A07:2021-Identification and Authentication Failures",
+   "affected": [
+    "E29"
+   ],
+   "attack_path": [
+    "E29"
+   ],
+   "goal": "guess or stuff credentials",
+   "evidence": [
+    {
+     "kind": "code",
+     "id": "E29",
+     "file": "routes\\main.js",
+     "line": 51,
+     "snippet": "router.post('/login', passport.authenticate('login', { successRedirect",
+     "check": "router.post('/login', passport"
+    },
+    {
+     "kind": "absence",
+     "id": "APP",
+     "flag": "rate_limit",
+     "pattern": "rate.?limit|throttl|slow.?down|brute.?force|flask_limiter",
+     "scope": "code",
+     "desc": "no 'rate_limit' control found in code"
+    }
+   ],
+   "rationale": "Credential-guessing is possible because no rate limiting / lockout control exists in the code.",
+   "mitigation": "Add rate limiting, account lockout/back-off and MFA.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T11",
+   "rule": "ARC-no-ratelimit",
+   "framework": "STRIDE",
+   "category": "Denial of Service",
+   "title": "No rate limiting on public endpoints",
+   "severity": "Medium",
+   "risk": 9,
+   "factors": {
+    "impact": 3,
+    "likelihood": 3,
+    "sensitive_data_bump": 0
+   },
+   "owasp": "A04:2021-Insecure Design",
+   "affected": [
+    "E12",
+    "E26",
+    "E27",
+    "E28",
+    "E29",
+    "E30",
+    "E31",
+    "E32"
+   ],
+   "attack_path": [
+    "E12",
+    "C1"
+   ],
+   "goal": "exhaust resources",
+   "evidence": [
+    {
+     "kind": "absence",
+     "id": "APP",
+     "flag": "rate_limit",
+     "pattern": "rate.?limit|throttl|slow.?down|brute.?force|flask_limiter",
+     "scope": "code",
+     "desc": "no 'rate_limit' control found in code"
+    },
+    {
+     "kind": "code",
+     "id": "E12",
+     "file": "routes\\app.js",
+     "line": 48,
+     "snippet": "router.get('/redirect', appHandler.redirect)",
+     "check": "router.get('/redirect', appHan"
+    }
+   ],
+   "rationale": "Unauthenticated callers can issue unlimited requests.",
+   "mitigation": "Add global and per-route rate limits.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T12",
+   "rule": "DEP-known-vulns",
+   "framework": "STRIDE",
+   "category": "Elevation of Privilege",
+   "title": "Dependencies with known vulnerabilities (11)",
+   "severity": "Medium",
+   "risk": 9,
+   "factors": {
+    "impact": 3,
+    "likelihood": 3,
+    "sensitive_data_bump": 0
+   },
+   "owasp": "A06:2021-Vulnerable and Outdated Components",
+   "affected": [],
+   "attack_path": [],
+   "goal": "exploit a known CVE in a library",
+   "evidence": [
+    {
+     "kind": "pkg",
+     "id": "APP",
+     "name": "bcrypt",
+     "file": "package.json"
+    },
+    {
+     "kind": "pkg",
+     "id": "APP",
+     "name": "ejs",
+     "file": "package.json"
+    },
+    {
+     "kind": "pkg",
+     "id": "APP",
+     "name": "express",
+     "file": "package.json"
+    },
+    {
+     "kind": "pkg",
+     "id": "APP",
+     "name": "express-fileupload",
+     "file": "package.json"
+    },
+    {
+     "kind": "pkg",
+     "id": "APP",
+     "name": "libxmljs",
+     "file": "package.json"
+    }
+   ],
+   "rationale": "OSV.dev reports advisories for: bcrypt (GHSA-5wg4-74h6-q47v), ejs (GHSA-ghr5-ch3p-vcr6), express (GHSA-qw6h-vgh9-j6wx), express-fileupload (GHSA-9wcg-jrwf-8gg7), libxmljs (GHSA-6433-x5p4-8jc7)",
+   "mitigation": "Upgrade to patched versions; add dependency scanning to CI.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T13",
+   "rule": "SIG-hardcoded-secret",
+   "framework": "STRIDE",
+   "category": "Spoofing",
+   "title": "Hard-coded secret or credential in source",
+   "severity": "Medium",
+   "risk": 8,
+   "factors": {
+    "impact": 4,
+    "likelihood": 2,
+    "sensitive_data_bump": 0
+   },
+   "owasp": "A02:2021-Cryptographic Failures",
+   "affected": [
+    "C6",
+    "S4"
+   ],
+   "attack_path": [
+    "S4"
+   ],
+   "goal": "impersonate users or services",
+   "evidence": [
+    {
+     "kind": "code",
+     "id": "S4",
+     "file": "server.js",
+     "line": 24,
+     "snippet": "secret = \"***\"",
+     "check": "secret"
+    }
+   ],
+   "rationale": "A secret value is committed to source, so anyone with the code can forge sessions/tokens or log in.",
+   "mitigation": "Load secrets from environment/secret manager; rotate the exposed values.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T14",
+   "rule": "SIG-session-insecure",
+   "framework": "STRIDE",
+   "category": "Spoofing",
+   "title": "Insecure session cookie configuration",
+   "severity": "Medium",
+   "risk": 6,
+   "factors": {
+    "impact": 3,
+    "likelihood": 2,
+    "sensitive_data_bump": 0
+   },
+   "owasp": "A05:2021-Security Misconfiguration",
+   "affected": [
+    "C6",
+    "S8"
+   ],
+   "attack_path": [
+    "S8"
+   ],
+   "goal": "hijack sessions",
+   "evidence": [
+    {
+     "kind": "code",
+     "id": "S8",
+     "file": "server.js",
+     "line": 23,
+     "snippet": "session({ secret: 'keyboard cat', resave: true, saveUninitialized: true, cookie:",
+     "check": "session({"
+    }
+   ],
+   "rationale": "Session cookies lack Secure/HttpOnly protections, easing theft or interception.",
+   "mitigation": "Set secure, httpOnly and sameSite on session cookies.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T15",
+   "rule": "ARC-no-headers",
+   "framework": "STRIDE",
+   "category": "Information Disclosure",
+   "title": "No security headers middleware",
+   "severity": "Low",
+   "risk": 4,
+   "factors": {
+    "impact": 2,
+    "likelihood": 2,
+    "sensitive_data_bump": 0
+   },
+   "owasp": "A05:2021-Security Misconfiguration",
+   "affected": [
+    "E1"
+   ],
+   "attack_path": [
+    "E1"
+   ],
+   "goal": "clickjacking / content sniffing",
+   "evidence": [
+    {
+     "kind": "absence",
+     "id": "APP",
+     "flag": "sec_headers",
+     "pattern": "helmet|x-frame-options|content-security-policy|strict-transport-security",
+     "scope": "code",
+     "desc": "no 'sec_headers' control found in code"
+    }
+   ],
+   "rationale": "No helmet/CSP/HSTS configuration found, leaving browser protections at defaults.",
+   "mitigation": "Add helmet (or equivalent) with CSP, HSTS and frame protections.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T16",
+   "rule": "LIN-unawareness",
+   "framework": "LINDDUN",
+   "category": "Unawareness",
+   "title": "Personal data collected without any privacy notice or consent mechanism",
+   "severity": "Low",
+   "risk": 4,
+   "factors": {
+    "impact": 2,
+    "likelihood": 2,
+    "sensitive_data_bump": 0
+   },
+   "owasp": "A04:2021-Insecure Design",
+   "affected": [
+    "E14",
+    "E17",
+    "E31"
+   ],
+   "attack_path": [
+    "E14",
+    "C1"
+   ],
+   "goal": "users unaware of processing",
+   "evidence": [
+    {
+     "kind": "code",
+     "id": "E14",
+     "file": "routes\\app.js",
+     "line": 52,
+     "snippet": "router.post('/ping', authHandler.isAuthenticated, appHandler.ping)",
+     "check": "router.post('/ping', authHandl"
+    },
+    {
+     "kind": "absence",
+     "id": "APP",
+     "flag": "privacy_notice",
+     "pattern": "privacy|consent|gdpr|data.protection|cookie.policy",
+     "scope": "repo",
+     "desc": "no 'privacy_notice' control found in repo"
+    }
+   ],
+   "rationale": "Routes collect personal data but neither code nor templates mention privacy/consent.",
+   "mitigation": "Provide a privacy notice and record consent where required.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T17",
+   "rule": "LIN-noncompliance-erasure",
+   "framework": "LINDDUN",
+   "category": "Non-compliance",
+   "title": "No data-erasure / account-deletion capability found",
+   "severity": "Low",
+   "risk": 4,
+   "factors": {
+    "impact": 2,
+    "likelihood": 2,
+    "sensitive_data_bump": 0
+   },
+   "owasp": "A04:2021-Insecure Design",
+   "affected": [],
+   "attack_path": [],
+   "goal": "unable to honour erasure requests",
+   "evidence": [
+    {
+     "kind": "absence",
+     "id": "APP",
+     "flag": "erasure",
+     "pattern": "delete.?account|erase|right.to.be.forgotten|remove.?account|deactivate|close.?account",
+     "scope": "repo",
+     "desc": "no 'erasure' control found in repo"
+    }
+   ],
+   "rationale": "Personal data is stored but no route or code supports deletion requests.",
+   "mitigation": "Add account deletion / data erasure and retention limits.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  }
+ ],
+ "attack_paths": [
+  {
+   "entry": "E14",
+   "path": [
+    "E14",
+    "C1",
+    "S1"
+   ],
+   "requires": "a logged-in user",
+   "goal": "execute commands on the host",
+   "findings": [
+    "T1"
+   ],
+   "risk": 20,
+   "severity": "Critical",
+   "id": "AP1"
+  },
+  {
+   "entry": "E18",
+   "path": [
+    "E18",
+    "C1",
+    "S2"
+   ],
+   "requires": "a logged-in user",
+   "goal": "remote code execution",
+   "findings": [
+    "T2"
+   ],
+   "risk": 20,
+   "severity": "Critical",
+   "id": "AP2"
+  },
+  {
+   "entry": "E20",
+   "path": [
+    "E20",
+    "C1",
+    "S3"
+   ],
+   "requires": "a logged-in user",
+   "goal": "remote code execution",
+   "findings": [
+    "T3"
+   ],
+   "risk": 20,
+   "severity": "Critical",
+   "id": "AP3"
+  },
+  {
+   "entry": "E13",
+   "path": [
+    "E13",
+    "C1",
+    "S9",
+    "D1"
+   ],
+   "requires": "a logged-in user",
+   "goal": "read or modify the datastore",
+   "findings": [
+    "T4"
+   ],
+   "risk": 20,
+   "severity": "Critical",
+   "id": "AP4"
+  },
+  {
+   "entry": "E19",
+   "path": [
+    "E19",
+    "C1",
+    "S10"
+   ],
+   "requires": "a logged-in user",
+   "goal": "read local files via XML",
+   "findings": [
+    "T5"
+   ],
+   "risk": 16,
+   "severity": "High",
+   "id": "AP5"
+  },
+  {
+   "entry": "E10",
+   "path": [
+    "E10",
+    "C1"
+   ],
+   "requires": "a logged-in user",
+   "goal": "gain administrative functions",
+   "findings": [
+    "T9"
+   ],
+   "risk": 15,
+   "severity": "High",
+   "id": "AP6"
+  },
+  {
+   "entry": "E12",
+   "path": [
+    "E12",
+    "C1",
+    "S5"
+   ],
+   "requires": "no authentication",
+   "goal": "phish users via a trusted domain",
+   "findings": [
+    "T6"
+   ],
+   "risk": 15,
+   "severity": "High",
+   "id": "AP7"
+  },
+  {
+   "entry": "E12",
+   "path": [
+    "E12",
+    "C1"
+   ],
+   "requires": "no authentication",
+   "goal": "exhaust resources",
+   "findings": [
+    "T11"
+   ],
+   "risk": 9,
+   "severity": "Medium",
+   "id": "AP8"
+  },
+  {
+   "entry": "E14",
+   "path": [
+    "E14",
+    "C1"
+   ],
+   "requires": "a logged-in user",
+   "goal": "users unaware of processing",
+   "findings": [
+    "T16"
+   ],
+   "risk": 4,
+   "severity": "Low",
+   "id": "AP9"
+  }
+ ],
+ "validation": {
+  "validated": 17,
+  "unverified": 0,
+  "rejected": 0
+ },
+ "llm": {
+  "provider": "none",
+  "model": null,
+  "notes_applied": 0,
+  "proposed": 0,
+  "accepted": 0,
+  "rejected_invalid": 0,
+  "error": null
+ },
+ "metrics": {
+  "raw_tokens": 5199,
+  "compact_tokens": 1364,
+  "extract_s": 1.61,
+  "analyze_s": 0.72,
+  "reduction_pct": 73.8
+ },
+ "feedback": null
+}

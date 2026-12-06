@@ -1,0 +1,965 @@
+{
+ "findings": [
+  {
+   "id": "T1",
+   "rule": "SIG-deser",
+   "framework": "STRIDE",
+   "category": "Elevation of Privilege",
+   "title": "Unsafe deserialization",
+   "severity": "Critical",
+   "risk": 25,
+   "factors": {
+    "impact": 5,
+    "likelihood": 5,
+    "sensitive_data_bump": 0
+   },
+   "owasp": "A08:2021-Software and Data Integrity Failures",
+   "affected": [
+    "C1",
+    "E11",
+    "S1"
+   ],
+   "attack_path": [
+    "E11",
+    "C1",
+    "S1"
+   ],
+   "goal": "remote code execution",
+   "evidence": [
+    {
+     "kind": "code",
+     "id": "S1",
+     "file": "app\\app.py",
+     "line": 329,
+     "snippet": "yaml.load(y)",
+     "check": "yaml.load(y)"
+    }
+   ],
+   "rationale": "Untrusted data is deserialised with a library that can instantiate objects / run code.",
+   "mitigation": "Use data-only formats (JSON) with schema validation; avoid pickle/node-serialize/yaml.load.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T2",
+   "rule": "SIG-path-read",
+   "framework": "STRIDE",
+   "category": "Information Disclosure",
+   "title": "Path traversal on file read",
+   "severity": "Critical",
+   "risk": 20,
+   "factors": {
+    "impact": 4,
+    "likelihood": 5,
+    "sensitive_data_bump": 0
+   },
+   "owasp": "A01:2021-Broken Access Control",
+   "affected": [
+    "C1",
+    "E11",
+    "S7"
+   ],
+   "attack_path": [
+    "E11",
+    "C1",
+    "S7"
+   ],
+   "goal": "read arbitrary files",
+   "evidence": [
+    {
+     "kind": "code",
+     "id": "S7",
+     "file": "app\\app.py",
+     "line": 326,
+     "snippet": "open(file_path, 'r')",
+     "check": "open(file_path, 'r')"
+    }
+   ],
+   "rationale": "A file path is derived from user input without canonicalisation or allow-listing.",
+   "mitigation": "Resolve against a fixed base directory and reject paths that escape it.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T3",
+   "rule": "SIG-sqli",
+   "framework": "STRIDE",
+   "category": "Tampering",
+   "title": "SQL injection via string-built query",
+   "severity": "Critical",
+   "risk": 20,
+   "factors": {
+    "impact": 5,
+    "likelihood": 4,
+    "sensitive_data_bump": 0,
+    "notes": "authenticated route, but open self-registration exists"
+   },
+   "owasp": "A03:2021-Injection",
+   "affected": [
+    "C1",
+    "E7",
+    "S8"
+   ],
+   "attack_path": [
+    "E7",
+    "C1",
+    "S8",
+    "D1"
+   ],
+   "goal": "read or modify the datastore",
+   "evidence": [
+    {
+     "kind": "code",
+     "id": "S8",
+     "file": "app\\app.py",
+     "line": 265,
+     "snippet": "db.engine.execute(str_query)",
+     "check": "db.engine.execute(str_query)"
+    }
+   ],
+   "rationale": "A query is assembled by concatenating/interpolating values, so attacker-controlled text can change the statement.",
+   "mitigation": "Use parameterised queries / ORM bindings; never concatenate input into SQL.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T4",
+   "rule": "SIG-hardcoded-secret",
+   "framework": "STRIDE",
+   "category": "Spoofing",
+   "title": "Hard-coded secret or credential in source (4 locations)",
+   "severity": "High",
+   "risk": 16,
+   "factors": {
+    "impact": 4,
+    "likelihood": 4,
+    "sensitive_data_bump": 0
+   },
+   "owasp": "A02:2021-Cryptographic Failures",
+   "affected": [
+    "C1",
+    "S2",
+    "S3",
+    "S4",
+    "S5"
+   ],
+   "attack_path": [
+    "S2"
+   ],
+   "goal": "impersonate users or services",
+   "evidence": [
+    {
+     "kind": "code",
+     "id": "S2",
+     "file": "app\\app.py",
+     "line": 26,
+     "snippet": "app.config['SECRET_KEY_HMAC'] = \"***\"",
+     "check": "SECRET_KEY_HMAC"
+    },
+    {
+     "kind": "code",
+     "id": "S3",
+     "file": "app\\app.py",
+     "line": 27,
+     "snippet": "app.config['SECRET_KEY_HMAC_2'] = \"***\"",
+     "check": "SECRET_KEY_HMAC_2"
+    },
+    {
+     "kind": "code",
+     "id": "S4",
+     "file": "app\\app.py",
+     "line": 28,
+     "snippet": "app.secret_key = \"***\"",
+     "check": "secret_key"
+    },
+    {
+     "kind": "code",
+     "id": "S5",
+     "file": "app\\app.py",
+     "line": 63,
+     "snippet": "user.password = \"***\"",
+     "check": "password"
+    }
+   ],
+   "rationale": "A secret value is committed to source, so anyone with the code can forge sessions/tokens or log in.",
+   "mitigation": "Load secrets from environment/secret manager; rotate the exposed values.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T5",
+   "rule": "ARC-no-authn",
+   "framework": "STRIDE",
+   "category": "Spoofing",
+   "title": "State-changing endpoints without authentication",
+   "severity": "High",
+   "risk": 15,
+   "factors": {
+    "impact": 3,
+    "likelihood": 5,
+    "sensitive_data_bump": 0
+   },
+   "owasp": "A07:2021-Identification and Authentication Failures",
+   "affected": [
+    "E9",
+    "E11",
+    "C1"
+   ],
+   "attack_path": [
+    "E9",
+    "C1"
+   ],
+   "goal": "perform actions as an anonymous caller",
+   "evidence": [
+    {
+     "kind": "code",
+     "id": "E9",
+     "file": "app\\app.py",
+     "line": 290,
+     "snippet": "@app.route(\"/xxe_uploader\", methods=['GET', 'POST'])",
+     "check": "@app.route(\"/xxe_uploader\", me"
+    },
+    {
+     "kind": "code",
+     "id": "E11",
+     "file": "app\\app.py",
+     "line": 315,
+     "snippet": "@app.route(\"/yaml_hammer\", methods = ['POST'])",
+     "check": "@app.route(\"/yaml_hammer\", met"
+    }
+   ],
+   "rationale": "These POST/PUT/DELETE routes show no auth middleware, decorator or session check.",
+   "mitigation": "Require authentication (and authorisation) on every state-changing route.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T6",
+   "rule": "ARC-no-tls",
+   "framework": "STRIDE",
+   "category": "Information Disclosure",
+   "title": "Application serves sensitive data over plain HTTP",
+   "severity": "High",
+   "risk": 15,
+   "factors": {
+    "impact": 5,
+    "likelihood": 3,
+    "sensitive_data_bump": 1,
+    "notes": "TLS termination at a proxy would lower this"
+   },
+   "owasp": "A02:2021-Cryptographic Failures",
+   "affected": [
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7"
+   ],
+   "attack_path": [
+    "B1",
+    "E2"
+   ],
+   "goal": "sniff credentials and personal data",
+   "evidence": [
+    {
+     "kind": "absence",
+     "id": "APP",
+     "flag": "tls",
+     "pattern": "https\\.createServer|require\\(['\\\"]https['\\\"]\\)|from ['\\\"]https['\\\"]|ssl_context|ssl\\.create_default_context|tls\\.createServer|\\bssl\\b",
+     "scope": "code",
+     "desc": "no 'tls' control found in code"
+    },
+    {
+     "kind": "code",
+     "id": "E2",
+     "file": "app\\app.py",
+     "line": 134,
+     "snippet": "@app.route('/register/user', methods = ['POST'])",
+     "check": "@app.route('/register/user', m"
+    }
+   ],
+   "rationale": "No TLS configuration was found while routes handle credentials/personal data. (TLS may be terminated upstream - verify.)",
+   "mitigation": "Serve over HTTPS / enforce HSTS or document TLS termination.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T7",
+   "rule": "LIN-data-disclosure-transport",
+   "framework": "LINDDUN",
+   "category": "Data Disclosure",
+   "title": "Personal data and credentials exposed in transit (no TLS in code)",
+   "severity": "High",
+   "risk": 15,
+   "factors": {
+    "impact": 5,
+    "likelihood": 3,
+    "sensitive_data_bump": 1
+   },
+   "owasp": "A02:2021-Cryptographic Failures",
+   "affected": [
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7"
+   ],
+   "attack_path": [
+    "B1",
+    "E2"
+   ],
+   "goal": "intercept personal data",
+   "evidence": [
+    {
+     "kind": "absence",
+     "id": "APP",
+     "flag": "tls",
+     "pattern": "https\\.createServer|require\\(['\\\"]https['\\\"]\\)|from ['\\\"]https['\\\"]|ssl_context|ssl\\.create_default_context|tls\\.createServer|\\bssl\\b",
+     "scope": "code",
+     "desc": "no 'tls' control found in code"
+    },
+    {
+     "kind": "code",
+     "id": "E2",
+     "file": "app\\app.py",
+     "line": 134,
+     "snippet": "@app.route('/register/user', methods = ['POST'])",
+     "check": "@app.route('/register/user', m"
+    }
+   ],
+   "rationale": "Personal data flows to clients without transport encryption configured in the application.",
+   "mitigation": "Enforce TLS for all personal-data routes.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T8",
+   "rule": "SIG-jwt-weak",
+   "framework": "STRIDE",
+   "category": "Spoofing",
+   "title": "Weak JWT handling",
+   "severity": "High",
+   "risk": 12,
+   "factors": {
+    "impact": 4,
+    "likelihood": 3,
+    "sensitive_data_bump": 0
+   },
+   "owasp": "A07:2021-Identification and Authentication Failures",
+   "affected": [
+    "C1",
+    "E6",
+    "S6"
+   ],
+   "attack_path": [
+    "E6",
+    "C1",
+    "S6"
+   ],
+   "goal": "forge or replay tokens",
+   "evidence": [
+    {
+     "kind": "code",
+     "id": "S6",
+     "file": "app\\app.py",
+     "line": 97,
+     "snippet": "jwt.decode(token, verify = False)",
+     "check": "jwt.decode(token, verify = Fal"
+    }
+   ],
+   "rationale": "Tokens are issued without expiry or verified with signature checks disabled / alg none.",
+   "mitigation": "Set short expiry, pin algorithms, never disable signature verification.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T9",
+   "rule": "ARC-login-bruteforce",
+   "framework": "STRIDE",
+   "category": "Spoofing",
+   "title": "Login endpoint without brute-force protection",
+   "severity": "High",
+   "risk": 12,
+   "factors": {
+    "impact": 3,
+    "likelihood": 4,
+    "sensitive_data_bump": 0
+   },
+   "owasp": "A07:2021-Identification and Authentication Failures",
+   "affected": [
+    "E4",
+    "C1"
+   ],
+   "attack_path": [
+    "E4",
+    "C1"
+   ],
+   "goal": "guess or stuff credentials",
+   "evidence": [
+    {
+     "kind": "code",
+     "id": "E4",
+     "file": "app\\app.py",
+     "line": 170,
+     "snippet": "@app.route('/login', methods = ['POST'])",
+     "check": "@app.route('/login', methods ="
+    },
+    {
+     "kind": "absence",
+     "id": "APP",
+     "flag": "rate_limit",
+     "pattern": "rate.?limit|throttl|slow.?down|brute.?force|flask_limiter",
+     "scope": "code",
+     "desc": "no 'rate_limit' control found in code"
+    }
+   ],
+   "rationale": "Credential-guessing is possible because no rate limiting / lockout control exists in the code.",
+   "mitigation": "Add rate limiting, account lockout/back-off and MFA.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T10",
+   "rule": "SIG-weak-hash",
+   "framework": "STRIDE",
+   "category": "Information Disclosure",
+   "title": "Weak hash algorithm (MD5/SHA-1)",
+   "severity": "Medium",
+   "risk": 9,
+   "factors": {
+    "impact": 3,
+    "likelihood": 3,
+    "sensitive_data_bump": 0
+   },
+   "owasp": "A02:2021-Cryptographic Failures",
+   "affected": [
+    "C1",
+    "E2",
+    "S9"
+   ],
+   "attack_path": [
+    "E2",
+    "C1",
+    "S9"
+   ],
+   "goal": "recover secrets from hashes",
+   "evidence": [
+    {
+     "kind": "code",
+     "id": "S9",
+     "file": "app\\app.py",
+     "line": 141,
+     "snippet": "hashlib.md5(password)",
+     "check": "hashlib.md5(password)"
+    }
+   ],
+   "rationale": "MD5/SHA-1 are broken for password/integrity use and cheap to brute-force.",
+   "mitigation": "Use bcrypt/argon2/scrypt for passwords and SHA-256+ for integrity.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T11",
+   "rule": "ARC-no-audit-log",
+   "framework": "STRIDE",
+   "category": "Repudiation",
+   "title": "No audit logging for authentication and state changes",
+   "severity": "Medium",
+   "risk": 9,
+   "factors": {
+    "impact": 3,
+    "likelihood": 3,
+    "sensitive_data_bump": 0
+   },
+   "owasp": "A09:2021-Security Logging and Monitoring Failures",
+   "affected": [
+    "E4"
+   ],
+   "attack_path": [
+    "E4",
+    "C1"
+   ],
+   "goal": "act without leaving a trace",
+   "evidence": [
+    {
+     "kind": "code",
+     "id": "E4",
+     "file": "app\\app.py",
+     "line": 170,
+     "snippet": "@app.route('/login', methods = ['POST'])",
+     "check": "@app.route('/login', methods ="
+    },
+    {
+     "kind": "absence",
+     "id": "APP",
+     "flag": "logging",
+     "pattern": "winston|morgan|bunyan|pino|log4js|logging\\.(info|warning|error|getLogger|basicConfig)|loguru|structlog|\\blogger\\.",
+     "scope": "code",
+     "desc": "no 'logging' control found in code"
+    }
+   ],
+   "rationale": "No logging framework is used, so security-relevant actions cannot be attributed or investigated.",
+   "mitigation": "Add structured audit logs for logins, privilege changes and data modifications.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T12",
+   "rule": "ARC-no-ratelimit",
+   "framework": "STRIDE",
+   "category": "Denial of Service",
+   "title": "No rate limiting on public endpoints",
+   "severity": "Medium",
+   "risk": 9,
+   "factors": {
+    "impact": 3,
+    "likelihood": 3,
+    "sensitive_data_bump": 0
+   },
+   "owasp": "A04:2021-Insecure Design",
+   "affected": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E6",
+    "E8",
+    "E9",
+    "E10"
+   ],
+   "attack_path": [
+    "E1",
+    "C1"
+   ],
+   "goal": "exhaust resources",
+   "evidence": [
+    {
+     "kind": "absence",
+     "id": "APP",
+     "flag": "rate_limit",
+     "pattern": "rate.?limit|throttl|slow.?down|brute.?force|flask_limiter",
+     "scope": "code",
+     "desc": "no 'rate_limit' control found in code"
+    },
+    {
+     "kind": "code",
+     "id": "E1",
+     "file": "app\\app.py",
+     "line": 121,
+     "snippet": "@app.route('/', methods = ['GET'])",
+     "check": "@app.route('/', methods = ['GE"
+    }
+   ],
+   "rationale": "Unauthenticated callers can issue unlimited requests.",
+   "mitigation": "Add global and per-route rate limits.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T13",
+   "rule": "DEP-known-vulns",
+   "framework": "STRIDE",
+   "category": "Elevation of Privilege",
+   "title": "Dependencies with known vulnerabilities (14)",
+   "severity": "Medium",
+   "risk": 9,
+   "factors": {
+    "impact": 3,
+    "likelihood": 3,
+    "sensitive_data_bump": 0
+   },
+   "owasp": "A06:2021-Vulnerable and Outdated Components",
+   "affected": [],
+   "attack_path": [],
+   "goal": "exploit a known CVE in a library",
+   "evidence": [
+    {
+     "kind": "pkg",
+     "id": "APP",
+     "name": "certifi",
+     "file": "app\\requirements.txt"
+    },
+    {
+     "kind": "pkg",
+     "id": "APP",
+     "name": "Flask",
+     "file": "app\\requirements.txt"
+    },
+    {
+     "kind": "pkg",
+     "id": "APP",
+     "name": "gevent",
+     "file": "app\\requirements.txt"
+    },
+    {
+     "kind": "pkg",
+     "id": "APP",
+     "name": "idna",
+     "file": "app\\requirements.txt"
+    },
+    {
+     "kind": "pkg",
+     "id": "APP",
+     "name": "Jinja2",
+     "file": "app\\requirements.txt"
+    }
+   ],
+   "rationale": "OSV.dev reports advisories for: certifi (GHSA-xqr8-7jwr-rhp7), Flask (GHSA-562c-5r94-xh97), gevent (GHSA-x7m3-jprg-wc5g), idna (GHSA-65pc-fj4g-8rjx), Jinja2 (GHSA-462w-v97r-4m45)",
+   "mitigation": "Upgrade to patched versions; add dependency scanning to CI.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T14",
+   "rule": "LIN-identifying-url",
+   "framework": "LINDDUN",
+   "category": "Identifying",
+   "title": "Person identifiers carried in URLs",
+   "severity": "Medium",
+   "risk": 6,
+   "factors": {
+    "impact": 2,
+    "likelihood": 3,
+    "sensitive_data_bump": 0
+   },
+   "owasp": "A01:2021-Broken Access Control",
+   "affected": [
+    "E6"
+   ],
+   "attack_path": [
+    "E6",
+    "C1"
+   ],
+   "goal": "identify/track individuals",
+   "evidence": [
+    {
+     "kind": "code",
+     "id": "E6",
+     "file": "app\\app.py",
+     "line": 221,
+     "snippet": "@app.route('/get/<cust_id>', methods = ['GET'])",
+     "check": "@app.route('/get/<cust_id>', m"
+    }
+   ],
+   "rationale": "User identifiers in URL paths leak via logs, browser history and Referer headers and make profiles linkable.",
+   "mitigation": "Derive the subject from the session; avoid identifiers in URLs.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T15",
+   "rule": "ARC-no-headers",
+   "framework": "STRIDE",
+   "category": "Information Disclosure",
+   "title": "No security headers middleware",
+   "severity": "Low",
+   "risk": 4,
+   "factors": {
+    "impact": 2,
+    "likelihood": 2,
+    "sensitive_data_bump": 0
+   },
+   "owasp": "A05:2021-Security Misconfiguration",
+   "affected": [
+    "E1"
+   ],
+   "attack_path": [
+    "E1"
+   ],
+   "goal": "clickjacking / content sniffing",
+   "evidence": [
+    {
+     "kind": "absence",
+     "id": "APP",
+     "flag": "sec_headers",
+     "pattern": "helmet|x-frame-options|content-security-policy|strict-transport-security",
+     "scope": "code",
+     "desc": "no 'sec_headers' control found in code"
+    }
+   ],
+   "rationale": "No helmet/CSP/HSTS configuration found, leaving browser protections at defaults.",
+   "mitigation": "Add helmet (or equivalent) with CSP, HSTS and frame protections.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T16",
+   "rule": "LIN-unawareness",
+   "framework": "LINDDUN",
+   "category": "Unawareness",
+   "title": "Personal data collected without any privacy notice or consent mechanism",
+   "severity": "Low",
+   "risk": 4,
+   "factors": {
+    "impact": 2,
+    "likelihood": 2,
+    "sensitive_data_bump": 0
+   },
+   "owasp": "A04:2021-Insecure Design",
+   "affected": [
+    "E3",
+    "E5",
+    "E7"
+   ],
+   "attack_path": [
+    "E3",
+    "C1"
+   ],
+   "goal": "users unaware of processing",
+   "evidence": [
+    {
+     "kind": "code",
+     "id": "E3",
+     "file": "app\\app.py",
+     "line": 150,
+     "snippet": "@app.route('/register/customer', methods = ['POST'])",
+     "check": "@app.route('/register/customer"
+    },
+    {
+     "kind": "absence",
+     "id": "APP",
+     "flag": "privacy_notice",
+     "pattern": "privacy|consent|gdpr|data.protection|cookie.policy",
+     "scope": "repo",
+     "desc": "no 'privacy_notice' control found in repo"
+    }
+   ],
+   "rationale": "Routes collect personal data but neither code nor templates mention privacy/consent.",
+   "mitigation": "Provide a privacy notice and record consent where required.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  },
+  {
+   "id": "T17",
+   "rule": "LIN-noncompliance-erasure",
+   "framework": "LINDDUN",
+   "category": "Non-compliance",
+   "title": "No data-erasure / account-deletion capability found",
+   "severity": "Low",
+   "risk": 4,
+   "factors": {
+    "impact": 2,
+    "likelihood": 2,
+    "sensitive_data_bump": 0
+   },
+   "owasp": "A04:2021-Insecure Design",
+   "affected": [],
+   "attack_path": [],
+   "goal": "unable to honour erasure requests",
+   "evidence": [
+    {
+     "kind": "absence",
+     "id": "APP",
+     "flag": "erasure",
+     "pattern": "delete.?account|erase|right.to.be.forgotten|remove.?account|deactivate|close.?account",
+     "scope": "repo",
+     "desc": "no 'erasure' control found in repo"
+    }
+   ],
+   "rationale": "Personal data is stored but no route or code supports deletion requests.",
+   "mitigation": "Add account deletion / data erasure and retention limits.",
+   "source": "rule",
+   "status": "validated",
+   "validation_notes": []
+  }
+ ],
+ "attack_paths": [
+  {
+   "entry": "E11",
+   "path": [
+    "E11",
+    "C1",
+    "S1"
+   ],
+   "requires": "no authentication",
+   "goal": "remote code execution",
+   "findings": [
+    "T1"
+   ],
+   "risk": 25,
+   "severity": "Critical",
+   "id": "AP1"
+  },
+  {
+   "entry": "E11",
+   "path": [
+    "E11",
+    "C1",
+    "S7"
+   ],
+   "requires": "no authentication",
+   "goal": "read arbitrary files",
+   "findings": [
+    "T2"
+   ],
+   "risk": 20,
+   "severity": "Critical",
+   "id": "AP2"
+  },
+  {
+   "entry": "E7",
+   "path": [
+    "E7",
+    "C1",
+    "S8",
+    "D1"
+   ],
+   "requires": "a logged-in user",
+   "goal": "read or modify the datastore",
+   "findings": [
+    "T3"
+   ],
+   "risk": 20,
+   "severity": "Critical",
+   "id": "AP3"
+  },
+  {
+   "entry": "E9",
+   "path": [
+    "E9",
+    "C1"
+   ],
+   "requires": "no authentication",
+   "goal": "perform actions as an anonymous caller",
+   "findings": [
+    "T5"
+   ],
+   "risk": 15,
+   "severity": "High",
+   "id": "AP4"
+  },
+  {
+   "entry": "E4",
+   "path": [
+    "E4",
+    "C1"
+   ],
+   "requires": "no authentication",
+   "goal": "guess or stuff credentials",
+   "findings": [
+    "T9",
+    "T11"
+   ],
+   "risk": 12,
+   "severity": "High",
+   "id": "AP5"
+  },
+  {
+   "entry": "E6",
+   "path": [
+    "E6",
+    "C1",
+    "S6"
+   ],
+   "requires": "no authentication",
+   "goal": "forge or replay tokens",
+   "findings": [
+    "T8"
+   ],
+   "risk": 12,
+   "severity": "High",
+   "id": "AP6"
+  },
+  {
+   "entry": "E1",
+   "path": [
+    "E1",
+    "C1"
+   ],
+   "requires": "no authentication",
+   "goal": "exhaust resources",
+   "findings": [
+    "T12"
+   ],
+   "risk": 9,
+   "severity": "Medium",
+   "id": "AP7"
+  },
+  {
+   "entry": "E2",
+   "path": [
+    "E2",
+    "C1",
+    "S9"
+   ],
+   "requires": "no authentication",
+   "goal": "recover secrets from hashes",
+   "findings": [
+    "T10"
+   ],
+   "risk": 9,
+   "severity": "Medium",
+   "id": "AP8"
+  },
+  {
+   "entry": "E6",
+   "path": [
+    "E6",
+    "C1"
+   ],
+   "requires": "no authentication",
+   "goal": "identify/track individuals",
+   "findings": [
+    "T14"
+   ],
+   "risk": 6,
+   "severity": "Medium",
+   "id": "AP9"
+  },
+  {
+   "entry": "E3",
+   "path": [
+    "E3",
+    "C1"
+   ],
+   "requires": "no authentication",
+   "goal": "users unaware of processing",
+   "findings": [
+    "T16"
+   ],
+   "risk": 4,
+   "severity": "Low",
+   "id": "AP10"
+  }
+ ],
+ "validation": {
+  "validated": 17,
+  "unverified": 0,
+  "rejected": 0
+ },
+ "llm": {
+  "provider": "none",
+  "model": null,
+  "notes_applied": 0,
+  "proposed": 0,
+  "accepted": 0,
+  "rejected_invalid": 0,
+  "error": null
+ },
+ "metrics": {
+  "raw_tokens": 3102,
+  "compact_tokens": 699,
+  "extract_s": 0.83,
+  "analyze_s": 0.18,
+  "reduction_pct": 77.5
+ },
+ "feedback": null
+}

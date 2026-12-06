@@ -1,0 +1,1393 @@
+{
+ "repo": "Vulnerable-Flask-App",
+ "languages": [
+  "py"
+ ],
+ "components": [
+  {
+   "id": "C1",
+   "name": "app\\app",
+   "file": "app\\app.py",
+   "kind": "handler",
+   "lang": "py",
+   "loc": 339
+  }
+ ],
+ "datastores": [
+  {
+   "id": "D1",
+   "type": "sql",
+   "tables": [
+    "Customer",
+    "User",
+    "customer",
+    "db"
+   ],
+   "data": [
+    "credentials",
+    "financial",
+    "identifier",
+    "pii",
+    "secret"
+   ],
+   "rw": [
+    "read",
+    "write"
+   ]
+  }
+ ],
+ "externals": [],
+ "auth": [
+  {
+   "id": "A1",
+   "mechanism": "jwt",
+   "libs": [
+    "jwt"
+   ]
+  }
+ ],
+ "entrypoints": [
+  {
+   "id": "E1",
+   "method": "GET",
+   "path": "/",
+   "file": "app\\app.py",
+   "line": 121,
+   "snippet": "@app.route('/', methods = ['GET'])",
+   "handler": "sitemap",
+   "comp": "C1",
+   "auth": [
+    "none"
+   ],
+   "authz": false,
+   "public": true,
+   "inputs": [],
+   "data": [],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E2",
+   "method": "POST",
+   "path": "/register/user",
+   "file": "app\\app.py",
+   "line": 134,
+   "snippet": "@app.route('/register/user', methods = ['POST'])",
+   "handler": "reg_customer",
+   "comp": "C1",
+   "auth": [
+    "none"
+   ],
+   "authz": false,
+   "public": true,
+   "inputs": [
+    "body"
+   ],
+   "data": [
+    "credentials",
+    "identifier"
+   ],
+   "state_changing": true,
+   "id_param": false
+  },
+  {
+   "id": "E3",
+   "method": "POST",
+   "path": "/register/customer",
+   "file": "app\\app.py",
+   "line": 150,
+   "snippet": "@app.route('/register/customer', methods = ['POST'])",
+   "handler": "reg_user",
+   "comp": "C1",
+   "auth": [
+    "none"
+   ],
+   "authz": false,
+   "public": true,
+   "inputs": [
+    "body"
+   ],
+   "data": [
+    "credentials",
+    "identifier",
+    "pii"
+   ],
+   "state_changing": true,
+   "id_param": false
+  },
+  {
+   "id": "E4",
+   "method": "POST",
+   "path": "/login",
+   "file": "app\\app.py",
+   "line": 170,
+   "snippet": "@app.route('/login', methods = ['POST'])",
+   "handler": "login",
+   "comp": "C1",
+   "auth": [
+    "none"
+   ],
+   "authz": false,
+   "public": true,
+   "inputs": [
+    "body"
+   ],
+   "data": [
+    "credentials",
+    "identifier",
+    "secret"
+   ],
+   "state_changing": true,
+   "id_param": false
+  },
+  {
+   "id": "E5",
+   "method": "POST",
+   "path": "/fetch/customer",
+   "file": "app\\app.py",
+   "line": 196,
+   "snippet": "@app.route('/fetch/customer', methods = ['POST'])",
+   "handler": "fetch_customer",
+   "comp": "C1",
+   "auth": [
+    "inline-check"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [
+    "body",
+    "headers"
+   ],
+   "data": [
+    "identifier",
+    "pii",
+    "secret"
+   ],
+   "state_changing": true,
+   "id_param": false
+  },
+  {
+   "id": "E6",
+   "method": "GET",
+   "path": "/get/<cust_id>",
+   "file": "app\\app.py",
+   "line": 221,
+   "snippet": "@app.route('/get/<cust_id>', methods = ['GET'])",
+   "handler": "get_customer",
+   "comp": "C1",
+   "auth": [
+    "none"
+   ],
+   "authz": false,
+   "public": true,
+   "inputs": [
+    "params",
+    "headers"
+   ],
+   "data": [
+    "identifier",
+    "pii",
+    "secret"
+   ],
+   "state_changing": false,
+   "id_param": true
+  },
+  {
+   "id": "E7",
+   "method": "POST",
+   "path": "/search",
+   "file": "app\\app.py",
+   "line": 246,
+   "snippet": "@app.route('/search', methods = ['POST'])",
+   "handler": "search_customer",
+   "comp": "C1",
+   "auth": [
+    "inline-check"
+   ],
+   "authz": false,
+   "public": false,
+   "inputs": [
+    "body",
+    "params",
+    "headers"
+   ],
+   "data": [
+    "identifier",
+    "pii",
+    "secret"
+   ],
+   "state_changing": true,
+   "id_param": false
+  },
+  {
+   "id": "E8",
+   "method": "GET",
+   "path": "/xxe",
+   "file": "app\\app.py",
+   "line": 284,
+   "snippet": "@app.route(\"/xxe\")",
+   "handler": "index",
+   "comp": "C1",
+   "auth": [
+    "none"
+   ],
+   "authz": false,
+   "public": true,
+   "inputs": [],
+   "data": [],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E9",
+   "method": "GET,POST",
+   "path": "/xxe_uploader",
+   "file": "app\\app.py",
+   "line": 290,
+   "snippet": "@app.route(\"/xxe_uploader\", methods=['GET', 'POST'])",
+   "handler": "hello",
+   "comp": "C1",
+   "auth": [
+    "none"
+   ],
+   "authz": false,
+   "public": true,
+   "inputs": [
+    "files"
+   ],
+   "data": [],
+   "state_changing": true,
+   "id_param": false
+  },
+  {
+   "id": "E10",
+   "method": "GET",
+   "path": "/yaml",
+   "file": "app\\app.py",
+   "line": 310,
+   "snippet": "@app.route(\"/yaml\")",
+   "handler": "yaml_upload",
+   "comp": "C1",
+   "auth": [
+    "none"
+   ],
+   "authz": false,
+   "public": true,
+   "inputs": [],
+   "data": [],
+   "state_changing": false,
+   "id_param": false
+  },
+  {
+   "id": "E11",
+   "method": "POST",
+   "path": "/yaml_hammer",
+   "file": "app\\app.py",
+   "line": 315,
+   "snippet": "@app.route(\"/yaml_hammer\", methods = ['POST'])",
+   "handler": "yaml_hammer",
+   "comp": "C1",
+   "auth": [
+    "none"
+   ],
+   "authz": false,
+   "public": true,
+   "inputs": [
+    "files"
+   ],
+   "data": [],
+   "state_changing": true,
+   "id_param": false
+  }
+ ],
+ "signals": [
+  {
+   "type": "deser",
+   "file": "app\\app.py",
+   "line": 329,
+   "fid": 19,
+   "func": "yaml_hammer",
+   "snippet": "yaml.load(y)",
+   "check": "yaml.load(y)",
+   "tainted": false,
+   "id": "S1",
+   "comp": "C1",
+   "entries": [
+    "E11"
+   ],
+   "path": [
+    "E11",
+    "C1",
+    "S1"
+   ]
+  },
+  {
+   "type": "hardcoded-secret",
+   "file": "app\\app.py",
+   "line": 26,
+   "fid": 0,
+   "func": "<module>",
+   "snippet": "app.config['SECRET_KEY_HMAC'] = \"***\"",
+   "check": "SECRET_KEY_HMAC",
+   "tainted": false,
+   "id": "S2",
+   "comp": "C1",
+   "entries": [],
+   "path": [
+    "S2"
+   ]
+  },
+  {
+   "type": "hardcoded-secret",
+   "file": "app\\app.py",
+   "line": 27,
+   "fid": 0,
+   "func": "<module>",
+   "snippet": "app.config['SECRET_KEY_HMAC_2'] = \"***\"",
+   "check": "SECRET_KEY_HMAC_2",
+   "tainted": false,
+   "id": "S3",
+   "comp": "C1",
+   "entries": [],
+   "path": [
+    "S3"
+   ]
+  },
+  {
+   "type": "hardcoded-secret",
+   "file": "app\\app.py",
+   "line": 28,
+   "fid": 0,
+   "func": "<module>",
+   "snippet": "app.secret_key = \"***\"",
+   "check": "secret_key",
+   "tainted": false,
+   "id": "S4",
+   "comp": "C1",
+   "entries": [],
+   "path": [
+    "S4"
+   ]
+  },
+  {
+   "type": "hardcoded-secret",
+   "file": "app\\app.py",
+   "line": 63,
+   "fid": 3,
+   "func": "setup_users",
+   "snippet": "user.password = \"***\"",
+   "check": "password",
+   "tainted": false,
+   "id": "S5",
+   "comp": "C1",
+   "entries": [],
+   "path": [
+    "S5"
+   ]
+  },
+  {
+   "type": "jwt-weak",
+   "file": "app\\app.py",
+   "line": 97,
+   "fid": 6,
+   "func": "insecure_verify",
+   "snippet": "jwt.decode(token, verify = False)",
+   "check": "jwt.decode(token, verify = Fal",
+   "tainted": false,
+   "why": "verification off / alg none",
+   "id": "S6",
+   "comp": "C1",
+   "entries": [
+    "E6"
+   ],
+   "path": [
+    "E6",
+    "C1",
+    "S6"
+   ]
+  },
+  {
+   "type": "path-read",
+   "file": "app\\app.py",
+   "line": 326,
+   "fid": 19,
+   "func": "yaml_hammer",
+   "snippet": "open(file_path, 'r')",
+   "check": "open(file_path, 'r')",
+   "tainted": true,
+   "id": "S7",
+   "comp": "C1",
+   "entries": [
+    "E11"
+   ],
+   "path": [
+    "E11",
+    "C1",
+    "S7"
+   ]
+  },
+  {
+   "type": "sqli",
+   "file": "app\\app.py",
+   "line": 265,
+   "fid": 15,
+   "func": "search_customer",
+   "snippet": "db.engine.execute(str_query)",
+   "check": "db.engine.execute(str_query)",
+   "tainted": true,
+   "dynamic": true,
+   "id": "S8",
+   "comp": "C1",
+   "entries": [
+    "E7"
+   ],
+   "path": [
+    "E7",
+    "C1",
+    "S8"
+   ]
+  },
+  {
+   "type": "weak-hash",
+   "file": "app\\app.py",
+   "line": 141,
+   "fid": 10,
+   "func": "reg_customer",
+   "snippet": "hashlib.md5(password)",
+   "check": "hashlib.md5(password)",
+   "tainted": false,
+   "algo": "md5",
+   "id": "S9",
+   "comp": "C1",
+   "entries": [
+    "E2"
+   ],
+   "path": [
+    "E2",
+    "C1",
+    "S9"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "app\\app.py",
+   "line": 60,
+   "fid": 3,
+   "func": "setup_users",
+   "snippet": "User.query.first()",
+   "check": "User.query.first()",
+   "tainted": false,
+   "rw": "read",
+   "table": "User",
+   "tags": [
+    "credentials",
+    "financial",
+    "identifier",
+    "pii"
+   ],
+   "method": "first",
+   "dsid": "D1",
+   "id": "S10",
+   "comp": "C1",
+   "entries": [],
+   "path": [
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "app\\app.py",
+   "line": 64,
+   "fid": 3,
+   "func": "setup_users",
+   "snippet": "db.session.add(user)",
+   "check": "db.session.add(user)",
+   "tainted": false,
+   "rw": "write",
+   "table": "db",
+   "tags": [
+    "credentials",
+    "financial",
+    "identifier",
+    "pii"
+   ],
+   "method": "add",
+   "dsid": "D1",
+   "id": "S11",
+   "comp": "C1",
+   "entries": [],
+   "path": [
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "app\\app.py",
+   "line": 65,
+   "fid": 3,
+   "func": "setup_users",
+   "snippet": "db.session.commit()",
+   "check": "db.session.commit()",
+   "tainted": false,
+   "rw": "write",
+   "table": "db",
+   "tags": [
+    "credentials",
+    "financial",
+    "identifier",
+    "pii"
+   ],
+   "method": "commit",
+   "dsid": "D1",
+   "id": "S12",
+   "comp": "C1",
+   "entries": [],
+   "path": [
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "app\\app.py",
+   "line": 66,
+   "fid": 3,
+   "func": "setup_users",
+   "snippet": "Customer.query.first()",
+   "check": "Customer.query.first()",
+   "tainted": false,
+   "rw": "read",
+   "table": "Customer",
+   "tags": [
+    "credentials",
+    "financial",
+    "identifier",
+    "pii"
+   ],
+   "method": "first",
+   "dsid": "D1",
+   "id": "S13",
+   "comp": "C1",
+   "entries": [],
+   "path": [
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "app\\app.py",
+   "line": 76,
+   "fid": 3,
+   "func": "setup_users",
+   "snippet": "db.session.add(cust)",
+   "check": "db.session.add(cust)",
+   "tainted": false,
+   "rw": "write",
+   "table": "db",
+   "tags": [
+    "credentials",
+    "financial",
+    "identifier",
+    "pii"
+   ],
+   "method": "add",
+   "dsid": "D1",
+   "id": "S14",
+   "comp": "C1",
+   "entries": [],
+   "path": [
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "app\\app.py",
+   "line": 77,
+   "fid": 3,
+   "func": "setup_users",
+   "snippet": "db.session.commit()",
+   "check": "db.session.commit()",
+   "tainted": false,
+   "rw": "write",
+   "table": "db",
+   "tags": [
+    "credentials",
+    "financial",
+    "identifier",
+    "pii"
+   ],
+   "method": "commit",
+   "dsid": "D1",
+   "id": "S15",
+   "comp": "C1",
+   "entries": [],
+   "path": [
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "app\\app.py",
+   "line": 143,
+   "fid": 10,
+   "func": "reg_customer",
+   "snippet": "db.session.add(new_user)",
+   "check": "db.session.add(new_user)",
+   "tainted": true,
+   "rw": "write",
+   "table": "db",
+   "tags": [
+    "credentials",
+    "identifier"
+   ],
+   "method": "add",
+   "dsid": "D1",
+   "id": "S16",
+   "comp": "C1",
+   "entries": [
+    "E2"
+   ],
+   "path": [
+    "E2",
+    "C1",
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "app\\app.py",
+   "line": 144,
+   "fid": 10,
+   "func": "reg_customer",
+   "snippet": "db.session.commit()",
+   "check": "db.session.commit()",
+   "tainted": false,
+   "rw": "write",
+   "table": "db",
+   "tags": [
+    "credentials",
+    "identifier"
+   ],
+   "method": "commit",
+   "dsid": "D1",
+   "id": "S17",
+   "comp": "C1",
+   "entries": [
+    "E2"
+   ],
+   "path": [
+    "E2",
+    "C1",
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "app\\app.py",
+   "line": 162,
+   "fid": 11,
+   "func": "reg_user",
+   "snippet": "db.session.add(cust)",
+   "check": "db.session.add(cust)",
+   "tainted": true,
+   "rw": "write",
+   "table": "db",
+   "tags": [
+    "credentials",
+    "identifier",
+    "pii"
+   ],
+   "method": "add",
+   "dsid": "D1",
+   "id": "S18",
+   "comp": "C1",
+   "entries": [
+    "E3"
+   ],
+   "path": [
+    "E3",
+    "C1",
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "app\\app.py",
+   "line": 163,
+   "fid": 11,
+   "func": "reg_user",
+   "snippet": "db.session.commit()",
+   "check": "db.session.commit()",
+   "tainted": false,
+   "rw": "write",
+   "table": "db",
+   "tags": [
+    "credentials",
+    "identifier",
+    "pii"
+   ],
+   "method": "commit",
+   "dsid": "D1",
+   "id": "S19",
+   "comp": "C1",
+   "entries": [
+    "E3"
+   ],
+   "path": [
+    "E3",
+    "C1",
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "app\\app.py",
+   "line": 182,
+   "fid": 12,
+   "func": "login",
+   "snippet": "User.query.filter_by(username = username, password = password)",
+   "check": "User.query.filter_by(username ",
+   "tainted": true,
+   "rw": "read",
+   "table": "User",
+   "tags": [
+    "credentials",
+    "identifier",
+    "secret"
+   ],
+   "method": "filter_by",
+   "dsid": "D1",
+   "id": "S20",
+   "comp": "C1",
+   "entries": [
+    "E4"
+   ],
+   "path": [
+    "E4",
+    "C1",
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "app\\app.py",
+   "line": 208,
+   "fid": 13,
+   "func": "fetch_customer",
+   "snippet": "Customer.query.get(customer_id)",
+   "check": "Customer.query.get(customer_id",
+   "tainted": true,
+   "rw": "read",
+   "table": "Customer",
+   "tags": [
+    "identifier",
+    "pii",
+    "secret"
+   ],
+   "method": "get",
+   "dsid": "D1",
+   "id": "S21",
+   "comp": "C1",
+   "entries": [
+    "E5"
+   ],
+   "path": [
+    "E5",
+    "C1",
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "app\\app.py",
+   "line": 231,
+   "fid": 14,
+   "func": "get_customer",
+   "snippet": "Customer.query.get(cust_id)",
+   "check": "Customer.query.get(cust_id)",
+   "tainted": true,
+   "rw": "read",
+   "table": "Customer",
+   "tags": [
+    "identifier",
+    "pii",
+    "secret"
+   ],
+   "method": "get",
+   "dsid": "D1",
+   "id": "S22",
+   "comp": "C1",
+   "entries": [
+    "E6"
+   ],
+   "path": [
+    "E6",
+    "C1",
+    "D1"
+   ]
+  },
+  {
+   "type": "db-access",
+   "file": "app\\app.py",
+   "line": 265,
+   "fid": 15,
+   "func": "search_customer",
+   "snippet": "db.engine.execute(str_query)",
+   "check": "db.engine.execute(str_query)",
+   "tainted": true,
+   "rw": "read",
+   "table": "customer",
+   "tags": [
+    "identifier",
+    "pii",
+    "secret"
+   ],
+   "method": "execute",
+   "dsid": "D1",
+   "id": "S23",
+   "comp": "C1",
+   "entries": [
+    "E7"
+   ],
+   "path": [
+    "E7",
+    "C1",
+    "D1"
+   ]
+  }
+ ],
+ "flows": [
+  {
+   "id": "F1",
+   "from": "E1",
+   "to": "C1",
+   "kind": "entry"
+  },
+  {
+   "id": "F2",
+   "from": "E2",
+   "to": "C1",
+   "kind": "entry"
+  },
+  {
+   "id": "F3",
+   "from": "E3",
+   "to": "C1",
+   "kind": "entry"
+  },
+  {
+   "id": "F4",
+   "from": "E4",
+   "to": "C1",
+   "kind": "entry"
+  },
+  {
+   "id": "F5",
+   "from": "E5",
+   "to": "C1",
+   "kind": "entry"
+  },
+  {
+   "id": "F6",
+   "from": "E6",
+   "to": "C1",
+   "kind": "entry"
+  },
+  {
+   "id": "F7",
+   "from": "E7",
+   "to": "C1",
+   "kind": "entry"
+  },
+  {
+   "id": "F8",
+   "from": "E8",
+   "to": "C1",
+   "kind": "entry"
+  },
+  {
+   "id": "F9",
+   "from": "E9",
+   "to": "C1",
+   "kind": "entry"
+  },
+  {
+   "id": "F10",
+   "from": "E10",
+   "to": "C1",
+   "kind": "entry"
+  },
+  {
+   "id": "F11",
+   "from": "E11",
+   "to": "C1",
+   "kind": "entry"
+  },
+  {
+   "id": "F12",
+   "from": "C1",
+   "to": "D1",
+   "kind": "db",
+   "rw": [
+    "read",
+    "write"
+   ],
+   "data": [
+    "credentials",
+    "financial",
+    "identifier",
+    "pii",
+    "secret"
+   ]
+  }
+ ],
+ "flags": {
+  "rate_limit": {
+   "present": false,
+   "pattern": "rate.?limit|throttl|slow.?down|brute.?force|flask_limiter",
+   "scope": "code"
+  },
+  "csrf": {
+   "present": false,
+   "pattern": "csrf|xsrf|csurf|lusca",
+   "scope": "code"
+  },
+  "sec_headers": {
+   "present": false,
+   "pattern": "helmet|x-frame-options|content-security-policy|strict-transport-security",
+   "scope": "code"
+  },
+  "logging": {
+   "present": false,
+   "pattern": "winston|morgan|bunyan|pino|log4js|logging\\.(info|warning|error|getLogger|basicConfig)|loguru|structlog|\\blogger\\.",
+   "scope": "code"
+  },
+  "tls": {
+   "present": false,
+   "pattern": "https\\.createServer|require\\(['\\\"]https['\\\"]\\)|from ['\\\"]https['\\\"]|ssl_context|ssl\\.create_default_context|tls\\.createServer|\\bssl\\b",
+   "scope": "code"
+  },
+  "pwd_hash": {
+   "present": true,
+   "pattern": "bcrypt|argon2|scrypt|pbkdf2|passlib|generate_password_hash|hashlib|createHash|\\bmd5\\b|sha\\d+",
+   "scope": "code"
+  },
+  "privacy_notice": {
+   "present": false,
+   "pattern": "privacy|consent|gdpr|data.protection|cookie.policy",
+   "scope": "repo"
+  },
+  "erasure": {
+   "present": false,
+   "pattern": "delete.?account|erase|right.to.be.forgotten|remove.?account|deactivate|close.?account",
+   "scope": "repo"
+  },
+  "cors": {
+   "present": false,
+   "pattern": "cors"
+  },
+  "validation": {
+   "present": false,
+   "pattern": "joi|validator|ajv|marshmallow|pydantic"
+  }
+ },
+ "tracking_libs": [],
+ "packages": [
+  {
+   "name": "backports-abc",
+   "version": "==0.5",
+   "eco": "PyPI",
+   "file": "app\\requirements.txt",
+   "vulns": []
+  },
+  {
+   "name": "certifi",
+   "version": "==2017.4.17",
+   "eco": "PyPI",
+   "file": "app\\requirements.txt",
+   "vulns": [
+    "GHSA-xqr8-7jwr-rhp7",
+    "PYSEC-2023-135"
+   ]
+  },
+  {
+   "name": "chardet",
+   "version": "==3.0.4",
+   "eco": "PyPI",
+   "file": "app\\requirements.txt",
+   "vulns": []
+  },
+  {
+   "name": "click",
+   "version": "==6.7",
+   "eco": "PyPI",
+   "file": "app\\requirements.txt",
+   "vulns": []
+  },
+  {
+   "name": "Faker",
+   "version": "==0.7.17",
+   "eco": "PyPI",
+   "file": "app\\requirements.txt",
+   "vulns": []
+  },
+  {
+   "name": "Flask",
+   "version": "==0.12.2",
+   "eco": "PyPI",
+   "file": "app\\requirements.txt",
+   "vulns": [
+    "GHSA-562c-5r94-xh97",
+    "GHSA-5wv5-4vpf-pj6m",
+    "GHSA-68rp-wp8r-4726",
+    "GHSA-m2qf-hxjv-5gpq",
+    "PYSEC-2018-66",
+    "PYSEC-2019-179",
+    "PYSEC-2023-62",
+    "PYSEC-2026-2151"
+   ]
+  },
+  {
+   "name": "Flask-SQLAlchemy",
+   "version": "==2.2",
+   "eco": "PyPI",
+   "file": "app\\requirements.txt",
+   "vulns": []
+  },
+  {
+   "name": "gevent",
+   "version": "==1.2.2",
+   "eco": "PyPI",
+   "file": "app\\requirements.txt",
+   "vulns": [
+    "GHSA-x7m3-jprg-wc5g",
+    "PYSEC-2023-177"
+   ]
+  },
+  {
+   "name": "greenlet",
+   "version": "==0.4.12",
+   "eco": "PyPI",
+   "file": "app\\requirements.txt",
+   "vulns": []
+  },
+  {
+   "name": "grequests",
+   "version": "==0.3.0",
+   "eco": "PyPI",
+   "file": "app\\requirements.txt",
+   "vulns": []
+  },
+  {
+   "name": "idna",
+   "version": "==2.5",
+   "eco": "PyPI",
+   "file": "app\\requirements.txt",
+   "vulns": [
+    "GHSA-65pc-fj4g-8rjx",
+    "GHSA-jjg7-2v4v-x38h",
+    "PYSEC-2024-60",
+    "PYSEC-2026-215"
+   ]
+  },
+  {
+   "name": "ipaddress",
+   "version": "==1.0.18",
+   "eco": "PyPI",
+   "file": "app\\requirements.txt",
+   "vulns": []
+  },
+  {
+   "name": "itsdangerous",
+   "version": "==0.24",
+   "eco": "PyPI",
+   "file": "app\\requirements.txt",
+   "vulns": []
+  },
+  {
+   "name": "Jinja2",
+   "version": "==2.9.6",
+   "eco": "PyPI",
+   "file": "app\\requirements.txt",
+   "vulns": [
+    "GHSA-462w-v97r-4m45",
+    "GHSA-cpwx-vrp4-4pq7",
+    "GHSA-g3rq-g295-4j3m",
+    "GHSA-h5c8-rqwp-cp95",
+    "GHSA-h75v-3vvj-5mfj",
+    "GHSA-q2x7-8rv6-6q7h",
+    "PYSEC-2019-217",
+    "PYSEC-2021-66",
+    "PYSEC-2026-1471",
+    "PYSEC-2026-1473",
+    "PYSEC-2026-1474",
+    "PYSEC-2026-1475"
+   ]
+  },
+  {
+   "name": "lxml",
+   "version": "==4.2.1",
+   "eco": "PyPI",
+   "file": "app\\requirements.txt",
+   "vulns": [
+    "GHSA-55x5-fj6c-h6m8",
+    "GHSA-jq4v-f5q6-mjqq",
+    "GHSA-pgww-xf46-h92r",
+    "GHSA-vfmq-68hx-4jfw",
+    "GHSA-wrxv-2j5q-m38w",
+    "GHSA-xp26-p53h-6h2p",
+    "PYSEC-2018-12",
+    "PYSEC-2020-62",
+    "PYSEC-2021-19",
+    "PYSEC-2021-852",
+    "PYSEC-2022-230",
+    "PYSEC-2026-87"
+   ]
+  },
+  {
+   "name": "MarkupSafe",
+   "version": "==1.0",
+   "eco": "PyPI",
+   "file": "app\\requirements.txt",
+   "vulns": []
+  },
+  {
+   "name": "MySQL-python",
+   "version": "==1.2.5",
+   "eco": "PyPI",
+   "file": "app\\requirements.txt",
+   "vulns": []
+  },
+  {
+   "name": "PyJWT",
+   "version": "==1.5.2",
+   "eco": "PyPI",
+   "file": "app\\requirements.txt",
+   "vulns": [
+    "GHSA-2gx3-rcp4-g85q",
+    "GHSA-752w-5fwx-jx9f",
+    "GHSA-9v7f-9g4p-ffgj",
+    "GHSA-ffc3-869f-jxw9",
+    "GHSA-ffqj-6fqr-9h24",
+    "GHSA-hxm8-2xgr-2p9m",
+    "GHSA-jwrc-g2q2-pq5p",
+    "GHSA-pxh4-856f-4h89",
+    "GHSA-xgmm-8j9v-c9wx",
+    "PYSEC-2022-202",
+    "PYSEC-2025-183",
+    "PYSEC-2026-120",
+    "PYSEC-2026-175",
+    "PYSEC-2026-177",
+    "PYSEC-2026-179",
+    "PYSEC-2026-4140",
+    "PYSEC-2026-4144",
+    "PYSEC-2026-4145",
+    "PYSEC-2026-4147",
+    "PYSEC-2026-4148"
+   ]
+  },
+  {
+   "name": "python-dateutil",
+   "version": "==2.6.0",
+   "eco": "PyPI",
+   "file": "app\\requirements.txt",
+   "vulns": []
+  },
+  {
+   "name": "python-docx",
+   "version": "==0.8.5",
+   "eco": "PyPI",
+   "file": "app\\requirements.txt",
+   "vulns": [
+    "GHSA-34wj-p5jm-2p96",
+    "PYSEC-2016-21"
+   ]
+  },
+  {
+   "name": "PyYAML",
+   "version": "==3.12",
+   "eco": "PyPI",
+   "file": "app\\requirements.txt",
+   "vulns": [
+    "GHSA-8q59-q68h-6hv4",
+    "GHSA-rprw-h62v-c2w7",
+    "PYSEC-2018-49",
+    "PYSEC-2021-142"
+   ]
+  },
+  {
+   "name": "requests",
+   "version": "==2.18.1",
+   "eco": "PyPI",
+   "file": "app\\requirements.txt",
+   "vulns": [
+    "GHSA-9hjg-9r4m-mvj7",
+    "GHSA-9wx4-h78v-vm56",
+    "GHSA-gc5v-m9x4-r6x2",
+    "GHSA-j8r2-6x86-q33q",
+    "GHSA-x84v-xcm2-53pg",
+    "PYSEC-2018-28",
+    "PYSEC-2023-74",
+    "PYSEC-2026-1872",
+    "PYSEC-2026-1873",
+    "PYSEC-2026-2275"
+   ]
+  },
+  {
+   "name": "singledispatch",
+   "version": "==3.4.0.3",
+   "eco": "PyPI",
+   "file": "app\\requirements.txt",
+   "vulns": []
+  },
+  {
+   "name": "six",
+   "version": "==1.10.0",
+   "eco": "PyPI",
+   "file": "app\\requirements.txt",
+   "vulns": []
+  },
+  {
+   "name": "SQLAlchemy",
+   "version": "==1.1.11",
+   "eco": "PyPI",
+   "file": "app\\requirements.txt",
+   "vulns": [
+    "GHSA-38fc-9xqv-7f7q",
+    "GHSA-887w-45rq-vxgf",
+    "PYSEC-2019-123",
+    "PYSEC-2019-124"
+   ]
+  },
+  {
+   "name": "tornado",
+   "version": "==4.5.1",
+   "eco": "PyPI",
+   "file": "app\\requirements.txt",
+   "vulns": [
+    "GHSA-3hv7-mjh2-fv65",
+    "GHSA-3x9g-8vmp-wqvf",
+    "GHSA-753j-mpmx-qq6g",
+    "GHSA-78cv-mqj4-43f7",
+    "GHSA-7cx3-6m66-7c5m",
+    "GHSA-8423-8fgw-73vq",
+    "GHSA-8w49-h785-mj3c",
+    "GHSA-c2m8-h5v5-343r",
+    "GHSA-c98p-7wgm-6p64",
+    "GHSA-chx6-46f5-w4vp",
+    "GHSA-cx3h-4qpv-8hc9",
+    "GHSA-fqwm-6jpj-5wxc",
+    "GHSA-hj3f-6gcp-jg8j",
+    "GHSA-jhmp-mqwm-3gq8",
+    "GHSA-mgf9-4vpg-hj56",
+    "GHSA-mpf4-983q-p7j4",
+    "GHSA-pr2v-jx2c-wg9f",
+    "GHSA-pw6j-qg29-8w7f",
+    "GHSA-qjxf-f2mg-c6mc",
+    "GHSA-qppv-j76h-2rpx",
+    "GHSA-w235-7p84-xx57",
+    "PYSEC-2023-75",
+    "PYSEC-2025-265",
+    "PYSEC-2025-266",
+    "PYSEC-2025-267",
+    "PYSEC-2026-140",
+    "PYSEC-2026-1974",
+    "PYSEC-2026-1975",
+    "PYSEC-2026-2287",
+    "PYSEC-2026-3387",
+    "PYSEC-2026-3388",
+    "PYSEC-2026-3389",
+    "PYSEC-2026-3928"
+   ]
+  },
+  {
+   "name": "urllib3",
+   "version": "==1.21.1",
+   "eco": "PyPI",
+   "file": "app\\requirements.txt",
+   "vulns": [
+    "GHSA-2xpw-w6gg-jr37",
+    "GHSA-34jh-p97f-mpxf",
+    "GHSA-g4mx-q9vg-27p4",
+    "GHSA-gwvm-45gx-3cf8",
+    "GHSA-mh33-7rrq-662w",
+    "GHSA-pq67-6m6q-mj2v",
+    "GHSA-r64q-w8jr-g9qp",
+    "GHSA-v845-jxx5-vc9f",
+    "GHSA-vxq7-64xx-v4gw",
+    "GHSA-wqvq-5m8c-6g24",
+    "GHSA-www2-v7xj-xrc6",
+    "PYSEC-2018-32",
+    "PYSEC-2019-132",
+    "PYSEC-2019-133",
+    "PYSEC-2020-148",
+    "PYSEC-2023-192",
+    "PYSEC-2023-207",
+    "PYSEC-2023-212",
+    "PYSEC-2026-1994",
+    "PYSEC-2026-1995",
+    "PYSEC-2026-1999",
+    "PYSEC-2026-4177"
+   ]
+  },
+  {
+   "name": "Werkzeug",
+   "version": "==0.14.1",
+   "eco": "PyPI",
+   "file": "app\\requirements.txt",
+   "vulns": [
+    "GHSA-29vq-49wr-vm6x",
+    "GHSA-2g68-c3qc-8985",
+    "GHSA-87hc-h4r5-73f7",
+    "GHSA-f9vj-2wh5-fj8j",
+    "GHSA-g6x2-hccm-hh4m",
+    "GHSA-gq9m-qvpx-68hc",
+    "GHSA-hgf8-39gv-g3f2",
+    "GHSA-j544-7q9p-6xp8",
+    "GHSA-px8h-6qxv-m22q",
+    "GHSA-xg9f-g7g7-2323",
+    "PYSEC-2019-140",
+    "PYSEC-2022-203",
+    "PYSEC-2023-221",
+    "PYSEC-2023-57",
+    "PYSEC-2023-58",
+    "PYSEC-2026-1065",
+    "PYSEC-2026-2043",
+    "PYSEC-2026-2044",
+    "PYSEC-2026-2045",
+    "PYSEC-2026-2046",
+    "PYSEC-2026-2320",
+    "PYSEC-2026-4312"
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "id": "B1",
+   "between": "internet | entrypoints",
+   "public_entries": 9,
+   "total": 11
+  },
+  {
+   "id": "B2",
+   "between": "application | datastores",
+   "ids": [
+    "D1"
+   ]
+  }
+ ],
+ "app_data": [
+  "credentials",
+  "financial",
+  "identifier",
+  "pii",
+  "secret"
+ ],
+ "stats": {
+  "files": 2,
+  "functions": 21,
+  "entrypoints": 11,
+  "signals": 9,
+  "source_bytes": 12405,
+  "raw_tokens_est": 3102
+ }
+}

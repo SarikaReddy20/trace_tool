@@ -1,0 +1,192 @@
+{
+ "models": [
+  "qwen2.5-coder:7b",
+  "trace-qwen"
+ ],
+ "repos": {
+  "NodeGoat": {
+   "gold_items": 17,
+   "rules": {
+    "found": 14,
+    "findings": 20,
+    "missed": [
+     "G3",
+     "G5",
+     "G8"
+    ]
+   },
+   "qwen2.5-coder:7b": {
+    "found": 14,
+    "added_gold": [],
+    "llm_proposed": 5,
+    "llm_accepted": 5,
+    "llm_invalid": 0,
+    "llm_gold_hits": 3,
+    "llm_precision_vs_gold": 0.6,
+    "notes": 1,
+    "error": null,
+    "seconds": 337.8,
+    "accepted_titles": [
+     "Cross-Site Scripting (XSS)",
+     "Broken Authentication",
+     "Sensitive Data Exposure",
+     "Insecure Direct Object Reference (IDOR)",
+     "Insecure Cookie Configuration"
+    ]
+   },
+   "trace-qwen": {
+    "found": 14,
+    "added_gold": [],
+    "llm_proposed": 5,
+    "llm_accepted": 5,
+    "llm_invalid": 0,
+    "llm_gold_hits": 3,
+    "llm_precision_vs_gold": 0.6,
+    "notes": 1,
+    "error": null,
+    "seconds": 329.2,
+    "accepted_titles": [
+     "Insecure Direct Object Reference (IDOR)",
+     "Cross-Site Scripting (XSS) via User Input",
+     "Insecure Cookie Configuration",
+     "Insecure Data Transmission",
+     "Insecure Password Storage"
+    ]
+   }
+  },
+  "dvna": {
+   "gold_items": 15,
+   "rules": {
+    "found": 8,
+    "findings": 17,
+    "missed": [
+     "G3",
+     "G4",
+     "G7",
+     "G9",
+     "G10",
+     "G13",
+     "G15"
+    ]
+   },
+   "qwen2.5-coder:7b": {
+    "found": 9,
+    "added_gold": [
+     "G4"
+    ],
+    "llm_proposed": 5,
+    "llm_accepted": 5,
+    "llm_invalid": 0,
+    "llm_gold_hits": 1,
+    "llm_precision_vs_gold": 0.2,
+    "notes": 1,
+    "error": null,
+    "seconds": 384.5,
+    "accepted_titles": [
+     "Cross-Site Scripting (XSS)",
+     "Broken Authentication",
+     "Sensitive Data Exposure",
+     "Broken Access Control",
+     "Insufficient Logging and Monitoring"
+    ]
+   },
+   "trace-qwen": {
+    "found": 8,
+    "added_gold": [],
+    "llm_proposed": 5,
+    "llm_accepted": 2,
+    "llm_invalid": 3,
+    "llm_gold_hits": 0,
+    "llm_precision_vs_gold": 0.0,
+    "notes": 1,
+    "error": null,
+    "seconds": 289.2,
+    "accepted_titles": [
+     "Insecure session management",
+     "Insecure session cookie configuration"
+    ]
+   }
+  },
+  "Vulnerable-Flask-App": {
+   "gold_items": 14,
+   "rules": {
+    "found": 9,
+    "findings": 17,
+    "missed": [
+     "G2",
+     "G4",
+     "G6",
+     "G10",
+     "G11"
+    ]
+   },
+   "qwen2.5-coder:7b": {
+    "found": 9,
+    "added_gold": [],
+    "llm_proposed": 5,
+    "llm_accepted": 5,
+    "llm_invalid": 0,
+    "llm_gold_hits": 3,
+    "llm_precision_vs_gold": 0.6,
+    "notes": 1,
+    "error": null,
+    "seconds": 230.4,
+    "accepted_titles": [
+     "Cross-Site Scripting (XSS)",
+     "Broken Access Control",
+     "Sensitive Data Exposure",
+     "Insecure Deserialization",
+     "Insecure Cryptographic Storage"
+    ]
+   },
+   "trace-qwen": {
+    "found": 10,
+    "added_gold": [
+     "G4"
+    ],
+    "llm_proposed": 5,
+    "llm_accepted": 4,
+    "llm_invalid": 1,
+    "llm_gold_hits": 2,
+    "llm_precision_vs_gold": 0.5,
+    "notes": 1,
+    "error": null,
+    "seconds": 197.7,
+    "accepted_titles": [
+     "Insecure API Endpoints",
+     "Insecure XML External Entity (XXE) Parsing",
+     "Insecure YAML Parsing",
+     "Insecure YAML File Uploads"
+    ]
+   }
+  }
+ },
+ "synthetic": {
+  "qwen2.5-coder:7b": {
+   "examples": 5,
+   "json_valid": 5,
+   "proposed": 25,
+   "valid": 24,
+   "tp": 5,
+   "gold": 16,
+   "seconds": 951.6,
+   "precision": 0.208,
+   "recall": 0.312,
+   "f1": 0.25,
+   "invalid_rate": 0.04
+  },
+  "trace-qwen": {
+   "examples": 5,
+   "json_valid": 5,
+   "proposed": 25,
+   "valid": 5,
+   "tp": 2,
+   "gold": 16,
+   "seconds": 6025.7,
+   "precision": 0.4,
+   "recall": 0.125,
+   "f1": 0.19,
+   "invalid_rate": 0.8
+  }
+ }
+}

@@ -1,0 +1,99 @@
+REPO dvna lang=js files=12 funcs=52
+APP tls=no logging=yes rate_limit=no csrf=yes sec_headers=no cors=no validation=no pwd_hash=yes data=credentials,identifier,pii,secret
+COMPONENTS
+C1 core\appHandler type=handler
+C2 core\authHandler type=handler
+C3 core\passport type=script
+C4 routes\app type=handler
+C5 routes\main type=handler
+C6 server type=script
+D1 sql tables=Product,User,Users data=credentials,identifier,pii,secret
+AUTH
+A1 password-hash libs=bcrypt
+A2 session libs=express-session
+A3 passport libs=passport,passport-local
+ENTRYPOINTS
+E1 GET / -> C4 auth=authHandler.isAuthenticated authz=n in=query data=- sig=S5
+E2 GET /usersearch -> C4 auth=authHandler.isAuthenticated authz=n in=- data=-
+E3 GET /ping -> C4 auth=authHandler.isAuthenticated authz=n in=- data=-
+E4 GET /bulkproducts -> C4 auth=authHandler.isAuthenticated authz=n in=query data=-
+E5 GET /products -> C1 auth=authHandler.isAuthenticated authz=n in=- data=-
+E6 GET /modifyproduct -> C1 auth=authHandler.isAuthenticated authz=n in=query data=-
+E7 GET /useredit -> C1 auth=authHandler.isAuthenticated authz=n in=- data=identifier,pii
+E8 GET /calc -> C4 auth=authHandler.isAuthenticated authz=n in=- data=-
+E9 GET /admin -> C4 auth=authHandler.isAuthenticated authz=y in=- data=-
+E10 GET /admin/usersapi -> C1 auth=authHandler.isAuthenticated authz=n in=- data=-
+E11 GET /admin/users -> C4 auth=authHandler.isAuthenticated authz=n in=- data=-
+E12 GET /redirect -> C1 auth=none authz=n in=query data=- sig=S5
+E13 POST /usersearch -> C1 auth=authHandler.isAuthenticated authz=n in=body data=identifier sig=S9
+E14 POST /ping -> C1 auth=authHandler.isAuthenticated authz=n in=body data=pii sig=S1
+E15 POST /products -> C1 auth=authHandler.isAuthenticated authz=n in=body data=-
+E16 POST /modifyproduct -> C1 auth=authHandler.isAuthenticated authz=n in=body,query data=- sig=S5
+E17 POST /useredit -> C1 auth=authHandler.isAuthenticated authz=n in=body data=credentials,identifier,pii
+E18 POST /calc -> C1 auth=authHandler.isAuthenticated authz=n in=body data=- sig=S2
+E19 POST /bulkproducts -> C1 auth=authHandler.isAuthenticated authz=n in=query,files data=- sig=S5,S7,S10
+E20 POST /bulkproductslegacy -> C1 auth=authHandler.isAuthenticated authz=n in=query,files data=- sig=S3,S5,S6
+E21 GET / -> C5 auth=authHandler.isAuthenticated authz=n in=query data=- sig=S5
+E22 GET /login -> C5 auth=authHandler.isNotAuthenticated authz=n in=- data=identifier
+E23 GET /learn/vulnerability/:vuln -> C5 auth=authHandler.isAuthenticated authz=n in=params data=-
+E24 GET /learn -> C5 auth=authHandler.isAuthenticated authz=n in=- data=-
+E25 GET /register -> C5 auth=authHandler.isNotAuthenticated authz=n in=- data=-
+E26 GET /logout -> C5 auth=none authz=n in=query data=- sig=S5
+E27 GET /forgotpw -> C5 auth=none authz=n in=- data=-
+E28 GET /resetpw -> C2 auth=none authz=n in=query data=identifier,secret sig=S5
+E29 POST /login -> ? auth=none authz=n in=- data=-
+E30 POST /register -> ? auth=none authz=n in=- data=-
+E31 POST /forgotpw -> C2 auth=none authz=n in=body,query data=identifier,pii sig=S5
+E32 POST /resetpw -> C2 auth=none authz=n in=body,query data=credentials,identifier,secret sig=S5
+FLOWS
+F1 E1>C4 entry
+F2 E2>C4 entry
+F3 E3>C4 entry
+F4 E4>C4 entry
+F5 E5>C1 entry
+F6 E6>C1 entry
+F7 E7>C1 entry
+F8 E8>C4 entry
+F9 E9>C4 entry
+F10 E10>C1 entry
+F11 E11>C4 entry
+F12 E12>C1 entry
+F13 E13>C1 entry
+F14 E14>C1 entry
+F15 E15>C1 entry
+F16 E16>C1 entry
+F17 E17>C1 entry
+F18 E18>C1 entry
+F19 E19>C1 entry
+F20 E20>C1 entry
+F21 E21>C5 entry
+F22 E22>C5 entry
+F23 E23>C5 entry
+F24 E24>C5 entry
+F25 E25>C5 entry
+F26 E26>C5 entry
+F27 E27>C5 entry
+F28 E28>C2 entry
+F29 E31>C2 entry
+F30 E32>C2 entry
+F31 C4>C1 call
+F32 C5>C1 call
+F33 C2>C1 call
+F34 C1>D1 db rw=read
+F35 C2>D1 db rw=read
+F36 C3>D1 db rw=read/write
+SIGNALS
+S1 cmd-exec C1 core\appHandler.js:39 tainted reach=E14 `exec('ping -c 2 ' + req.body.address, function (er`
+S2 code-eval C1 core\appHandler.js:197 tainted reach=E18 `mathjs.eval(req.body.eqn)`
+S3 deser C1 core\appHandler.js:218 tainted reach=E20 `serialize.unserialize(req.files.products.data.toSt`
+S4 hardcoded-secret C6 server.js:24 reach=- `secret = "***"`
+S5 open-redirect C1 core\appHandler.js:188 tainted reach=E1,E12,E16,E19,E20,E21,E26,E28,E31,E32 `res.redirect(req.query.url)`
+S6 open-redirect C1 core\appHandler.js:227 tainted reach=E20 `res.redirect('/app/products')`
+S7 open-redirect C1 core\appHandler.js:244 tainted reach=E19 `res.redirect('/app/products')`
+S8 session-insecure C6 server.js:23 reach=- `session({ secret: 'keyboard cat', resave: true, sa`
+S9 sqli C1 core\appHandler.js:11 tainted reach=E13 `db.sequelize.query(query, { model: db.User })`
+S10 xxe C1 core\appHandler.js:235 tainted reach=E19 `libxmljs.parseXmlString(req.files.products.data.to`
+PACKAGES total=19 P1:bcrypt@^1.0.3!GHSA-5wg4-74h6-q47v P2:ejs@^2.5.7!GHSA-ghr5-ch3p-vcr6,GHSA-phwq-j96m-2c2q P3:express@^4.16.2!GHSA-qw6h-vgh9-j6wx,GHSA-rv95-896h-c2vc P4:express-fileupload@^0.4.0!GHSA-9wcg-jrwf-8gg7,GHSA-q3w9-g74q-vp5f P5:express-session@^1.15.6 P6:libxmljs@^0.19.1!GHSA-6433-x5p4-8jc7,GHSA-773h-w45w-f2f9 P7:mathjs@3.10.1!GHSA-pv8x-p9hq-j328,GHSA-vx5c-87qx-cv6c P8:morgan@^1.9.0!GHSA-4vj7-5mj6-jm8m,GHSA-9f6g-j8ch-79g4 P9:mysql2@^1.4.2!GHSA-3f6p-5ww8-9rcr,GHSA-49j4-86m8-q2jw P10:node-serialize@0.0.4!GHSA-q4v7-4rhw-9hqm P11:passport@^0.4.0!GHSA-v923-w3x8-wh69 P12:sequelize@^4.13.10!GHSA-8c25-f3mj-v6h8,GHSA-f598-mfpv-gmfx
+BOUNDARIES
+B1 internet | entrypoints
+B2 application | datastores
